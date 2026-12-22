@@ -981,6 +981,13 @@ header, nav.tabs {
   background: #0b0e14 !important; /* Webarch'ın çok koyu lacivert/siyah tonu */
   border-bottom: 1px solid rgba(255, 255, 255, 0.05);
 }
+/* ===== v9.8: İPTAL EDİLDİ + MALİYET ===== */
+.badge.iptal{background:rgba(239,68,68,.18);color:#f87171;border:1px solid var(--danger)}
+.table-wrap tbody tr.iptal{box-shadow:inset 3px 0 0 var(--danger);opacity:.8}
+.iptal-bilgi{font-size:10.5px;color:#f87171;margin-top:4px;padding:4px 7px;background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.25);border-radius:4px;line-height:1.4}
+.tutar-maliyet{font-size:11px;color:var(--warn);font-weight:800;text-align:right;display:block;margin-top:2px}
+.rapor-kutu .rk-val.danger{color:var(--danger)}
+.iptal-sebep-kutu{background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.3);border-radius:var(--radiusSm);padding:12px;margin-top:10px}
 </style>
 </head>
 <body>
@@ -1048,6 +1055,7 @@ header, nav.tabs {
     <button class="tab" data-page="rapor">📈 Rapor</button>
     <button class="tab gizli" data-page="ciro">💰 Ciro</button>
     <button class="tab" data-page="ayarlar">⚙️ Ayarlar</button>
+    <button class="tab" data-page="iptal-arsiv" style="color:var(--danger)">❌ İptal Arşivi</button>
     <button class="tab" data-page="bulut">☁️ Bulut</button>
   </div>
 </nav>
@@ -1301,6 +1309,824 @@ header, nav.tabs {
         <div>
           <label class="fld">📌 Sipariş Durumu</label>
           <div class="toggle-group">
+                  <input type="radio" name="durum" id="du-y" value="yeni" checked onchange="iptalSebepGoster()"><label for="du-y">Yeni</label>
+                   <input type="radio" name="durum" id="du-h" value="hazirlaniyor" onchange="iptalSebepGoster()"><label for="du-h">Hazırlanıyor</label>
+        <input type="radio" name="durum" id="du-r" value="hazir" onchange="iptalSebepGoster()"><label for="du-r">Hazır</label>
+        <input type="radio" name="durum" id="du-t" value="teslim" onchange="iptalSebepGoster()"><label for="du-t">Teslim</label>
+		        <input type="radio" name="durum" id="du-i" value="iptal" onchange="iptalSebepGoster()"><label for="du-i">❌ İptal</label>
+        </div>
+      <div id="iptalSebepWrap" style="display:none;margin-top:12px" class="iptal-sebep-kutu">
+        <label class="fld" style="color:#f87171">❌ İptal Sebebi * (Zorunlu)
+          <input type="text" id="f-iptalSebep" placeholder="Örn: Müşteri fiyat nedeniyle vazgeçti...">
+        </label>
+      </div>
+      </div>
+      <div class="grid cols-3" style="margin-bottom:14px">
+        <label class="fld">İsim Soyisim / Yetkili *<input type="text" id="f-ad" placeholder="Ad Soyad"></label>
+        <label class="fld" id="firmaWrap" style="display:none">Firma Adı *<input type="text" id="f-firma" placeholder="Firma / Kurum"></label>
+        <label class="fld" id="vergiWrap" style="display:none">Vergi No *<input type="text" id="f-vergi" placeholder="Vergi No"></label>
+        <label class="fld">Telefon *<input type="tel" id="f-tel" placeholder="05xx xxx xx xx" oninput="musteriOtomatikAra()">
+          <div id="musteriOtomatikBilgi" style="display:none;margin-top:6px;padding:8px 10px;background:var(--card2);border:1px solid var(--border);border-radius:6px;font-size:11.5px"></div>
+        </label>
+        <label class="fld">E-posta<input type="email" id="f-mail" placeholder="ornek@mail.com"></label>
+        <label class="fld">Tahmini Teslim<input type="date" id="f-tarih"></label>
+        <label class="fld">Sipariş Kanalı
+          <select id="f-kanal">
+            <option value="atölye">🏢 Atölye</option>
+            <option value="web">🌐 Web</option>
+            <option value="instagram">📸 Instagram</option>
+            <option value="whatsapp">💬 WhatsApp</option>
+            <option value="telefon">📞 Telefon</option>
+          </select>
+        </label>
+      </div>
+      <div class="grid cols-2" style="margin-bottom:14px">
+        <label class="fld">👷 Atanan Usta<select id="f-personel"><option value="">— Seçilmedi —</option></select></label>
+        <label class="fld">Teslimat / Adres<textarea id="f-adres" rows="1" placeholder="Adres bilgisi..."></textarea></label>
+      </div>
+      <h2 style="margin-top:6px"><span class="ic">📦</span> Sipariş Kalemleri</h2>
+      <div class="kalem-list" id="kalemlerList"></div>
+      <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
+        <button type="button" class="btn sm" onclick="kalemEkle()">+ Kalem</button>
+        <button type="button" class="btn sm ghost" onclick="hizliKalem('DTF','Tişört','Regular Fit','M','','',100,80)">+ Tişört DTF</button>
+        <button type="button" class="btn sm ghost" onclick="hizliKalem('Nakış','Polar','','L','','',50,150)">+ Polar Nakış</button>
+        <button type="button" class="btn sm ghost" onclick="hizliKalem('Süblimasyon','Kupa Bardak','','','','',100,25)">+ Kupa</button>
+        <button type="button" class="btn sm ghost" onclick="hizliKalem('DTF','Çanta','','','','',100,45)">+ Çanta</button>
+      </div>
+      <div class="grid cols-2" style="margin-top:16px">
+        <label class="fld">🎗️ Özel İş<textarea id="f-ozel" rows="2"></textarea></label>
+        <label class="fld">🔒 İç Not<textarea id="f-not" rows="2"></textarea></label>
+      </div>
+      <div class="grid cols-3" style="margin-top:14px">
+        <div>
+          <label class="fld">💳 Ödeme Durumu</label>
+          <div class="toggle-group">
+            <input type="radio" name="odemeDurumu" id="od-b" value="bekliyor" checked><label for="od-b">⏳ Bekliyor</label>
+            <input type="radio" name="odemeDurumu" id="od-a" value="alindi"><label for="od-a">✅ Alındı</label>
+          </div>
+        </div>
+        <div>
+          <label class="fld">🏦 Ödeme Türü</label>
+          <div class="toggle-group">
+            <input type="radio" name="odemeTuru" id="ot-k" value="kart" checked><label for="ot-k">💳 Kart</label>
+            <input type="radio" name="odemeTuru" id="ot-h" value="havale"><label for="ot-h">🏦 Havale</label>
+            <input type="radio" name="odemeTuru" id="ot-n" value="nakit"><label for="ot-n">💵 Nakit</label>
+          </div>
+        </div>
+        <div class="totals">
+          <div class="line"><span>Ara Toplam</span><span id="t-ara">0,00 ₺</span></div>
+          <div class="line"><span>İndirim (₺)</span><input type="number" id="f-indirim" value="0" min="0" step="0.01" style="max-width:120px;padding:6px 10px;text-align:right"></div>
+		        <div class="line"><span>💸 Malzeme Maliyeti (₺)</span><input type="number" id="f-maliyet" value="0" min="0" step="0.01" style="max-width:120px;padding:6px 10px;text-align:right"></div>
+        <div class="line"><span>📝 Maliyet Notu</span><input type="text" id="f-maliyetNot" placeholder="Kağıt + mürekkep..." style="max-width:200px;padding:6px 10px"></div>
+          <div class="line"><span>Alınan Kapora (₺)</span><input type="number" id="f-kapora" value="0" min="0" step="0.01" style="max-width:120px;padding:6px 10px;text-align:right"></div>
+          <div class="line net"><span>NET TUTAR</span><span id="t-net">0,00 ₺</span></div>
+          <div class="line kapora" id="t-kaporaLine" style="display:none"><span>💵 Kapora</span><span id="t-kapora">0,00 ₺</span></div>
+          <div class="line kalan" id="t-kalanLine" style="display:none"><span>🔴 Kalan Bakiye</span><span id="t-kalan">0,00 ₺</span></div>
+        </div>
+      </div>
+      <div class="grid cols-2 gizli" style="margin-top:14px">
+        <label class="fld">🧾 Fatura No<input type="text" id="f-faturano"></label>
+        <label class="fld">📅 Fatura Tarihi<input type="date" id="f-faturatarih"></label>
+      </div>
+      <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap">
+        <button type="button" class="btn primary" style="flex:1;min-width:200px" onclick="siparisKaydet()">💾 SİPARİŞİ KAYDET</button>
+        <button type="button" class="btn ghost" onclick="formuTemizle()">🧹 Temizle</button>
+        <button type="button" class="btn ghost" id="cancelEditBtn" style="display:none" onclick="duzenlemeIptal()">✖ İptal</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="page-musteri-rehber">
+  <div class="page-scroll">
+    <div class="card" style="margin:12px">
+      <h2><span class="ic">👥</span> Müşteri Rehberi <span id="pageRehberCount" style="color:var(--neon);font-size:12px;margin-left:auto">0 kişi</span></h2>
+      <div class="action-row" style="margin-bottom:12px">
+        <input type="text" id="pageRehberSearch" placeholder="🔍 İsim, firma, telefon ara..." style="flex:1;min-width:200px" oninput="renderMusteriRehberPage()">
+        <button class="btn primary" onclick="musteriSecAc()">➕ Yeni Sipariş için Seç</button>
+      </div>
+      <div id="pageRehberList" style="border:1px solid var(--border);border-radius:var(--radiusSm);max-height:calc(100vh - 320px);overflow-y:auto"></div>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="page-rapor">
+  <div class="page-scroll">
+    <div class="card" style="margin:12px">
+      <h2><span class="ic">📈</span> Rapor</h2>
+      <div class="action-row" style="margin-bottom:14px">
+        <button class="btn" id="pageRaporBtnHafta" onclick="pageRaporTipiSec('haftalik')">📅 Bu Hafta</button>
+        <button class="btn primary" id="pageRaporBtnAy" onclick="pageRaporTipiSec('aylik')">📊 Bu Ay</button>
+        <button class="btn" id="pageRaporBtnTum" onclick="pageRaporTipiSec('tumu')">📈 Tümü</button>
+      </div>
+      <div class="rapor-onizleme" id="pageRaporOnizleme" style="max-height:none"></div>
+      <div class="action-row" style="margin-top:14px">
+        <button class="btn primary" onclick="raporYazdir()">🖨️ Yazdır / PDF</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="page-ciro">
+  <div class="page-scroll">
+    <div class="hedef-box" style="margin:12px">
+      <div class="hedef-row">
+        <span>🎯 Bu Ay Hedefi</span>
+        <span><input type="number" id="hedefInput" placeholder="0" style="display:inline-block;width:140px;padding:5px 9px;font-size:12px;margin-right:6px"><span id="hedefText">0 ₺</span></span>
+      </div>
+      <div class="hedef-bar" id="hedefBar"><i style="width:0%"></i></div>
+      <div style="font-size:11.5px;color:var(--muted);margin-top:6px" id="hedefDurum">Henüz hedef belirlenmedi.</div>
+    </div>
+    <div class="stats" style="padding:0 12px">
+      <div class="stat"><div class="lbl">Toplam Ciro</div><div class="num" id="c-total">0 ₺</div></div>
+      <div class="stat b3"><div class="lbl">Tahsil Edilen</div><div class="num" id="c-paid">0 ₺</div></div>
+      <div class="stat b4"><div class="lbl">Bekleyen</div><div class="num" id="c-pending">0 ₺</div></div>
+      <div class="stat b2"><div class="lbl">Ortalama</div><div class="num" id="c-avg">0 ₺</div></div>
+    </div>
+    <div class="card" style="margin:0 12px 14px"><h2><span class="ic">📈</span> Trend</h2><canvas id="trendCanvas" class="trend-canvas"></canvas></div>
+    <div class="card" style="margin:0 12px 14px"><h2><span class="ic">📊</span> Aylık Ciro</h2><div id="monthlyBars"></div></div>
+    <div class="card" style="margin:0 12px 14px"><h2><span class="ic">🏆</span> En İyi Müşteriler</h2><div id="topCustomers"></div></div>
+  </div>
+</section>
+
+<section class="page" id="page-ayarlar">
+  <div class="page-scroll">
+    <div class="card" style="margin:12px">
+      <h2><span class="ic">👷</span> Usta / Personel</h2>
+      <div style="display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap">
+        <input type="text" id="yeniPersonelInput" placeholder="Usta adı" style="flex:1;min-width:180px;max-width:300px">
+        <button type="button" class="btn primary" onclick="personelEkle()">+ Ekle</button>
+      </div>
+      <div id="personelListesi"></div>
+    </div>
+    <div class="card" style="margin:0 12px 14px">
+      <h2><span class="ic">📁</span> İş Şablonları</h2>
+      <div id="sablonListesi"></div>
+    </div>
+    <div class="card" style="margin:0 12px 14px">
+      <h2><span class="ic">🗑️</span> Çöp Kutusu <span id="trashCount" style="color:var(--neon);font-size:12px;margin-left:6px"></span></h2>
+      <p class="section-sub">Silinen siparişler 30 gün burada kalır.</p>
+      <div id="trashListesi" style="max-height:400px;overflow-y:auto"></div>
+      <div class="action-row" style="margin-top:12px">
+        <button type="button" class="btn danger" onclick="trashBosalt()">🗑️ Çöp Kutusunu Boşalt</button>
+      </div>
+    </div>
+    <div class="card" style="margin:0 12px 14px">
+      <h2><span class="ic">💾</span> Yedek Durumu</h2>
+      <div id="yedekDurumBox"></div>
+      <div class="action-row" style="margin-top:12px">
+        <button type="button" class="btn primary" onclick="yedekIndir()">⬇️ Şimdi Yedek Al</button>
+        <button type="button" class="btn" onclick="document.getElementById('restoreInput').click()">⬆️ Yedekten Yükle</button>
+        <input type="file" id="restoreInput" accept=".json" style="display:none" onchange="yedekYukle(event)">
+      </div>
+    </div>
+    <div class="card" style="margin:0 12px 14px">
+      <h2><span class="ic">🔔</span> Bildirim</h2>
+      <div class="grid cols-2">
+        <label class="fld">Teslim Uyarı<select id="ayarTeslimGun"><option value="1">1 gün</option><option value="2">2 gün</option><option value="3" selected>3 gün</option><option value="5">5 gün</option><option value="7">7 gün</option></select></label>
+        <label class="fld">Ödeme Hatırlatma<select id="ayarOdemeGun"><option value="3">3 gün</option><option value="7" selected>7 gün</option><option value="14">14 gün</option><option value="30">30 gün</option></select></label>
+      </div>
+      <div class="action-row" style="margin-top:12px">
+        <button type="button" class="btn primary" onclick="bildirimIzinAl()">🔔 Bildirim İzni</button>
+        <button type="button" class="btn warn" onclick="testGunlukBildirim()">📨 Test Günlük Rapor</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="page-bulut">
+  <div class="page-scroll">
+    <div class="card" style="margin:12px">
+      <h2><span class="ic">☁️</span> Bulut / Firebase</h2>
+      <p class="section-sub">Verileriniz Google Firebase bulutunda güvende. Sayfa her açıldığında otomatik olarak buluttan çekilir.</p>
+      <div id="bulutDetayliDurum" style="background:var(--card2);border:1px solid var(--border);border-radius:var(--radiusSm);padding:14px;margin-bottom:14px"></div>
+      <div class="action-row" style="margin-bottom:14px">
+        <button type="button" class="btn primary" onclick="buluttanVeriCek(true)">🔄 Buluttan Çek</button>
+        <button type="button" class="btn" onclick="verileriKaydet()">⬆️ Buluta Gönder</button>
+      </div>
+      <hr style="border:0;border-top:1px dashed var(--border);margin:16px 0">
+      <div class="action-row" style="margin-bottom:14px">
+        <button type="button" class="btn warn" onclick="geminiVerisiAktar()">📥 Yerel Veri Aktar</button>
+      </div>
+      <div class="action-row" style="margin-bottom:14px">
+        <button type="button" class="btn primary" onclick="yedekIndir()">⬇️ JSON Yedek</button>
+        <button type="button" class="btn" onclick="document.getElementById('restoreInput').click()">⬆️ JSON Yükle</button>
+        <button type="button" class="btn danger" onclick="tumVerileriSil()">🗑️ Tümünü Sil</button>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="lbl">Sipariş</div><div class="num" id="b-count">0</div></div>
+        <div class="stat b2"><div class="lbl">Müşteri</div><div class="num" id="b-cust">0</div></div>
+        <div class="stat b3"><div class="lbl">Son Kayıt</div><div class="num" id="b-last" style="font-size:13px">--</div></div>
+        <div class="stat b4"><div class="lbl">Boyut</div><div class="num" id="b-size" style="font-size:15px">--</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+	<section class="page" id="page-iptal-arsiv">
+  <div class="page-scroll">
+    <div class="card" style="margin:12px">
+      <h2><span class="ic">❌</span> İptal Edilen Siparişler Arşivi</h2>
+      <p class="section-sub">İptal edilen işler burada listelenir. Firma tekrar iletişime geçerse geçmişi buradan görüntüleyin.</p>
+      <div id="iptalArsivListe" style="max-height:calc(100vh - 280px);overflow-y:auto"></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<nav class="mobil-tabbar">
+  <button class="mt active" data-mtab="anasayfa" onclick="mobilTabSec('anasayfa')"><span class="ic">🏠</span><span>Ana</span></button>
+  <button class="mt" data-mtab="panel" onclick="mobilTabSec('panel')"><span class="ic">📋</span><span>Sipariş</span></button>
+  <button class="mt center" data-mtab="ekle" onclick="mobilTabSec('ekle')"><span class="ic">+</span><span>Ekle</span></button>
+  <button class="mt" data-mtab="musteri-rehber" onclick="mobilTabSec('musteri-rehber')"><span class="ic">👥</span><span>Müşteri</span></button>
+  <button class="mt" data-mtab="menu" onclick="mobilMenuAc()"><span class="ic">☰</span><span>Menü</span></button>
+</nav>
+
+<div class="mobil-menu-overlay" id="mobilMenuOverlay" onclick="mobilMenuKapat()">
+  <div class="mobil-menu-panel" onclick="event.stopPropagation()">
+    <div class="m-user">
+      <div class="lbl">Giriş Yapan</div>
+      <div class="email" id="mobilMenuMail">—</div>
+    </div>
+    <h4>Sayfalar</h4>
+    <button onclick="mobilMenuGit('anasayfa')"><span class="mi">🏠</span> Ana Sayfa</button>
+    <button onclick="mobilMenuGit('panel')"><span class="mi">📋</span> Siparişler</button>
+    <button onclick="mobilMenuGit('ekle')"><span class="mi">➕</span> Yeni Sipariş</button>
+    <button onclick="mobilMenuGit('musteri-rehber')"><span class="mi">👥</span> Müşteri Rehberi</button>
+    <button onclick="mobilMenuGit('rapor')"><span class="mi">📈</span> Rapor</button>
+    <button onclick="mobilMenuGit('ciro')" class="gizli"><span class="mi">💰</span> Ciro</button>
+    <h4>Hesap</h4>
+    <button onclick="mobilMenuKapat();setTimeout(profilModalAc,150)"><span class="mi">👤</span> Profilim</button>
+    <h4>İşlemler</h4>
+    <button onclick="mobilMenuKapat();toggleGizliMod()"><span class="mi">👁️</span> Gizli Mod</button>
+    <button onclick="mobilMenuKapat();yedekIndir()"><span class="mi">💾</span> Yedek Al</button>
+    <button onclick="mobilMenuKapat();manuelSenkron()"><span class="mi">🔄</span> Şimdi Senkronize Et</button>
+    <button onclick="mobilMenuKapat();kurtarEsitle()"><span class="mi">🔄</span> Eşitle</button>
+    <button onclick="mobilMenuKapat();hatirlatmalarAc()"><span class="mi">🔔</span> Hatırlatmalar</button>
+    <h4>Ayarlar</h4>
+    <button onclick="mobilMenuGit('ayarlar')"><span class="mi">⚙️</span> Ayarlar</button>
+    <button onclick="mobilMenuGit('bulut')"><span class="mi">☁️</span> Bulut</button>
+    <h4>Tema</h4>
+    <button onclick="setTheme('dark');mobilMenuKapat()"><span class="mi">🌙</span> Koyu</button>
+    <button onclick="setTheme('light');mobilMenuKapat()"><span class="mi">☀️</span> Açık</button>
+    <button onclick="setTheme('galaxy');mobilMenuKapat()"><span class="mi">🌌</span> Galaksi</button>
+    <button onclick="setTheme('forest');mobilMenuKapat()"><span class="mi">🌲</span> Orman</button>
+    <button onclick="setTheme('cyber');mobilMenuKapat()"><span class="mi">⚡</span> Cyber</button>
+    <h4>Oturum</h4>
+    <button onclick="mobilMenuKapat();cikisYap()" class="tehlike"><span class="mi">🚪</span> Çıkış Yap</button>
+  </div>
+</div>
+
+<div class="modal-overlay" id="musteriSecModal">
+  <div class="modal-card" style="max-width:680px">
+    <h3><span>👥 Kayıtlı Müşteriden Yeni Sipariş <span id="musteriSecCount" style="color:var(--neon);font-size:12px">0</span></span><button class="modal-close" onclick="musteriSecKapat()">✕</button></h3>
+    <input type="text" id="musteriSecSearch" placeholder="🔍 Firma, yetkili, telefon ara..." oninput="musteriSecFiltrele()">
+    <div style="font-size:11.5px;color:var(--muted);margin-top:-6px">💡 Müşteri seçilince bilgiler otomatik dolar.</div>
+    <div id="musteriSecList" style="border:1px solid var(--border);border-radius:var(--radiusSm);max-height:440px;overflow-y:auto"></div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="cariModal">
+  <div class="modal-card" style="max-width:860px">
+    <h3><span>👤 Cari Kart <span id="cariTakipNoHeader" style="color:var(--neon);font-size:12px"></span></span><button class="modal-close" onclick="cariModalKapat()">✕</button></h3>
+    <div class="cari-stats">
+      <div><div class="lbl">Sipariş</div><div class="val" id="cariStatTotalOrders">0</div></div>
+      <div><div class="lbl">Kapora</div><div class="val" style="color:var(--info)" id="cariStatKapora">0 ₺</div></div>
+      <div><div class="lbl">Ödenen</div><div class="val" style="color:var(--success)" id="cariStatCollected">0 ₺</div></div>
+      <div><div class="lbl">Kalan</div><div class="val" style="color:var(--danger)" id="cariStatDebt">0 ₺</div></div>
+    </div>
+    <div class="cari-tab-bar">
+      <button class="cari-tab active" data-ctab="bilgi" onclick="cariTabSec('bilgi')">👤 Bilgiler</button>
+      <button class="cari-tab" data-ctab="siparis" onclick="cariTabSec('siparis')">📌 Sipariş</button>
+      <button class="cari-tab" data-ctab="fatura" onclick="cariTabSec('fatura')">🧾 Fatura</button>
+      <button class="cari-tab" data-ctab="gecmis" onclick="cariTabSec('gecmis')">📜 Geçmiş</button>
+      <button class="cari-tab" data-ctab="notlar" onclick="cariTabSec('notlar')">📝 Notlar</button>
+      <button class="cari-tab" data-ctab="wa" onclick="cariTabSec('wa')">💬 WhatsApp</button>
+    </div>
+    <div class="cari-panel active" data-cpanel="bilgi">
+      <div class="grid cols-2" style="margin-bottom:10px">
+        <label class="fld">Müşteri Türü<select id="cariEdMusteriTuru"><option value="bireysel">🙋 Bireysel</option><option value="kurumsal">🏢 Kurumsal</option></select></label>
+        <label class="fld">Telefon *<input type="tel" id="cariEdTelefon"></label>
+        <label class="fld" id="cariEdFirmaWrap">Firma<input type="text" id="cariEdFirma"></label>
+        <label class="fld" id="cariEdVergiWrap">Vergi No<input type="text" id="cariEdVergiNo"></label>
+        <label class="fld">Yetkili/Ad *<input type="text" id="cariEdAdSoyad"></label>
+        <label class="fld">E-posta<input type="email" id="cariEdMail"></label>
+        <label class="fld" style="grid-column:1/-1">Adres<textarea id="cariEdAdres" rows="2"></textarea></label>
+      </div>
+      <div style="background:var(--card2);border:1px solid var(--border);border-radius:var(--radiusSm);padding:12px;margin-bottom:10px">
+        <div style="font-size:12px;font-weight:800;color:var(--muted);margin-bottom:8px">🏷️ Etiketler</div>
+        <div class="etiket-secim" id="cariEtiketSecim"></div>
+      </div>
+      <div class="action-row"><button type="button" class="btn primary" onclick="cariMusteriBilgileriniKaydet()">💾 Kaydet</button></div>
+    </div>
+    <div class="cari-panel" data-cpanel="siparis">
+      <div id="cariSiparisOzet" style="background:#0a0a0a;border:1px solid var(--border);border-radius:var(--radiusSm);padding:12px;margin-bottom:10px;font-size:12.5px;color:var(--muted)"></div>
+      <div style="background:#0a0a0a;border:1px solid var(--border);border-radius:var(--radiusSm);padding:12px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px">
+     font-weight: 800;
+  cursor: pointer;
+  transition: .15s;
+  width: 100%;
+  margin-top: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+.btn-tahsil:hover {
+  background: var(--success);
+  color: #fff;
+}
+.btn-tahsil:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  background: rgba(34,197,94,.05);
+  color: var(--muted);
+  border-color: var(--border);
+}
+
+/* ===== SÜRÜKLE BIRAK (DRAG & DROP) ===== */
+.drag-handle {
+  cursor: grab;
+  user-select: none;
+  padding: 2px 6px;
+  color: var(--dim);
+  font-weight: 900;
+  font-size: 14px;
+  letter-spacing: -2px;
+  line-height: 1;
+  transition: color .15s;
+}
+.drag-handle:hover {
+  color: var(--neon);
+}
+.drag-handle:active {
+  cursor: grabbing;
+}
+.dragging {
+  opacity: 0.4 !important;
+  border: 1px dashed var(--neon) !important;
+}
+.drop-indicator {
+  border-top: 3px solid var(--neon) !important;
+  box-shadow: 0 -4px 12px var(--neon-soft);
+}
+.mini-card h3, .dash-list-card h3 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+/* =========================================
+   🌙 WEBARCH TARZI MODERN KARANLIK TEMA
+   (Sadece Görünüm - Verilere Etki Etmez)
+   ========================================= */
+
+/* 1. Genel Arka Plan ve Geçişler */
+body {
+  transition: all 0.3s ease;
+}
+
+/* 2. Kartlar, Paneller ve Pencereler (Yumuşak Köşeler, Hafif Şeffaflık) */
+.card, .mini-card, .table-panel, .dash-list-card, .stat, .dash-card, .hedef-box {
+  background: #111317 !important; /* Webarch'ın koyu gri/mavi tonu */
+  border-radius: 12px !important; /* Yumuşak köşeler */
+  border: 1px solid rgba(255, 255, 255, 0.05) !important; /* Çok ince, silik kenarlık */
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2) !important; /* Sade, derin olmayan gölge */
+}
+
+/* Kart başlıkları (Sade ve şık) */
+.card h2, .mini-card h3, .dash-list-card h3 {
+  color: #e2e8f0;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+/* 3. Butonlar (Webarch "Soft" Buton Stili) */
+.btn {
+  border-radius: 8px !important;
+  font-weight: 500;
+  border: 1px solid transparent;
+  transition: all 0.2s ease-in-out;
+}
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+/* Ana Butonlar (Primary) */
+.btn.primary {
+  background: #3b82f6 !important; /* Webarch mavisi */
+  border-color: #3b82f6 !important;
+  color: #ffffff !important;
+  box-shadow: 0 2px 6px rgba(59, 130, 246, 0.3) !important;
+}
+.btn.primary:hover {
+  background: #2563eb !important; /* Hover olunca biraz koyulaş */
+  border-color: #2563eb !important;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4) !important;
+}
+
+/* İkincil Butonlar (Ghost / Default) */
+.btn:not(.primary):not(.danger):not(.success):not(.warn) {
+  background: rgba(255, 255, 255, 0.03) !important;
+  color: #94a3b8 !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
+.btn:not(.primary):not(.danger):not(.success):not(.warn):hover {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #ffffff !important;
+}
+
+/* 4. Sekmeler (Tabs) - Sadece Alt Çizgi Değil, Yumuşak Kutu */
+nav.tabs {
+  border-bottom: none;
+  background: transparent;
+}
+.tab {
+  border-radius: 8px 8px 0 0 !important;
+  border-bottom: 2px solid transparent;
+  margin: 0 4px;
+}
+.tab:hover {
+  background: rgba(255, 255, 255, 0.03) !important;
+  color: #fff;
+}
+.tab.active {
+  background: #111317 !important;
+  color: #3b82f6 !important; /* Mavi vurgu */
+  border-bottom: 2px solid #3b82f6 !important;
+  box-shadow: 0 -4px 15px rgba(0,0,0,0.1);
+}
+
+/* 5. Tablolar (Ferah ve Temiz) */
+.table-wrap {
+  border-radius: 12px;
+  background: #111317;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+.table-wrap thead th {
+  background: rgba(0, 0, 0, 0.2) !important;
+  color: #94a3b8 !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important;
+  font-weight: 600;
+  padding: 14px 16px;
+}
+.table-wrap tbody td {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.03) !important;
+}
+.table-wrap tbody tr {
+  transition: background 0.2s ease;
+}
+.table-wrap tbody tr:hover {
+  background: rgba(255, 255, 255, 0.03) !important; /* Hover olunca hafif aydınlan */
+}
+
+/* 6. Giriş Alanları (Input, Select) */
+input, select, textarea {
+  border-radius: 8px !important;
+  background: rgba(0, 0, 0, 0.2) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  color: #e2e8f0 !important;
+  transition: all 0.2s ease;
+}
+input:focus, select:focus, textarea:focus {
+  background: rgba(0, 0, 0, 0.3) !important;
+  border-color: #3b82f6 !important; /* Odaklanınca mavi kenarlık */
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15) !important;
+}
+
+/* 7. Vurgu Renklerini Webarch Mavisine Çevirme (Kırmızı yerine) */
+:root, [data-theme="dark"] {
+  --neon: #3b82f6; /* Kırmızı yerine modern mavi */
+  --neon-hover: #2563eb;
+  --neon-soft: rgba(59, 130, 246, 0.15);
+}
+
+/* Sidebar, Header ve Navbar renkleri */
+header, nav.tabs {
+  background: #0b0e14 !important; /* Webarch'ın çok koyu lacivert/siyah tonu */
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+</style>
+</head>
+<body>
+
+<div id="loginOverlay">
+  <div class="login-box">
+    <div class="lg-logo">
+      <img src="eba-logo.png" alt="EBA" onerror="this.style.display='none';this.parentElement.innerHTML='🖨️'">
+    </div>
+    <h2>ESKİŞEHİR BASKI ATÖLYESİ</h2>
+    <div class="lg-sub">Yönetim Paneline Giriş</div>
+    <div class="lg-error" id="loginError"></div>
+    <div class="lg-fld">
+      <label>📧 E-posta</label>
+      <input type="email" id="loginEmail" placeholder="ornek@gmail.com" autocomplete="username">
+    </div>
+    <div class="lg-fld">
+      <label>🔒 Şifre</label>
+      <input type="password" id="loginPassword" placeholder="••••••••" autocomplete="current-password">
+    </div>
+    <button class="lg-btn" id="loginBtn" onclick="girisYap()">GİRİŞ YAP</button>
+    <div class="lg-info">💡 Firebase'de oluşturduğunuz<br>e-posta ve şifre ile giriş yapın.</div>
+  </div>
+</div>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <div class="logo">
+        <img src="eba-logo.png" alt="EBA" onerror="this.style.display='none';this.parentElement.innerHTML='🖨️'">
+      </div>
+      <div>
+        <h1>ESKİŞEHİR BASKI ATÖLYESİ</h1>
+        <div class="ver">YÖNETİM PANELİ · v9.7</div>
+      </div>
+    </div>
+    <div class="head-tools">
+      <div id="kullaniciBadge" title="Profil" onclick="profilModalAc()" style="cursor:pointer">
+        <span class="u-dot"></span>
+        <span class="u-mail" id="kullaniciMail">—</span>
+      </div>
+      <button class="btn-cikis" onclick="cikisYap()" title="Oturumu kapat">🚪 Çıkış</button>
+      <button class="btn-bildirim" id="bildirimBtn" onclick="hatirlatmalarAc()">🔔 <span id="bildirimSayi" class="bildirim-sayi" style="display:none">0</span></button>
+      <div class="chip senkron" id="senkronChip" onclick="manuelSenkron()" title="Senkron durumu — tıkla ve şimdi senkronize et">
+        ☁️ <span class="k">Senkron:</span> <b id="senkronText">—</b>
+      </div>
+      <div class="chip" id="yedekChip" onclick="yedekKontrolVeAc()">💾 <span class="k">Yedek:</span> <b id="yedekDurumText">--</b></div>
+      <button class="btn sm" onclick="kurtarEsitle()">🔄 Eşitle</button>
+      <button class="btn-gizle" id="gizleBtn" onclick="toggleGizliMod()"><span id="gizleIcon">👁️</span> <span id="gizleText">Göster</span></button>
+      <div class="theme-switch">
+     <button data-theme-btn="dark" class="active" title="Karanlık">🌙</button>
+    <button data-theme-btn="coffee" title="Coffee">☕</button>
+  </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs">
+  <div class="tabs-inner">
+    <button class="tab active" data-page="anasayfa">🏠 Ana Sayfa</button>
+    <button class="tab" data-page="panel">📊 Siparişler</button>
+    <button class="tab" data-page="ekle">➕ Ekle</button>
+    <button class="tab" data-page="musteri-rehber">👥 Müşteri Rehberi</button>
+    <button class="tab" data-page="rapor">📈 Rapor</button>
+    <button class="tab gizli" data-page="ciro">💰 Ciro</button>
+    <button class="tab" data-page="ayarlar">⚙️ Ayarlar</button>
+    <button class="tab" data-page="bulut">☁️ Bulut</button>
+  </div>
+</nav>
+
+<header class="mobil-header">
+  <div class="m-logo">
+    <img src="eba-logo.png" alt="EBA" onerror="this.style.display='none';this.parentElement.innerHTML='🖨️'">
+  </div>
+  <div class="m-title">
+    Eskişehir Baskı
+    <small>YÖNETİM PANELİ</small>
+  </div>
+  <button class="m-icon" onclick="mobilAraAc()" title="Ara">🔍</button>
+  <button class="m-icon" onclick="mobilMenuAc()" title="Menü">☰</button>
+</header>
+
+<main>
+
+<section class="page active" id="page-anasayfa">
+  <div class="page-scroll">
+    <div class="masaustu-gorunum">
+      <div class="dash-3col">
+        <aside class="dash-side" id="colLeft">
+          <div class="mini-card mobil-gizle" draggable="true" data-drag-id="takvim">
+            <div class="takvim-head">
+              <button onclick="takvimAyDegistir(-1)">◀</button>
+              <div class="ay-yaz" id="takvimAyYaz">—</div>
+              <button onclick="takvimAyDegistir(1)">▶</button>
+            </div>
+            <div class="takvim-grid" id="takvimGrid"></div>
+            <div style="margin-top:10px;display:flex;justify-content:space-between;align-items:center;font-size:10.5px;color:var(--muted);font-weight:700">
+              <span><span style="display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--warn);margin-right:4px"></span>Teslim var</span>
+              <button class="btn xs ghost" onclick="takvimBuguneDon()" style="padding:2px 6px;font-size:10px">Bugün</button>
+            </div>
+            <div id="takvimDetay" style="margin-top:10px"></div>
+          </div>
+          <div class="mini-card mobil-gizle" draggable="true" data-drag-id="hava">
+            <h3><span class="drag-handle">⋮⋮</span> <span class="ic">⛅</span> Hava Durumu</h3>
+            <div class="hava-ana" id="havaAna"><div class="ha-temp">--°</div><div class="ha-aciklama">Eskişehir</div></div>
+            <div class="hava-row" id="havaRow"></div>
+          </div>
+          <div class="mini-card mobil-gizle" draggable="true" data-drag-id="kur">
+            <h3><span class="drag-handle">⋮⋮</span> <span class="ic">💵</span> Döviz Kurları</h3>
+            <div id="kurPano">
+              <div class="kur-row"><span class="kr-lbl">🇺🇸 USD</span><span class="kr-vals"><span><span class="kur-baslik">Alış</span><span class="kur-alis">--</span></span><span><span class="kur-baslik">Satış</span><span class="kur-satis">--</span></span></span></div>
+              <div class="kur-row"><span class="kr-lbl">🇪🇺 EUR</span><span class="kr-vals"><span><span class="kur-baslik">Alış</span><span class="kur-alis">--</span></span><span><span class="kur-baslik">Satış</span><span class="kur-satis">--</span></span></span></div>
+              <div class="kur-row"><span class="kr-lbl">🇬🇧 GBP</span><span class="kr-vals"><span><span class="kur-baslik">Alış</span><span class="kur-alis">--</span></span><span><span class="kur-baslik">Satış</span><span class="kur-satis">--</span></span></span></div>
+            </div>
+          </div>
+          <div class="mini-card mobil-gizle" draggable="true" data-drag-id="bulut" style="border-left:3px solid var(--success)">
+            <h3><span class="drag-handle">⋮⋮</span> <span class="ic">☁️</span> Bulut Durumu</h3>
+            <div id="bulutDurumMini" style="font-size:12px;color:var(--muted)">Bağlanıyor...</div>
+          </div>
+        </aside>
+        <div class="dash-mid" id="colMid">
+          <div id="hatirlatmaPanel"></div>
+          <div class="dash-grid" style="margin-bottom:0" draggable="true" data-drag-id="kpiGrid">
+            <div class="dash-card" onclick="dashboardStatFiltrele('aktif');goTab('panel')"><div class="dc-icon">📋</div><div class="dc-lbl">Aktif İşler</div><div class="dc-val" id="d-acik">0</div></div>
+            <div class="dash-card c-yellow" onclick="dashboardStatFiltrele('hazirlaniyor');goTab('panel')"><div class="dc-icon">⚙️</div><div class="dc-lbl">Hazırlanıyor</div><div class="dc-val" id="d-prep">0</div></div>
+            <div class="dash-card c-green" onclick="dashboardStatFiltrele('hazir');goTab('panel')"><div class="dc-icon">✅</div><div class="dc-lbl">Hazır</div><div class="dc-val" id="d-ready">0</div></div>
+            <div class="dash-card c-blue" onclick="dashboardStatFiltrele('teslim');goTab('panel')"><div class="dc-icon">📦</div><div class="dc-lbl">Teslim</div><div class="dc-val" id="d-done">0</div></div>
+            <div class="dash-card" onclick="dashboardStatFiltrele('acil');goTab('panel')"><div class="dc-icon">🔴</div><div class="dc-lbl">Acil</div><div class="dc-val" id="d-acil" style="color:var(--danger)">0</div></div>
+            <div class="dash-card c-purple gizli" onclick="dashboardStatFiltrele('faturali');goTab('panel')"><div class="dc-icon">🧾</div><div class="dc-lbl">Faturalı</div><div class="dc-val" id="d-faturali" style="color:var(--purple)">0</div></div>
+            <div class="dash-card c-green gizli" onclick="goTab('ciro')"><div class="dc-icon">💰</div><div class="dc-lbl">Bu Ay Ciro</div><div class="dc-val" id="d-aylik" style="color:var(--success);font-size:20px">0 ₺</div></div>
+            <div class="dash-card c-dim gizli" onclick="goTab('ciro')"><div class="dc-icon">⏳</div><div class="dc-lbl">Alacak</div><div class="dc-val" id="d-alacak" style="color:var(--warn);font-size:20px">0 ₺</div></div>
+            <div class="dash-card c-dim gizli" onclick="goTab('ciro')"><div class="dc-icon">💵</div><div class="dc-lbl">Toplam Kalan Bakiye</div><div class="dc-val" id="d-kalanBakiye" style="color:var(--danger);font-size:20px">0 ₺</div></div>
+          </div>
+          <div class="dash-row" style="margin-bottom:0">
+            <div class="dash-list-card" draggable="true" data-drag-id="yaklasan">
+              <h3><span class="drag-handle">⋮⋮</span> 🚨 Bu Hafta Teslim</h3>
+              <div class="list-scroll" id="d-yaklasanList"></div>
+            </div>
+            <div class="dash-list-card" draggable="true" data-drag-id="acilList">
+              <h3><span class="drag-handle">⋮⋮</span> 🔥 Acil İşler</h3>
+              <div class="list-scroll" id="d-acilList"></div>
+            </div>
+          </div>
+          <div class="dash-row" style="margin-bottom:0">
+            <div class="dash-list-card" draggable="true" data-drag-id="sonList">
+              <h3><span class="drag-handle">⋮⋮</span> 🆕 Son Siparişler</h3>
+              <div class="list-scroll" id="d-sonList"></div>
+            </div>
+            <div class="dash-list-card" draggable="true" data-drag-id="durumOzet">
+              <h3><span class="drag-handle">⋮⋮</span> 📊 Durum Özeti</h3>
+              <div id="d-durumOzet" style="padding:6px 0"></div>
+            </div>
+          </div>
+          <div class="mini-card" draggable="true" data-drag-id="hizliIslem">
+            <h3><span class="drag-handle">⋮⋮</span> <span class="ic">⚡</span> Hızlı İşlemler</h3>
+            <div class="action-row">
+              <button class="btn primary" onclick="musteriSecAc()">👥 Kayıtlı Müşteri</button>
+              <button class="btn" onclick="goTab('ekle')">➕ Yeni Sipariş</button>
+              <button class="btn" onclick="goTab('musteri-rehber')">👥 Müşteri Rehberi</button>
+              <button class="btn" onclick="goTab('rapor')">📈 Rapor</button>
+              <button class="btn gizli" onclick="goTab('ciro')">💰 Ciro</button>
+            </div>
+          </div>
+        </div>
+        <aside class="dash-side" id="colRight">
+          <div class="mini-card mobil-gizle" draggable="true" data-drag-id="aktivite">
+            <h3><span class="drag-handle">⋮⋮</span> <span class="ic">📋</span> Son Aktiviteler <span class="badge-mini" id="aktiviteSayi">0</span></h3>
+            <div id="aktiviteAkisi" style="max-height:280px;overflow-y:auto"></div>
+          </div>
+          <div class="mini-card" draggable="true" data-drag-id="hizliNot">
+            <h3><span class="drag-handle">⋮⋮</span> <span class="ic">📝</span> Hızlı Notlar</h3>
+            <textarea id="hizliNotInput" class="not-yazma" placeholder="Not yaz..." rows="3"></textarea>
+            <button type="button" class="btn sm primary" style="margin-top:8px;width:100%;justify-content:center" onclick="hizliNotEkle()">💾 Notu Kaydet</button>
+            <div id="hizliNotlarListe" style="margin-top:12px;max-height:200px;overflow-y:auto"></div>
+          </div>
+        </aside>
+      </div>
+    </div>
+    <div class="mobil-gorunum">
+      <div class="m-body">
+        <div class="m-greet" id="mGreet">Günaydın 👋</div>
+        <div class="m-greet-sub" id="mGreetSub">Yükleniyor...</div>
+        <div class="m-kpi">
+          <div class="k b" onclick="dashboardStatFiltrele('aktif');goTab('panel')"><div class="num" id="m-acik">0</div><div class="lbl">Aktif İş</div></div>
+          <div class="k y" onclick="dashboardStatFiltrele('hazirlaniyor');goTab('panel')"><div class="num" id="m-prep">0</div><div class="lbl">Hazırlanıyor</div></div>
+          <div class="k r" onclick="dashboardStatFiltrele('acil');goTab('panel')"><div class="num" id="m-acil">0</div><div class="lbl">Acil</div></div>
+          <div class="k g" onclick="dashboardStatFiltrele('teslim');goTab('panel')"><div class="num" id="m-done">0</div><div class="lbl">Teslim</div></div>
+        </div>
+        <div class="m-section">
+          <div class="m-section-head"><h3>🔥 Aktif İşler</h3><button class="more" onclick="goTab('panel')">Tümü →</button></div>
+          <div id="m-aktifListe"></div>
+        </div>
+        <div class="m-section">
+          <div class="m-section-head"><h3>🚚 Bugün Teslim</h3><button class="more" onclick="goTab('panel')">Tümü →</button></div>
+          <div id="m-bugunTeslimListe"></div>
+        </div>
+        <div class="m-section">
+          <div class="m-section-head"><h3>🆕 Son Siparişler</h3><button class="more" onclick="goTab('panel')">Tümü →</button></div>
+          <div id="m-sonSiparisListe"></div>
+        </div>
+        <div class="m-section">
+          <div class="m-section-head"><h3>📝 Hızlı Notlar</h3></div>
+          <textarea id="mHizliNotInput" class="m-note-input" placeholder="Not yaz..." rows="2"></textarea>
+          <button type="button" class="m-note-btn" onclick="hizliNotEkle()">💾 Notu Kaydet</button>
+          <div class="m-note-list" id="mHizliNotlarListe"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="page-panel">
+  <div class="stat-pills">
+    <div class="stat-pill active" data-stat="aktif" onclick="dashboardStatFiltrele('aktif')">Aktif İşler <span class="cnt" id="cnt-tumu">0</span></div>
+    <div class="stat-pill" data-stat="hazirlaniyor" onclick="dashboardStatFiltrele('hazirlaniyor')">Hazırlanıyor <span class="cnt" id="cnt-prep">0</span></div>
+    <div class="stat-pill" data-stat="hazir" onclick="dashboardStatFiltrele('hazir')">Hazır <span class="cnt" id="cnt-ready">0</span></div>
+    <div class="stat-pill" data-stat="teslim" onclick="dashboardStatFiltrele('teslim')">Teslim <span class="cnt" id="cnt-done">0</span></div>
+	      <div class="stat-pill" data-stat="iptal" onclick="dashboardStatFiltrele('iptal')" style="border-color:var(--danger)">❌ İptal Edilenler <span class="cnt" id="cnt-iptal">0</span></div>
+    <div class="stat-pill" data-stat="acil" onclick="dashboardStatFiltrele('acil')">🔴 Acil <span class="cnt" id="cnt-acil">0</span></div>
+    <div class="stat-pill gizli" data-stat="faturali" onclick="dashboardStatFiltrele('faturali')">🧾 Faturalı <span class="cnt" id="cnt-fat">0</span></div>
+  </div>
+  <div class="table-panel">
+    <div class="table-header">
+      <h2>📋 Sipariş Listesi <span style="color:var(--muted);font-weight:600;font-size:12px" id="listCount">(0 kayıt)</span></h2>
+      <div class="filters">
+        <input type="text" id="searchBox" placeholder="🔍 Müşteri, takip no, ürün ara...">
+        <button type="button" class="btn sm primary" id="mobilFiltreBtn" onclick="mobilFiltreAc()">⚙️ Filtre <span class="aktif-filtre" id="aktifFiltreSayi">0</span></button>
+        <select id="filterPriority"><option value="">Öncelik</option><option value="acil">🔴 Acil</option><option value="vip">🟡 VIP</option><option value="normal">🟢 Normal</option></select>
+        <select id="filterPayment"><option value="">Ödeme</option><option value="bekliyor">⏳ Bekliyor</option><option value="alindi">✅ Alındı</option></select>
+        <select id="filterPersonel"><option value="">Usta</option></select>
+        <button class="btn sm ghost" onclick="clearFilters()">✖ Sıfırla</button>
+        <button class="btn sm primary" onclick="musteriSecAc()">👥 Müşteriden Aç</button>
+        <button class="btn sm" onclick="topluListe()">📋 Toplu</button>
+        <button class="btn sm" onclick="exportCSV()">⬇️ CSV</button>
+      </div>
+    </div>
+    <div id="mobilFiltreOverlay" onclick="mobilFiltreKapat()"></div>
+    <div id="mobilFiltrePanel">
+      <h4>⚙️ Filtreler</h4>
+      <label class="fld">🚨 Öncelik
+        <select id="mobilFilterPriority">
+          <option value="">Tümü</option>
+          <option value="acil">🔴 Acil</option>
+          <option value="vip">🟡 VIP</option>
+          <option value="normal">🟢 Normal</option>
+        </select>
+      </label>
+      <label class="fld">💳 Ödeme Durumu
+        <select id="mobilFilterPayment">
+          <option value="">Tümü</option>
+          <option value="bekliyor">⏳ Bekliyor</option>
+          <option value="alindi">✅ Alındı</option>
+        </select>
+      </label>
+      <label class="fld">👷 Usta
+        <select id="mobilFilterPersonel">
+          <option value="">Tümü</option>
+        </select>
+      </label>
+      <div class="filter-actions">
+        <button type="button" class="btn ghost" onclick="mobilFiltreSifirla()">✖ Sıfırla</button>
+        <button type="button" class="btn primary" onclick="mobilFiltreUygula()">✅ Uygula</button>
+      </div>
+    </div>
+    <div class="bulk-bar" id="bulkBar">
+      <div class="bb-info"><span id="bulkCount">0</span> seçili</div>
+      <button class="btn sm success" onclick="topluDurumDegistir('hazir')">✅ Hazır</button>
+      <button class="btn sm success" onclick="topluDurumDegistir('teslim')">📦 Teslim</button>
+      <button class="btn sm warn" onclick="topluDurumDegistir('hazirlaniyor')">⚙️ Hazırlanıyor</button>
+      <button class="btn sm" onclick="topluWhatsApp()">💬 WhatsApp</button>
+      <button class="btn sm" onclick="topluPNG()">🖼️ PNG</button>
+      <button class="btn sm danger" onclick="topluSil()">🗑️ Sil</button>
+      <button class="btn sm ghost" onclick="bulkSecimiTemizle()">✖ Temizle</button>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr>
+          <th style="width:36px"><input type="checkbox" class="row-check" id="checkAll" onclick="toggleTumSecim(this)"></th>
+          <th style="width:130px">Durum & Öncelik</th>
+          <th style="width:220px">Müşteri / Firma</th>
+          <th style="width:310px">Kalemler</th>
+          <th style="width:110px">Teslim</th>
+          <th style="width:160px;text-align:right">Tutar & Ödeme</th>
+	  <th style="width:110px;text-align:right">💰 Maliyet</th>
+        </tr></thead>
+        <tbody id="ordersTbody"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="page-ekle">
+  <div class="page-scroll">
+    <div class="card" style="margin:12px">
+      <h2><span class="ic">📝</span> <span id="formTitle">Sipariş Kaydı</span></h2>
+      <div class="section-sub" id="formHint">Yeni sipariş oluştur.</div>
+      <div class="action-row" style="margin-bottom:14px">
+        <button type="button" class="btn sm primary" onclick="musteriSecAc()">👥 Kayıtlı Müşteriden Seç</button>
+        <button type="button" class="btn sm warn" onclick="sablonSecModalAc()">📁 Şablondan Yükle</button>
+        <button type="button" class="btn sm" onclick="sablonOlarakKaydet()">💾 Şablon Kaydet</button>
+        <button type="button" class="btn sm ghost" onclick="taslakSilVeTemizle()">🧹 Taslağı Sil</button>
+      </div>
+      <div class="grid cols-3" style="margin-bottom:14px">
+        <div>
+          <label class="fld">👤 Müşteri Türü</label>
+          <div class="toggle-group" id="tgMusteriTuru">
+            <input type="radio" name="musteriTuru" id="mt-b" value="bireysel" checked><label for="mt-b">🙋 Bireysel</label>
+            <input type="radio" name="musteriTuru" id="mt-k" value="kurumsal"><label for="mt-k">🏢 Kurumsal</label>
+          </div>
+        </div>
+        <div>
+          <label class="fld">🚨 İş Önceliği</label>
+          <div class="toggle-group">
+            <input type="radio" name="oncelik" id="on-n" value="normal" checked><label for="on-n">🟢 Normal</label>
+            <input type="radio" name="oncelik" id="on-v" value="vip"><label for="on-v">🟡 VIP</label>
+            <input type="radio" name="oncelik" id="on-a" value="acil"><label for="on-a">🔴 Acil</label>
+          </div>
+        </div>
+        <div>
+          <label class="fld">📌 Sipariş Durumu</label>
+          <div class="toggle-group">
             <input type="radio" name="durum" id="du-y" value="yeni" checked><label for="du-y">Yeni</label>
             <input type="radio" name="durum" id="du-h" value="hazirlaniyor"><label for="du-h">Hazırlanıyor</label>
             <input type="radio" name="durum" id="du-r" value="hazir"><label for="du-r">Hazır</label>
@@ -1427,6 +2253,8 @@ header, nav.tabs {
       <div class="stat b3"><div class="lbl">Tahsil Edilen</div><div class="num" id="c-paid">0 ₺</div></div>
       <div class="stat b4"><div class="lbl">Bekleyen</div><div class="num" id="c-pending">0 ₺</div></div>
       <div class="stat b2"><div class="lbl">Ortalama</div><div class="num" id="c-avg">0 ₺</div></div>
+	          <div class="stat b2" style="border-left-color:var(--warn)"><div class="lbl">💸 Toplam Maliyet</div><div class="num" id="c-maliyet" style="color:var(--warn)">0 ₺</div></div>
+      <div class="stat b3"><div class="lbl">💰 Net Kâr</div><div class="num" id="c-netkar" style="color:var(--success)">0 ₺</div></div>
     </div>
     <div class="card" style="margin:0 12px 14px"><h2><span class="ic">📈</span> Trend</h2><canvas id="trendCanvas" class="trend-canvas"></canvas></div>
     <div class="card" style="margin:0 12px 14px"><h2><span class="ic">📊</span> Aylık Ciro</h2><div id="monthlyBars"></div></div>
@@ -1598,806 +2426,6 @@ header, nav.tabs {
     <div class="cari-panel" data-cpanel="siparis">
       <div id="cariSiparisOzet" style="background:#0a0a0a;border:1px solid var(--border);border-radius:var(--radiusSm);padding:12px;margin-bottom:10px;font-size:12.5px;color:var(--muted)"></div>
       <div style="background:#0a0a0a;border:1px solid var(--border);border-radius:var(--radiusSm);padding:12px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px">
-        <label class="fld" style="font-size:11px">Ödeme<select id="cariQuickOdemeDurumu"><option value="alindi">✅ Alındı</option><option value="bekliyor">⏳ Bekliyor</option></select></label>
-        <label class="fld" style="font-size:11px">Tür<select id="cariQuickOdemeTuru"><option value="kart">💳 Kart</option><option value="havale">🏦 Havale</option><option value="nakit">💵 Nakit</option></select></label>
-        <label class="fld" style="font-size:11px">Durum<select id="cariQuickDurum"><option value="yeni">Yeni</option><option value="hazirlaniyor">Hazırlanıyor</option><option value="hazir">Hazır</option><option value="teslim">Teslim</option></select></label>
-        <label class="fld" style="font-size:11px">Öncelik<select id="cariQuickOncelik"><option value="normal">🟢 Normal</option><option value="vip">🟡 VIP</option><option value="acil">🔴 Acil</option></select></label>
-      </div>
-      <div style="background:#0a0a0a;border:1px solid var(--border);border-radius:var(--radiusSm);padding:12px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px">
-        <label class="fld" style="font-size:11px">Alınan Kapora (₺)<input type="number" id="cariQuickKapora" min="0" step="0.01" value="0"></label>
-        <div class="fld" style="font-size:11px">Kalan Bakiye<div id="cariQuickKalan" style="background:var(--card2);border:1px solid var(--border);border-radius:5px;padding:8px 11px;font-weight:800;color:var(--danger);font-size:13px;text-align:right">0,00 ₺</div></div>
-        <div class="fld" style="font-size:11px">Toplam<div id="cariQuickToplam" style="background:var(--card2);border:1px solid var(--border);border-radius:5px;padding:8px 11px;font-weight:800;color:var(--success);font-size:13px;text-align:right">0,00 ₺</div></div>
-      </div>
-      
-      <!-- Kalan Bakiye Tamamlandı Butonu -->
-      <button type="button" class="btn-tahsil" id="btnKalanBakiyeTamamla" onclick="kalanBakiyeTamamla()" style="display:none;">
-        ✅ Kalan Bakiye Tahsil Edildi (Tamamlandı)
-      </button>
-
-      <label class="fld" style="margin-top:10px">👷 Usta<select id="cariQuickUsta"><option value="">— Seçilmedi —</option></select></label>
-      <div class="action-row" style="margin-top:10px"><button type="button" class="btn primary" onclick="cariPopupDurumlariKaydet()">💾 Güncelle</button></div>
-      <div class="action-row" style="margin-top:10px;border-top:1px dashed var(--border);padding-top:10px">
-        <button type="button" class="btn success" onclick="cariPopupYeniSiparis()">➕ Yeni Sipariş</button>
-        <button type="button" class="btn" onclick="cariPopupBuSiparisiDuzenle()">✏️ Düzenle</button>
-        <button type="button" class="btn" onclick="cariPopupPngFis()">🖼️ PNG</button>
-        <button type="button" class="btn" onclick="cariPopupUstaFisi()">🎫 Usta Fişi</button>
-        <button type="button" class="btn" onclick="cariPopupHazirlik()">🖨️ A4</button>
-        <button type="button" class="btn danger" onclick="cariPopupSiparisiSil()">🗑️ Çöp Kutusuna At</button>
-      </div>
-    </div>
-    <div class="cari-panel" data-cpanel="fatura">
-      <div class="invoice-box">
-        <div id="faturaDurumBox" class="invoice-status no">🧾 Fatura kesilmedi</div>
-        <label class="fld">Fatura No<input type="text" id="cariFaturaNo"></label>
-        <label class="fld">Fatura Tarihi<input type="date" id="cariFaturaTarih"></label>
-        <label class="fld">Fatura Tutarı (₺)<input type="number" id="cariFaturaTutar" step="0.01" min="0"></label>
-        <label class="fld">Not<input type="text" id="cariFaturaNot"></label>
-      </div>
-      <div class="action-row" style="margin-top:10px">
-        <button type="button" class="btn primary" onclick="cariFaturaKaydet()">💾 Kaydet</button>
-        <button type="button" class="btn danger" onclick="cariFaturaSil()">🗑️ Sil</button>
-      </div>
-    </div>
-    <div class="cari-panel" data-cpanel="gecmis">
-      <div style="max-height:340px;overflow-y:auto;border:1px solid var(--border);border-radius:var(--radiusSm)">
-        <table class="mini"><thead><tr><th>Takip</th><th>Tarih</th><th>Kalemler</th><th style="text-align:right">Tutar</th><th style="text-align:right">Kapora</th><th style="text-align:right">Kalan</th><th>Durum</th><th>Ödeme</th><th>Fatura</th></tr></thead><tbody id="cariHistoryTableBody"></tbody></table>
-      </div>
-    </div>
-    <div class="cari-panel" data-cpanel="notlar">
-      <div style="display:flex;gap:8px;margin-bottom:10px">
-        <input type="text" id="cariYeniNot" placeholder="Not yaz..." style="flex:1">
-        <button type="button" class="btn primary" onclick="cariNotEkle()">+ Ekle</button>
-      </div>
-      <div id="cariNotlarList"></div>
-    </div>
-   <div class="cari-panel" data-cpanel="wa">
-  <p class="section-sub">Şablon seç → mesaj hazırlanır → WhatsApp'ta açılır.</p>
-  <div class="action-row" style="margin-bottom:12px">
-    <button type="button" class="btn success" onclick="waOnizle('siparis')">📩 Sipariş Alındı</button>
-    <button type="button" class="btn success" onclick="waOnizle('hazir')">🎉 Sipariş Hazır</button>
-    <button type="button" class="btn warn" onclick="waOnizle('odeme')">💳 Ödeme Hatırlatma</button>
-    <button type="button" class="btn warn" onclick="waOnizle('teslim')">📅 Teslim Hatırlatma</button>
-  </div>
-  <div class="action-row" style="margin-bottom:12px">
-    <button type="button" class="btn danger" onclick="waOnizle('iptal')">❌ İptal Bildirimi</button>
-    <button type="button" class="btn danger" onclick="waOnizle('gecikme')">⏰ Gecikme Bildirimi</button>
-    <button type="button" class="btn primary" onclick="waOnizle('tesekkur')">🙏 Teşekkür</button>
-  </div>
-  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
-    <span style="font-size:12px;color:var(--muted);font-weight:700">📱 Önizleme:</span>
-    <button type="button" class="btn sm primary" onclick="waGonderAktif()">💬 WhatsApp'ta Aç</button>
-  </div>
-  <textarea id="waOnizleme" rows="14" readonly style="font-family:monospace;font-size:11.5px;background:var(--card2);border:1px solid var(--border);border-radius:6px;padding:10px;width:100%;margin-top:6px"></textarea>
-</div>
-    <div class="action-row" style="border-top:1px solid var(--border);padding-top:12px">
-      <button type="button" class="btn danger" onclick="cariPopupMusteriyiSil()">👥 Cariyi Sil</button>
-      <button type="button" class="btn" onclick="cariModalKapat()">Kapat</button>
-    </div>
-  </div>
-</div>
-
-<div class="modal-overlay" id="hatirlatmaModal">
-  <div class="modal-card" style="max-width:720px">
-    <h3><span>🔔 Hatırlatmalar</span><button class="modal-close" onclick="hatirlatmalarKapat()">✕</button></h3>
-    <div id="hatirlatmaModalIcerik"></div>
-    <div class="action-row" style="margin-top:10px; border-top:1px dashed var(--border); padding-top:10px;">
-      <button type="button" class="btn primary" style="flex:1" onclick="tumHatirlatmalariOkunduYap()">✅ Tümünü Okundu Say</button>
-    </div>
-  </div>
-</div>
-
-<div class="modal-overlay" id="sablonSecModal">
-  <div class="modal-card" style="max-width:600px">
-    <h3><span>📁 Şablon Seç</span><button class="modal-close" onclick="sablonSecModalKapat()">✕</button></h3>
-    <div id="sablonSecListe"></div>
-  </div>
-</div>
-
-<div class="modal-overlay" id="taslakModal">
-  <div class="modal-card" style="max-width:480px">
-    <h3><span>📝 Kaydedilmemiş Taslak</span><button class="modal-close" onclick="taslakModalKapat()">✕</button></h3>
-    <p style="font-size:13px;line-height:1.6">Önceki oturumdan kaydedilmemiş bir taslak bulundu. Devam?</p>
-    <div id="taslakOzet" style="background:var(--card2);border:1px solid var(--border);border-radius:var(--radiusSm);padding:12px;font-size:12.5px"></div>
-    <div class="action-row">
-      <button type="button" class="btn primary" style="flex:1" onclick="taslakDevamEt()">✅ Devam Et</button>
-      <button type="button" class="btn danger" onclick="taslakSilVeKapat()">🗑️ Taslağı Sil</button>
-    </div>
-  </div>
-</div>
-
-<div class="modal-overlay" id="raporModal">
-  <div class="modal-card" style="max-width:780px">
-    <h3><span>📈 Rapor</span><button class="modal-close" onclick="raporModalKapat()">✕</button></h3>
-    <div class="action-row" style="margin-bottom:6px">
-      <button class="btn" id="raporBtnHafta" onclick="raporTipiSec('haftalik')">📅 Bu Hafta</button>
-      <button class="btn primary" id="raporBtnAy" onclick="raporTipiSec('aylik')">📊 Bu Ay</button>
-      <button class="btn" id="raporBtnTum" onclick="raporTipiSec('tumu')">📈 Tümü</button>
-    </div>
-    <div class="rapor-onizleme" id="raporOnizleme"></div>
-    <div class="action-row">
-      <button type="button" class="btn primary" onclick="raporYazdir()">🖨️ Yazdır / PDF</button>
-      <button type="button" class="btn" onclick="raporModalKapat()">Kapat</button>
-    </div>
-  </div>
-</div>
-
-<div class="modal-overlay" id="profilModal">
-  <div class="modal-card" style="max-width:640px">
-    <h3>
-      <span>👤 Profilim</span>
-      <button class="modal-close" onclick="profilModalKapat()">✕</button>
-    </h3>
-
-    <div style="background:var(--card2);border:1px solid var(--border);border-radius:var(--radiusSm);padding:14px">
-      <div class="profil-row"><span class="lbl">📧 E-posta</span><b id="profilEmail">—</b></div>
-      <div class="profil-row"><span class="lbl">🆔 Kullanıcı ID</span><span id="profilUID" style="font-family:monospace;font-size:11px">—</span></div>
-      <div class="profil-row"><span class="lbl">📅 Kayıt Tarihi</span><span id="profilOlusturma">—</span></div>
-      <div class="profil-row" style="margin-bottom:0"><span class="lbl">🕐 Son Giriş</span><span id="profilSonGiris">—</span></div>
-    </div>
-
-    <div class="profil-section">
-      <div class="profil-section-title">👤 Görünen Ad</div>
-      <div style="display:flex;gap:8px">
-        <input type="text" id="profilAd" placeholder="Ad Soyad" style="flex:1">
-        <button class="btn primary" onclick="profilAdKaydet()">💾 Kaydet</button>
-      </div>
-    </div>
-
-    <div class="profil-section">
-      <div class="profil-section-title">🔒 Şifre Değiştir</div>
-      <label class="fld">Mevcut Şifre<input type="password" id="profilEskiSifre" autocomplete="current-password"></label>
-      <div class="grid cols-2" style="margin-top:8px">
-        <label class="fld">Yeni Şifre<input type="password" id="profilYeniSifre" autocomplete="new-password"></label>
-        <label class="fld">Yeni Şifre (tekrar)<input type="password" id="profilYeniSifre2" autocomplete="new-password"></label>
-      </div>
-      <button class="btn primary" style="margin-top:10px;width:100%;justify-content:center" onclick="profilSifreDegistir()">🔒 Şifreyi Değiştir</button>
-    </div>
-
-    <div class="profil-section">
-      <div class="profil-section-title">📧 E-posta Değiştir</div>
-      <label class="fld">Yeni E-posta<input type="email" id="profilYeniEmail" placeholder="yeni@mail.com"></label>
-      <label class="fld" style="margin-top:8px">Mevcut Şifre<input type="password" id="profilEmailSifre"></label>
-      <button class="btn primary" style="margin-top:10px;width:100%;justify-content:center" onclick="profilEmailDegistir()">📧 E-postayı Değiştir</button>
-    </div>
-
-    <div class="profil-section">
-      <div class="profil-section-title">🔑 Şifre Sıfırlama</div>
-      <p style="font-size:12px;color:var(--muted);margin-bottom:10px;line-height:1.5">
-        Kayıtlı e-posta adresinize şifre sıfırlama bağlantısı gönderilir. Mevcut şifrenizi hatırlamıyorsanız bu yöntemi kullanın.
-      </p>
-      <button class="btn warn" style="width:100%;justify-content:center" onclick="profilSifreSifirlaGonder()">📧 Sıfırlama E-postası Gönder</button>
-    </div>
-
-    <div class="action-row" style="border-top:1px solid var(--border);padding-top:12px">
-      <button class="btn" style="flex:1;justify-content:center" onclick="profilModalKapat()">Kapat</button>
-    </div>
-  </div>
-</div>
-
-<div id="toasts"></div>
-
-<script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-app.js";
-import {
-  getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged,
-  updateProfile, updateEmail, updatePassword, sendPasswordResetEmail,
-  EmailAuthProvider, reauthenticateWithCredential
-} from "https://www.gstatic.com/firebasejs/12.19.0/firebase-auth.js";
-import {
-  getFirestore, doc, getDoc, setDoc, onSnapshot,
-  collection, getDocs, writeBatch
-} from "https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js";
-
-const firebaseConfig = {
-  apiKey: "AIzaSyBx3RVJLI36wz3kCYe2ZcaSC6c1uGErqVo",
-  authDomain: "eskisehir-baski-atolyesi.firebaseapp.com",
-  projectId: "eskisehir-baski-atolyesi",
-  storageBucket: "eskisehir-baski-atolyesi.firebasestorage.app",
-  messagingSenderId: "935289776115",
-  appId: "1:935289776115:web:89e7f50a1fa306bce0d486"
-};
-
-let fbApp, fbAuth, fbDb, fbHazir = false;
-let aktifKullanici = null;
-let sonYazmaZamani = 0;
-let uygulamaBaslatildi = false;
-
-try {
-  fbApp = initializeApp(firebaseConfig);
-  fbAuth = getAuth(fbApp);
-  fbDb = getFirestore(fbApp);
-  fbHazir = true;
-  console.log('✅ Firebase hazır');
-} catch(e) {
-  console.error('Firebase init hatası:', e);
-}
-
-const $ = id => document.getElementById(id);
-const fmt = n => (Number(n)||0).toLocaleString('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2}) + ' ₺';
-const fmtNum = n => (Number(n)||0).toLocaleString('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2});
-const uid = () => 'id-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2,8);
-const trLower = s => String(s==null?'':s).toLocaleLowerCase('tr-TR');
-
-function normalizeTel(tel) {
-  if (!tel) return '';
-  let t = String(tel).replace(/\D/g, '');
-  if (t.startsWith('90') && t.length > 10) t = t.substring(2);
-  if (t.startsWith('0') && t.length > 10) t = t.substring(1);
-  return t;
-}
-
-function escapeHtml(s) {
-  return String(s==null?'':s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
-}
-const escapeAttr = escapeHtml;
-
-function jsEsc(s) {
-  return String(s == null ? '' : s)
-    .replace(/\\/g, '\\\\')
-    .replace(/'/g, "\\u0027")
-    .replace(/"/g, "\\u0022")
-    .replace(/\n/g, '\\n')
-    .replace(/\r/g, '\\r')
-    .replace(/\t/g, '\\t')
-    .replace(/</g, '\\u003C')
-    .replace(/>/g, '\\u003E')
-    .replace(/&/g, '\\u0026');
-}
-
-function removeUndefined(obj) {
-  if (obj === null || obj === undefined) return null;
-  if (Array.isArray(obj)) {
-    return obj.map(item => removeUndefined(item)).filter(item => item !== undefined);
-  }
-  if (typeof obj === 'object') {
-    const cleaned = {};
-    for (const key in obj) {
-      if (Object.prototype.hasOwnProperty.call(obj, key)) {
-        const val = obj[key];
-        if (val !== undefined) {
-          cleaned[key] = removeUndefined(val);
-        }
-      }
-    }
-    return cleaned;
-  }
-  return obj;
-}
-
-function toast(msg, type='info') {
-  try {
-    const t = document.createElement('div');
-    t.className = 'toast ' + type;
-    t.textContent = msg;
-    $('toasts').appendChild(t);
-    setTimeout(()=>{t.style.opacity='0';t.style.transform='translateX(40px)';t.style.transition='.3s';}, 2400);
-    setTimeout(()=>t.remove(), 2800);
-  } catch(e) { console.error(e); }
-}
-
-function mukerrerTemizle(arr) {
-  const seen = new Set(); const out = [];
-  (arr||[]).forEach(i => {
-    if(!i) return;
-    const k = i.takipNo ? String(i.takipNo).trim() : String(i.id);
-    if(!seen.has(k)) { seen.add(k); out.push(i); }
-  });
-  return out;
-}
-
-const STORAGE_KEY = 'eba_panel_v6';
-const CUSTOMERS_KEY = 'eba_musteriler_v6';
-const COUNTER_KEY = 'eba_counter_v6';
-const GIZLI_MOD_KEY = 'eba_gizli_mod';
-const SABLON_KEY = 'eba_sablonlar';
-const PERSONEL_KEY = 'eba_personel';
-const HEDEF_KEY = 'eba_hedef';
-const AYARLAR_KEY = 'eba_ayarlar';
-const TRASH_KEY = 'eba_trash';
-const DRAFT_KEY = 'eba_draft';
-const LAST_BACKUP_KEY = 'eba_last_backup';
-const HIZLI_NOT_KEY = 'eba_hizli_notlar';
-const TAKVIM_AY_KEY = 'eba_takvim_ay';
-const HAVA_CACHE_KEY = 'eba_hava_cache';
-const KUR_CACHE_KEY = 'eba_kur_cache';
-const SENKRON_DURUM_KEY = 'eba_senkron_durum';
-const DND_ORDER_KEY = 'eba_dnd_order_v1';
-const HATIRLATMA_OKUNDU_KEY = 'eba_hatirlatma_okundu'; 
-const LAST_DAILY_NOTIFY_KEY = 'eba_last_daily_notify'; 
-
-const FS_META = ['eba_v2', 'meta'];
-const FS_ORDERS = 'eba_v2_siparisler';
-const FS_MUSTERILER = 'eba_v2_musteriler';
-const FS_SABLONLAR = 'eba_v2_sablonlar';
-const FS_PERSONEL = 'eba_v2_personel';
-const FS_TRASH = 'eba_v2_trash';
-const FS_NOTLAR = 'eba_v2_notlar';
-const FS_OLD = ['eba_data', 'main'];
-
-const BASKI_TURLERI = ["DTF","Nakış","Flex","Reflektör","Süblimasyon","Özel İş"];
-const URUN_TURLERI = ["Tişört","Polar","Polar Şal","Yelek / İş Kıyafeti","Sweatshirt","Şapka","Çanta","Forma","Patch / Arma","Kupa Bardak","Kurdele","Müşteri Malzemesi","Diğer"];
-const TISORT_MODELLERI = ["Regular Fit","Oversize","Polo Yaka"];
-const BEDENLER = ["S","M","L","XL","XXL","XXXL","Karışık"];
-const BEDENLI_URUNLER = ["Tişört","Polar","Yelek / İş Kıyafeti","Sweatshirt","Forma"];
-const ETIKET_TIPLERI = {'vip':'⭐ VIP','tekrar':'🔁 Tekrar','sorunlu-odeme':'⚠️ Sorunlu Ödeme','toptan':'📦 Toptan','yeni-musteri':'🆕 Yeni'};
-const DURUM_LBL = { yeni:'Yeni', hazirlaniyor:'Hazırlanıyor', hazir:'Hazır', teslim:'Teslim' };
-const ONCELIK_LBL = { normal:'Normal', vip:'VIP', acil:'Acil' };
-const KANAL_LBL = { atölye:'🏢 Atölye', web:'🌐 Web', instagram:'📸 Instagram', whatsapp:'💬 WhatsApp', telefon:'📞 Telefon' };
-const ODEME_LBL = { kart:'💳 Kart', havale:'🏦 Havale', nakit:'💵 Nakit' };
-
-let state = { orders: [] };
-let musteriler = {};
-let sablonlar = [];
-let personel = [];
-let ayarlar = { teslimGun: 3, odemeGun: 7 };
-let hedef = 0;
-let editingId = null;
-let dashboardFilter = 'aktif';
-let seciliCariMusteriTel = null;
-let seciliCariSiparisId = null;
-let gizliMod = true;
-let trash = [];
-let seciliSiparisler = new Set();
-let aktifRaporTipi = 'aylik';
-let taslakZamanlayici = null;
-let hizliNotlar = [];
-let takvimAy = null;
-let takvimSeciliGun = null;
-let kurVerisi = { USD:{alis:0,satis:0}, EUR:{alis:0,satis:0}, GBP:{alis:0,satis:0} };
-let aktifMobilTab = 'anasayfa';
-let aktifWaTipi = 'siparis';
-let hatirlatmaOkundu = {}; 
-
-let dirty = { orders: new Set(), musteriler: new Set(), sablonlar: new Set(), personel: new Set(), trash: new Set(), notlar: new Set() };
-let deleted = { orders: new Set(), musteriler: new Set(), sablonlar: new Set(), personel: new Set(), trash: new Set(), notlar: new Set() };
-let metaDirty = false;
-let lastSnapshot = { orders: new Map(), musteriler: new Map(), sablonlar: new Map(), personel: new Map(), trash: new Map(), notlar: new Map() };
-let yerelYazmaBuffer = new Map();
-let cloudSyncTimer = null;
-let syncInProgress = false;
-let unsubscribers = [];
-let senkronDurum = 'bekliyor';
-let gunlukBildirimTimer = null; 
-
-function senkronDurumGuncelle(durum, mesaj) {
-  senkronDurum = durum;
-  const chip = $('senkronChip'), txt = $('senkronText');
-  if (chip && txt) {
-    chip.classList.remove('senkron','hata','bekliyor');
-    if (durum === 'senkron') chip.classList.add('senkron');
-    else if (durum === 'hata') chip.classList.add('hata');
-    else chip.classList.add('bekliyor');
-    const zaman = mesaj || (durum === 'senkron' ? new Date().toLocaleTimeString('tr-TR', {hour:'2-digit',minute:'2-digit'}) : durum === 'hata' ? 'Hata' : 'Bekliyor');
-    txt.textContent = zaman;
-  }
-  try { localStorage.setItem(SENKRON_DURUM_KEY, JSON.stringify({ durum, ts: Date.now(), mesaj })); } catch(e){}
-}
-
-function snapshotAl() {
-  lastSnapshot.orders = new Map(state.orders.map(o => [String(o.id), JSON.stringify(o)]));
-  lastSnapshot.musteriler = new Map(Object.entries(musteriler).map(([k,v]) => [k, JSON.stringify(v)]));
-  lastSnapshot.sablonlar = new Map(sablonlar.map(s => [String(s.id), JSON.stringify(s)]));
-  lastSnapshot.personel = new Map(personel.map(p => [String(p.id), JSON.stringify(p)]));
-  lastSnapshot.trash = new Map(trash.map(t => [String(t.siparis?.id || t.id || Math.random()), JSON.stringify(t)]));
-  lastSnapshot.notlar = new Map(hizliNotlar.map(n => [String(n.id), JSON.stringify(n)]));
-}
-
-function computeDiff() {
-  const seenO = new Set();
-  for (const o of state.orders) {
-    const id = String(o.id); seenO.add(id);
-    const prev = lastSnapshot.orders.get(id);
-    if (!prev || prev !== JSON.stringify(o)) dirty.orders.add(id);
-  }
-  for (const id of lastSnapshot.orders.keys()) {
-    if (!seenO.has(id)) { dirty.orders.delete(id); deleted.orders.add(id); }
-  }
-  const seenM = new Set();
-  for (const [tel, m] of Object.entries(musteriler)) {
-    seenM.add(tel);
-    const prev = lastSnapshot.musteriler.get(tel);
-    if (!prev || prev !== JSON.stringify(m)) dirty.musteriler.add(tel);
-  }
-  for (const tel of lastSnapshot.musteriler.keys()) {
-    if (!seenM.has(tel)) { dirty.musteriler.delete(tel); deleted.musteriler.add(tel); }
-  }
-  const seenS = new Set();
-  for (const s of sablonlar) {
-    const id = String(s.id); seenS.add(id);
-    const prev = lastSnapshot.sablonlar.get(id);
-    if (!prev || prev !== JSON.stringify(s)) dirty.sablonlar.add(id);
-  }
-  for (const id of lastSnapshot.sablonlar.keys()) {
-    if (!seenS.has(id)) { dirty.sablonlar.delete(id); deleted.sablonlar.add(id); }
-  }
-  const seenP = new Set();
-  for (const p of personel) {
-    const id = String(p.id); seenP.add(id);
-    const prev = lastSnapshot.personel.get(id);
-    if (!prev || prev !== JSON.stringify(p)) dirty.personel.add(id);
-  }
-  for (const id of lastSnapshot.personel.keys()) {
-    if (!seenP.has(id)) { dirty.personel.delete(id); deleted.personel.add(id); }
-  }
-  const trashSnap = JSON.stringify(trash);
-  if (lastSnapshot.trash.get('__ALL__') !== trashSnap) {
-    deleted.trash.add('__ALL__');
-    dirty.trash.add('__ALL__');
-  }
-  const seenN = new Set();
-  for (const n of hizliNotlar) {
-    const id = String(n.id); seenN.add(id);
-    const prev = lastSnapshot.notlar.get(id);
-    if (!prev || prev !== JSON.stringify(n)) dirty.notlar.add(id);
-  }
-  for (const id of lastSnapshot.notlar.keys()) {
-    if (!seenN.has(id)) { dirty.notlar.delete(id); deleted.notlar.add(id); }
-  }
-}
-
-function hasChanges() {
-  return dirty.orders.size || dirty.musteriler.size || dirty.sablonlar.size || dirty.personel.size || dirty.trash.size || dirty.notlar.size
-    || deleted.orders.size || deleted.musteriler.size || deleted.sablonlar.size || deleted.personel.size || deleted.trash.size || deleted.notlar.size
-    || metaDirty;
-}
-
-function scheduleCloudSync(delay = 900) {
-  if (cloudSyncTimer) clearTimeout(cloudSyncTimer);
-  senkronDurumGuncelle('bekliyor', 'Bekliyor...');
-  cloudSyncTimer = setTimeout(async () => {
-    computeDiff();
-    if (hasChanges()) await cloudSync();
-  }, delay);
-}
-
-async function cloudSync() {
-  if (!fbDb || !aktifKullanici) return false;
-  if (syncInProgress) { scheduleCloudSync(1500); return false; }
-  syncInProgress = true;
-  senkronDurumGuncelle('bekliyor', 'Gönderiliyor...');
-  try {
-    const ops = [];
-    for (const id of dirty.orders) {
-      const o = state.orders.find(x => String(x.id) === id);
-      if (o) ops.push({ ref: doc(fbDb, FS_ORDERS, id), data: removeUndefined(o), type: 'set' });
-    }
-    for (const id of deleted.orders) ops.push({ ref: doc(fbDb, FS_ORDERS, id), type: 'delete' });
-    for (const tel of dirty.musteriler) {
-      const m = musteriler[tel];
-      if (m) ops.push({ ref: doc(fbDb, FS_MUSTERILER, tel), data: removeUndefined(m), type: 'set' });
-    }
-    for (const tel of deleted.musteriler) ops.push({ ref: doc(fbDb, FS_MUSTERILER, tel), type: 'delete' });
-    for (const id of dirty.sablonlar) {
-      const s = sablonlar.find(x => String(x.id) === id);
-      if (s) ops.push({ ref: doc(fbDb, FS_SABLONLAR, id), data: removeUndefined(s), type: 'set' });
-    }
-    for (const id of deleted.sablonlar) ops.push({ ref: doc(fbDb, FS_SABLONLAR, id), type: 'delete' });
-    for (const id of dirty.personel) {
-      const p = personel.find(x => String(x.id) === id);
-      if (p) ops.push({ ref: doc(fbDb, FS_PERSONEL, id), data: removeUndefined(p), type: 'set' });
-    }
-    for (const id of deleted.personel) ops.push({ ref: doc(fbDb, FS_PERSONEL, id), type: 'delete' });
-    if (dirty.trash.has('__ALL__') || deleted.trash.has('__ALL__')) {
-      const existing = await getDocs(collection(fbDb, FS_TRASH));
-      existing.forEach(d => ops.push({ ref: d.ref, type: 'delete' }));
-      trash.forEach((t, i) => {
-        const tid = String(t.siparis?.id || t.id || ('t-' + i));
-        ops.push({ ref: doc(fbDb, FS_TRASH, tid), data: removeUndefined(t), type: 'set' });
-      });
-    }
-    for (const id of dirty.notlar) {
-      const n = hizliNotlar.find(x => String(x.id) === id);
-      if (n) ops.push({ ref: doc(fbDb, FS_NOTLAR, id), data: removeUndefined(n), type: 'set' });
-    }
-    for (const id of deleted.notlar) ops.push({ ref: doc(fbDb, FS_NOTLAR, id), type: 'delete' });
-
-    const CHUNK = 400;
-    for (let i = 0; i < ops.length; i += CHUNK) {
-      const batch = writeBatch(fbDb);
-      const chunk = ops.slice(i, i + CHUNK);
-      const now = Date.now();
-      for (const op of chunk) {
-        if (op.type === 'set') batch.set(op.ref, op.data);
-        else batch.delete(op.ref);
-        yerelYazmaBuffer.set(op.ref.path, now);
-      }
-      await batch.commit();
-    }
-
-    if (metaDirty) {
-      const metaRef = doc(fbDb, FS_META[0], FS_META[1]);
-      await setDoc(metaRef, removeUndefined({
-        hedef, ayarlar, counter: localStorage.getItem(COUNTER_KEY) || '0',
-        guncelleme: Date.now()
-      }), { merge: true });
-      yerelYazmaBuffer.set(metaRef.path, Date.now());
-      metaDirty = false;
-    }
-
-    Object.values(dirty).forEach(s => s.clear());
-    Object.values(deleted).forEach(s => s.clear());
-    sonYazmaZamani = Date.now();
-    lastSnapshot.trash.clear();
-    lastSnapshot.trash.set('__ALL__', JSON.stringify(trash));
-    snapshotAl();
-    senkronDurumGuncelle('senkron', new Date().toLocaleTimeString('tr-TR', {hour:'2-digit',minute:'2-digit'}));
-    bulutDurumYaz('✓ Senkron (' + ops.length + ' işlem)', 'success');
-    return true;
-  } catch(e) {
-    console.error('cloudSync:', e);
-    senkronDurumGuncelle('hata', '⚠️ Hata');
-    bulutDurumYaz('⚠️ Hata: ' + e.message, 'warn');
-    toast('⚠️ Bulut senkron hatası: ' + e.message, 'error');
-    return false;
-  } finally {
-    syncInProgress = false;
-  }
-}
-
-window.manuelSenkron = async function() {
-  if (!fbHazir || !aktifKullanici) { toast('⚠️ Giriş yapın', 'error'); return; }
-  toast('🔄 Senkronize ediliyor...', 'info');
-  computeDiff();
-  await cloudSync();
-};
-
-window.girisYap = async function() {
-  const email = ($('loginEmail')?.value||'').trim();
-  const pass = ($('loginPassword')?.value||'').trim();
-  const btn = $('loginBtn');
-  if (!email || !pass) { loginHata('E-posta ve şifre gerekli'); return; }
-  if (!fbHazir) { loginHata('Firebase henüz hazır değil'); return; }
-  btn.disabled = true;
-  btn.innerHTML = '<span class="lg-spin"></span>Giriş yapılıyor...';
-  try {
-    await signInWithEmailAndPassword(fbAuth, email, pass);
-  } catch(e) {
-    console.error('Giriş hatası:', e);
-    let msg = 'Giriş başarısız';
-    if (e.code==='auth/invalid-credential' || e.code==='auth/wrong-password') msg = 'E-posta veya şifre hatalı';
-    else if (e.code==='auth/user-not-found') msg = 'Bu e-posta kayıtlı değil';
-    else if (e.code==='auth/invalid-email') msg = 'Geçersiz e-posta';
-    else if (e.code==='auth/too-many-requests') msg = 'Çok fazla deneme. Bekleyin.';
-    else msg = e.message || msg;
-    loginHata(msg);
-    btn.disabled = false;
-    btn.innerHTML = 'GİRİŞ YAP';
-  }
-};
-
-window.cikisYap = async function() {
-  if (!confirm('Çıkış yapmak istiyor musunuz?')) return;
-  try {
-    if (cloudSyncTimer) { clearTimeout(cloudSyncTimer); cloudSyncTimer = null; }
-    if (gunlukBildirimTimer) { clearInterval(gunlukBildirimTimer); gunlukBildirimTimer = null; }
-    computeDiff();
-    if (hasChanges()) await cloudSync();
-    unsubscribers.forEach(u => { try { u(); } catch(e){} });
-    unsubscribers = [];
-    await signOut(fbAuth);
-  } catch(e) { console.error(e); }
-};
-
-function loginHata(msg) {
-  const el = $('loginError');
-  if (el) { el.textContent = '⚠️ ' + msg; el.classList.add('aktif'); }
-  setTimeout(()=>{ if (el) el.classList.remove('aktif'); }, 6000);
-}
-
-if (fbHazir) {
-  onAuthStateChanged(fbAuth, kullanici => {
-    if (kullanici) {
-      aktifKullanici = kullanici;
-      console.log('👤 Giriş:', kullanici.email);
-      if ($('kullaniciMail')) $('kullaniciMail').textContent = kullanici.email || '—';
-      if ($('mobilMenuMail')) $('mobilMenuMail').textContent = kullanici.email || '—';
-      if ($('loginOverlay')) $('loginOverlay').classList.add('hidden');
-      baslatUygulama();
-      gunlukBildirimBaslat(); 
-    } else {
-      aktifKullanici = null;
-      uygulamaBaslatildi = false;
-      unsubscribers.forEach(u => { try { u(); } catch(e){} });
-      unsubscribers = [];
-      if (gunlukBildirimTimer) { clearInterval(gunlukBildirimTimer); gunlukBildirimTimer = null; }
-      console.log('🚪 Çıkış');
-      if ($('loginOverlay')) $('loginOverlay').classList.remove('hidden');
-    }
-  });
-}
-
-async function firestoreYeniYapidan(d) {
-  const [ordersSnap, musterilerSnap, sablonlarSnap, personelSnap, trashSnap, notlarSnap, metaSnap] = await Promise.all([
-    getDocs(collection(fbDb, FS_ORDERS)),
-    getDocs(collection(fbDb, FS_MUSTERILER)),
-    getDocs(collection(fbDb, FS_SABLONLAR)),
-    getDocs(collection(fbDb, FS_PERSONEL)),
-    getDocs(collection(fbDb, FS_TRASH)),
-    getDocs(collection(fbDb, FS_NOTLAR)),
-    getDoc(doc(fbDb, FS_META[0], FS_META[1]))
-  ]);
-  const hasData = ordersSnap.size > 0 || musterilerSnap.size > 0 || metaSnap.exists();
-  if (!hasData) return false;
-  state.orders = ordersSnap.docs.map(d => d.data());
-  musteriler = {};
-  musterilerSnap.docs.forEach(d => { musteriler[d.id] = d.data(); });
-  sablonlar = sablonlarSnap.docs.map(d => d.data());
-  personel = personelSnap.docs.map(d => d.data());
-  trash = trashSnap.docs.map(d => d.data());
-  hizliNotlar = notlarSnap.docs.map(d => d.data()).sort((a,b) => (b.tarih||0) - (a.tarih||0));
-  if (metaSnap.exists()) {
-    const m = metaSnap.data();
-    if (typeof m.hedef === 'number') hedef = m.hedef;
-    if (m.ayarlar && typeof m.ayarlar === 'object') ayarlar = m.ayarlar;
-    if (m.counter) try { localStorage.setItem(COUNTER_KEY, m.counter); } catch(e){}
-  }
-  return true;
-}
-
-async function eskiYapidanMigrate() {
-  try {
-    const oldSnap = await getDoc(doc(fbDb, FS_OLD[0], FS_OLD[1]));
-    if (!oldSnap.exists()) return false;
-    const d = oldSnap.data();
-    if (Array.isArray(d.siparisler)) state.orders = d.siparisler;
-    if (d.musteriler && typeof d.musteriler === 'object') musteriler = d.musteriler;
-    if (Array.isArray(d.sablonlar)) sablonlar = d.sablonlar;
-    if (Array.isArray(d.personel)) personel = d.personel;
-    if (typeof d.hedef === 'number') hedef = d.hedef;
-    if (Array.isArray(d.trash)) trash = d.trash;
-    if (Array.isArray(d.hizliNotlar)) hizliNotlar = d.hizliNotlar;
-    if (d.ayarlar && typeof d.ayarlar === 'object') ayarlar = d.ayarlar;
-    return true;
-  } catch(e) { console.warn('Migration read error:', e); return false; }
-}
-
-async function buluttanIlkYukleme() {
-  if (!fbDb) return;
-  try {
-    bulutDurumYaz('Veriler çekiliyor...', 'warn');
-    senkronDurumGuncelle('bekliyor', 'Çekiliyor...');
-    const yeniVar = await firestoreYeniYapidan();
-    if (!yeniVar) {
-      const eskiVar = await eskiYapidanMigrate();
-      if (eskiVar) {
-        toast('📦 v8 verileri yeni yapıya taşınıyor...', 'warn');
-        bulutDurumYaz('⚙️ v8 → v9 migration...', 'warn');
-        snapshotAl();
-        computeDiff();
-        await cloudSync();
-        toast('✅ Taşıma tamamlandı: ' + state.orders.length + ' sipariş', 'success');
-        bulutDurumYaz('✓ Migration tamamlandı', 'success');
-      } else {
-        load();
-        snapshotAl();
-        if (state.orders.length > 0 || Object.keys(musteriler).length > 0) {
-          bulutDurumYaz('Yerel → Bulut aktarılıyor...', 'warn');
-          computeDiff();
-          await cloudSync();
-          bulutDurumYaz('✓ Aktarıldı', 'success');
-          toast('📤 ' + state.orders.length + ' sipariş buluta yüklendi', 'success');
-        } else {
-          bulutDurumYaz('✓ İlk kullanım', 'success');
-        }
-      }
-    } else {
-      bulutDurumYaz('✓ Bulut (' + state.orders.length + ' sipariş)', 'success');
-    }
-
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    localStorage.setItem(CUSTOMERS_KEY, JSON.stringify(musteriler));
-    localStorage.setItem(SABLON_KEY, JSON.stringify(sablonlar));
-    localStorage.setItem(PERSONEL_KEY, JSON.stringify(personel));
-    localStorage.setItem(HEDEF_KEY, JSON.stringify({hedef}));
-    localStorage.setItem(TRASH_KEY, JSON.stringify(trash));
-    localStorage.setItem(HIZLI_NOT_KEY, JSON.stringify(hizliNotlar));
-    localStorage.setItem(AYARLAR_KEY, JSON.stringify(ayarlar));
-    snapshotAl();
-    senkronDurumGuncelle('senkron', new Date().toLocaleTimeString('tr-TR', {hour:'2-digit',minute:'2-digit'}));
-  } catch(e) {
-    console.error('Bulut çekme hatası:', e);
-    bulutDurumYaz('⚠️ Bulut hatası, yerel veriler', 'warn');
-    senkronDurumGuncelle('hata', 'Hata');
-    load();
-    snapshotAl();
-  }
-}
-
-function bulutDurumYaz(mesaj, tip) {
-  const el = $('bulutDurumMini');
-  if (el) {
-    const renk = tip==='success' ? 'var(--success)' : tip==='warn' ? 'var(--warn)' : 'var(--muted)';
-    el.innerHTML = '<div style="color:' + renk + ';font-weight:700">' + escapeHtml(mesaj) + '</div>';
-  }
-  const el2 = $('bulutDetayliDurum');
-  if (el2) {
-    const zaman = new Date().toLocaleString('tr-TR');
-    const renk = tip==='success' ? 'var(--success)' : tip==='warn' ? 'var(--warn)' : 'var(--muted)';
-    el2.innerHTML = '<div style="display:flex;justify-content:space-between;margin-bottom:6px"><span style="color:var(--muted);font-weight:700">Durum:</span><span style="color:' + renk + ';font-weight:800">' + escapeHtml(mesaj) + '</span></div><div style="display:flex;justify-content:space-between;margin-bottom:6px"><span style="color:var(--muted);font-weight:700">Son kontrol:</span><span>' + zaman + '</span></div><div style="display:flex;justify-content:space-between;margin-bottom:6px"><span style="color:var(--muted);font-weight:700">Kullanıcı:</span><span>' + (aktifKullanici ? escapeHtml(aktifKullanici.email||'') : '—') + '</span></div><div style="display:flex;justify-content:space-between"><span style="color:var(--muted);font-weight:700">Proje:</span><span style="font-family:monospace;font-size:11px">' + firebaseConfig.projectId + '</span></div>';
-  }
-}
-
-function gercekZamanliDinle() {
-  if (!fbDb) return;
-  unsubscribers.forEach(u => { try { u(); } catch(e){} });
-  unsubscribers = [];
-
-  const applyOrders = (snapshot) => {
-    let changed = false;
-    snapshot.docChanges().forEach(change => {
-      const path = change.doc.ref.path;
-      if (yerelYazmaBuffer.has(path) && Date.now() - yerelYazmaBuffer.get(path) < 5000) return;
-      changed = true;
-      const id = change.doc.id;
-      if (change.type === 'removed') {
-        state.orders = state.orders.filter(o => String(o.id) !== id);
-      } else {
-        const data = change.doc.data();
-        const idx = state.orders.findIndex(o => String(o.id) === id);
-        if (idx >= 0) state.orders[idx] = data; else state.orders.unshift(data);
-      }
-    });
-    if (changed) {
-      try { render(); renderDashboard(); takvimCiz(); renderMobilAnasayfa(); renderAktiviteAkisi(); } catch(e){}
-      bulutDurumYaz('✓ Uzaktan güncellendi', 'success');
-      toast('🔄 Başka cihazdan güncellendi', 'success');
-    }
-  };
-
-  const applyMusteriler = (snapshot) => {
-    let changed = false;
-    snapshot.docChanges().forEach(change => {
-      const path = change.doc.ref.path;
-      if (yerelYazmaBuffer.has(path) && Date.now() - yerelYazmaBuffer.get(path) < 5000) return;
-      changed = true;
-      if (change.type === 'removed') delete musteriler[change.doc.id];
-      else musteriler[change.doc.id] = change.doc.data();
-    });
-    if (changed) {
-      try { renderMusteriRehberPage(); render(); } catch(e){}
-    }
-  };
-
-  const applySimple = (target, key) => (snapshot) => {
-    let changed = false;
-    snapshot.docChanges().forEach(change => {
-      const path = change.doc.ref.path;
-      if (yerelYazmaBuffer.has(path) && Date.now() - yerelYazmaBuffer.get(path) < 5000) return;
-      changed = true;
-      const id = change.doc.id;
-      if (change.type === 'removed') target[key] = target[key].filter(x => String(x.id) !== id);
-      else {
-        const data = change.doc.data();
-        const idx = target[key].findIndex(x => String(x.id) === id);
-        if (idx >= 0) target[key][idx] = data; else target[key].push(data);
-      }
-    });
-    if (changed) { try { renderAyarlar(); renderTrash(); renderHizliNotlar(); } catch(e){} }
-  };
-
-  const applyTrash = (snapshot) => {
-    let changed = false;
-    snapshot.docChanges().forEach(change => {
-      const path = change.doc.ref.path;
-      if (yerelYazmaBuffer.has(path) && Date.now() - yerelYazmaBuffer.get(path) < 5000) return;
-      changed = true;
-    });
-    if (changed) { try { renderTrash(); } catch(e){} }
-  };
-
-  const applyMeta = (snap) => {
-    if (!snap.exists()) return;
-    const path = snap.ref.path;
-    if (yerelYazmaBuffer.has(path) && Date.now() - yerelYazmaBuffer.get(path) < 5000) return;
-    const d = snap.data();
-    if (typeof d.hedef === 'number') hedef = d.hedef;
-    if (d.ayarlar) ayarlar = d.ayarlar;
-    if (d.counter) try { localStorage.setItem(COUNTER_KEY, d.counter); } catch(e){}
-    try { renderCiro(); renderAyarlar(); } catch(e){}
-  };
-
-  try {
-    unsubscribers.push(onSnapshot(collection(fbDb, FS_ORDERS), applyOrders, err => console.warn('orders:', err)));
     unsubscribers.push(onSnapshot(collection(fbDb, FS_MUSTERILER), applyMusteriler, err => console.warn('musteriler:', err)));
     unsubscribers.push(onSnapshot(collection(fbDb, FS_SABLONLAR), applySimple({get sablonlar(){return sablonlar}}, 'sablonlar'), err => console.warn('sablonlar:', err)));
     unsubscribers.push(onSnapshot(collection(fbDb, FS_PERSONEL), applySimple({get personel(){return personel}}, 'personel'), err => console.warn('personel:', err)));
@@ -2729,6 +2757,7 @@ document.querySelectorAll('.tab').forEach(tab => {
     if (tab.dataset.page === 'ciro') renderCiro();
     if (tab.dataset.page === 'ayarlar') { renderAyarlar(); renderTrash(); yedekDurumGuncelle(); }
     if (tab.dataset.page === 'bulut') { renderBulut(); bulutDurumYaz('Bağlı', 'success'); }
+	          if (tab.dataset.page === 'iptal-arsiv') renderIptalArsiv();
   });
 });
 window.goTab = function(name) {
@@ -2752,6 +2781,7 @@ window.mobilTabSec = function(name) {
   if (name === 'ciro') renderCiro();
   if (name === 'ayarlar') { renderAyarlar(); renderTrash(); yedekDurumGuncelle(); }
   if (name === 'bulut') { renderBulut(); bulutDurumYaz('Bağlı', 'success'); }
+	        if (name === 'iptal-arsiv') renderIptalArsiv();
   window.scrollTo(0,0);
   try { document.querySelector('main').scrollTop = 0; } catch(e){}
 };
@@ -3251,6 +3281,10 @@ function formuTemizle() {
   ['f-ad','f-firma','f-vergi','f-tel','f-mail','f-tarih','f-adres','f-ozel','f-not','f-faturano','f-faturatarih'].forEach(id => { if ($(id)) $(id).value = ''; });
   if ($('f-indirim')) $('f-indirim').value = 0;
   if ($('f-kapora')) $('f-kapora').value = 0;
+	        if ($('f-maliyet')) $('f-maliyet').value = 0;
+  if ($('f-maliyetNot')) $('f-maliyetNot').value = '';
+  if ($('f-iptalSebep')) $('f-iptalSebep').value = '';
+  if (typeof iptalSebepGoster === 'function') iptalSebepGoster();
   const b = document.querySelector('input[name="musteriTuru"][value="bireysel"]'); if (b) b.checked = true;
   const on = document.querySelector('input[name="oncelik"][value="normal"]'); if (on) on.checked = true;
   const du = document.querySelector('input[name="durum"][value="yeni"]'); if (du) du.checked = true;
@@ -3286,9 +3320,27 @@ function filtreleriSifirla() {
   seciliSiparisler.clear();
   personelSecenekleriGuncelle('filterPersonel', '');
 }
-
+// ===== v9.8: İPTAL SEBEBİ GÖSTER/GİZLE =====
+window.iptalSebepGoster = function() {
+  const wrap = document.getElementById('iptalSebepWrap');
+  if (!wrap) return;
+  const iptalSecili = document.getElementById('du-i')?.checked;
+  wrap.style.display = iptalSecili ? 'block' : 'none';
+  if (iptalSecili) document.getElementById('f-iptalSebep')?.focus();
+};
+	      
 window.siparisKaydet = function() {
   try {
+	          // v9.8: İptal validasyonu
+    const durumKontrol = document.querySelector('input[name="durum"]:checked')?.value || 'yeni';
+    if (durumKontrol === 'iptal') {
+      const sebep = (document.getElementById('f-iptalSebep')?.value || '').trim();
+      if (!sebep) {
+        toast('❌ İptal sebebi zorunlu!', 'error');
+        document.getElementById('f-iptalSebep')?.focus();
+        return;
+      }
+    }
     const ad = ($('f-ad')?.value||'').trim();
     const tel = normalizeTel($('f-tel')?.value||'');
     const firma = ($('f-firma')?.value||'').trim();
@@ -3338,7 +3390,11 @@ window.siparisKaydet = function() {
       kalemler,
       araToplam: t.ara, indirim: t.indirim, netTutar: t.net,
       olusturma: eski ? eski.olusturma : Date.now(),
-      guncelleme: Date.now()
+	            maliyet: parseFloat(document.getElementById('f-maliyet')?.value) || 0,
+      maliyetNot: (document.getElementById('f-maliyetNot')?.value || '').trim(),
+      iptalSebep: (document.getElementById('f-iptalSebep')?.value || '').trim(),
+      iptalTarih: durumKontrol === 'iptal' ? Date.now() : (eski ? eski.iptalTarih || 0 : 0),
+                 guncelleme: Date.now(),
     };
     if (editingId) {
       const i = state.orders.findIndex(o => String(o.id) === String(editingId));
@@ -3529,11 +3585,30 @@ function updateStats() {
   if ($('cnt-acil')) $('cnt-acil').textContent = acil;
   if ($('cnt-fat')) $('cnt-fat').textContent = fat;
 }
+	      
+const _orijinalUpdateStats = window.updateStats;
+window.updateStats = function() {
+  if (typeof _orijinalUpdateStats === 'function') _orijinalUpdateStats();
+  const iptalSay = state.orders.filter(o => o.durum === 'iptal').length;
+  const el = document.getElementById('cnt-iptal');
+  if (el) el.textContent = iptalSay;
+};
 
 window.dashboardStatFiltrele = function(stat) {
   dashboardFilter = stat;
   document.querySelectorAll('.stat-pill').forEach(p => p.classList.toggle('active', p.dataset.stat === stat));
   render();
+};
+	      
+const _orijinalDashboardFiltrele = window.dashboardStatFiltrele;
+window.dashboardStatFiltrele = function(stat) {
+  if (typeof _orijinalDashboardFiltrele === 'function') _orijinalDashboardFiltrele(stat);
+  if (stat === 'iptal') {
+    setTimeout(() => {
+      const arsiv = document.getElementById('iptalArsivListe');
+      if (arsiv) renderIptalArsiv();
+    }, 50);
+  }
 };
 window.clearFilters = function() {
   filtreleriSifirla();
@@ -4184,6 +4259,15 @@ function raporHTML(tip) {
   let html = '<div style="text-align:center;padding-bottom:14px;border-bottom:2px solid var(--border);margin-bottom:16px"><div style="font-size:20px;font-weight:900;color:var(--neon)">ESKİŞEHİR BASKI ATÖLYESİ</div><div style="font-size:14px;font-weight:700;margin-top:6px">' + escapeHtml(baslik) + ' Raporu</div><div style="font-size:11.5px;color:var(--muted);margin-top:3px">' + escapeHtml(altBaslik) + ' · ' + new Date().toLocaleString('tr-TR') + '</div></div><div class="rapor-bolum"><h4>📊 Genel</h4><div class="rapor-grid"><div class="rapor-kutu"><div class="rk-lbl">Sipariş</div><div class="rk-val neon">' + v.siparisSay + '</div></div><div class="rapor-kutu"><div class="rk-lbl">Ciro</div><div class="rk-val">' + fmt(v.toplam) + '</div></div><div class="rapor-kutu"><div class="rk-lbl">Kapora</div><div class="rk-val" style="color:var(--warn)">' + fmt(v.kapora) + '</div></div><div class="rapor-kutu"><div class="rk-lbl">Tahsil</div><div class="rk-val success">' + fmt(v.tahsil) + '</div></div><div class="rapor-kutu"><div class="rk-lbl">Bekleyen</div><div class="rk-val warn">' + fmt(v.bekleyen) + '</div></div><div class="rapor-kutu"><div class="rk-lbl">Ortalama</div><div class="rk-val">' + fmt(v.ortalama) + '</div></div></div></div><div class="rapor-bolum"><h4>📌 Durum</h4><div class="rapor-grid"><div class="rapor-kutu"><div class="rk-lbl">Yeni</div><div class="rk-val">' + v.durumSay.yeni + '</div></div><div class="rapor-kutu"><div class="rk-lbl">Hazırlanıyor</div><div class="rk-val" style="color:var(--warn)">' + v.durumSay.hazirlaniyor + '</div></div><div class="rapor-kutu"><div class="rk-lbl">Hazır</div><div class="rk-val success">' + v.durumSay.hazir + '</div></div><div class="rapor-kutu"><div class="rk-lbl">Teslim</div><div class="rk-val" style="color:var(--dim)">' + v.durumSay.teslim + '</div></div></div></div><div class="rapor-bolum"><h4>💳 Ödeme</h4><div class="rapor-liste"><div class="rl-item"><span>💳 Kart</span><strong>' + fmt(v.odemeMap.kart||0) + '</strong></div><div class="rl-item"><span>🏦 Havale</span><strong>' + fmt(v.odemeMap.havale||0) + '</strong></div><div class="rl-item"><span>💵 Nakit</span><strong>' + fmt(v.odemeMap.nakit||0) + '</strong></div></div></div>';
   if (v.topMusteri.length) html += '<div class="rapor-bolum"><h4>🏆 Top Müşteriler</h4><div class="rapor-liste">' + v.topMusteri.map(([k, tutar], i) => '<div class="rl-item"><span>' + (i+1) + '. ' + escapeHtml(k) + '</span><strong>' + fmt(tutar) + '</strong></div>').join('') + '</div></div>';
   if (v.topUrun.length) html += '<div class="rapor-bolum"><h4>📦 Top Ürünler</h4><div class="rapor-liste">' + v.topUrun.map(([k, d], i) => '<div class="rl-item"><span>' + (i+1) + '. ' + escapeHtml(k) + ' (' + d.adet + ' adet)</span><strong>' + fmt(d.tutar) + '</strong></div>').join('') + '</div></div>';
+	    // v9.8: Maliyet bölümü
+  const toplamMaliyet = v.orders.reduce((s, o) => s + (parseFloat(o.maliyet) || 0), 0);
+  const netKar = v.toplam - toplamMaliyet;
+  const karMarji = v.toplam > 0 ? (netKar / v.toplam * 100) : 0;
+  html += '<div class="rapor-bolum"><h4>💸 Maliyet Analizi</h4><div class="rapor-grid">'
+    + '<div class="rapor-kutu"><div class="rk-lbl">Toplam Maliyet</div><div class="rk-val warn">' + fmt(toplamMaliyet) + '</div></div>'
+    + '<div class="rapor-kutu"><div class="rk-lbl">Net Kâr</div><div class="rk-val neon">' + fmt(netKar) + '</div></div>'
+    + '<div class="rapor-kutu"><div class="rk-lbl">Kâr Marjı</div><div class="rk-val">' + karMarji.toFixed(1) + ' %</div></div>'
+    + '</div></div>';
   return html;
 }
 
@@ -4218,6 +4302,10 @@ window.duzenle = function(id) {
   if ($('f-not')) $('f-not').value = o.not || '';
   if ($('f-indirim')) $('f-indirim').value = o.indirim || 0;
   if ($('f-kapora')) $('f-kapora').value = Number(o.kapora) || 0;
+	  if ($('f-maliyet')) $('f-maliyet').value = o.maliyet || 0;
+  if ($('f-maliyetNot')) $('f-maliyetNot').value = o.maliyetNot || '';
+  if ($('f-iptalSebep')) $('f-iptalSebep').value = o.iptalSebep || '';
+  if (typeof iptalSebepGoster === 'function') iptalSebepGoster();
   if ($('f-kanal')) $('f-kanal').value = o.kanal || 'atölye';
   if ($('f-faturano')) $('f-faturano').value = o.faturaNo || '';
   if ($('f-faturatarih')) $('f-faturatarih').value = o.faturaTarihi || '';
@@ -4333,6 +4421,11 @@ function renderCiro() {
   const top = Object.entries(mus).sort((a, b) => b[1] - a[1]).slice(0, 10);
   const tmax = Math.max(1, ...top.map(t => t[1]));
   if ($('topCustomers')) $('topCustomers').innerHTML = top.length ? top.map(([k, v]) => '<div class="bar-row"><span class="lbl" style="width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + escapeHtml(k) + '</span><div class="bar"><i style="width:' + (v/tmax*100).toFixed(1) + '%"></i></div><span class="val">' + fmt(v) + '</span></div>').join('') : '<p style="color:var(--muted)">Veri yok.</p>';
+	  // v9.8: Maliyet + Net Kâr
+  const toplamMaliyet = o.reduce((s, x) => s + (parseFloat(x.maliyet) || 0), 0);
+  const netKar = total - toplamMaliyet;
+  if ($('c-maliyet')) $('c-maliyet').textContent = fmt(toplamMaliyet);
+  if ($('c-netkar')) $('c-netkar').textContent = fmt(netKar);
   setTimeout(cizTrend, 50);
 }
 
@@ -5274,6 +5367,45 @@ setTimeout(() => {
   });
 }, 500);
 
+// ===== v9.8: İPTAL ARŞİVİ =====
+window.renderIptalArsiv = function() {
+  const box = document.getElementById('iptalArsivListe');
+  if (!box) return;
+  const iptaller = state.orders.filter(o => o.durum === 'iptal').sort((a, b) => (b.iptalTarih || 0) - (a.iptalTarih || 0));
+  if (!iptaller.length) {
+    box.innerHTML = '<div class="trash-empty"><div class="ic">❌</div><div>İptal edilmiş sipariş yok</div></div>';
+    return;
+  }
+  box.innerHTML = iptaller.map(o => {
+    const tarih = o.iptalTarih ? new Date(o.iptalTarih).toLocaleString('tr-TR') : '—';
+    return `
+      <div class="trash-item" style="border-left:3px solid var(--danger)">
+        <div class="ti-main">
+          <div class="ti-title">${escapeHtml(o.firma||o.adSoyad||'-')} · ${escapeHtml(o.takipNo)}</div>
+          <div class="ti-sub"><b style="color:var(--danger)">❌ İptal:</b> ${escapeHtml(o.iptalSebep||'—')}</div>
+          <div class="ti-tarih">📅 ${tarih} · 💰 ${fmt(o.netTutar)} · 📦 ${(o.kalemler||[]).length} kalem</div>
+        </div>
+        <div style="display:flex;gap:6px">
+          <button type="button" class="btn sm" onclick="cariAcFromRow('${jsEsc(o.id)}')">👁️ Görüntüle</button>
+          <button type="button" class="btn sm success" onclick="iptalGeriAl('${jsEsc(o.id)}')">↩️ Geri Al</button>
+        </div>
+      </div>
+    `;
+  }).join('');
+};
+
+window.iptalGeriAl = function(id) {
+  const o = state.orders.find(x => String(x.id) === String(id));
+  if (!o) return;
+  if (!confirm(`"${o.firma||o.adSoyad}" siparişini iptalden geri almak istiyor musunuz?`)) return;
+  o.durum = 'yeni';
+  o.iptalSebep = '';
+  o.iptalNot = '';
+  o.iptalTarih = 0;
+  o.guncelleme = Date.now();
+  save(); render(); renderDashboard(); renderIptalArsiv(); renderMobilAnasayfa();
+  toast('↩️ Sipariş iptalden geri alındı', 'success');
+};
 </script>
 <script>
 if ('serviceWorker' in navigator) {
