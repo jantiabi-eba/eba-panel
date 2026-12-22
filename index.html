@@ -4277,13 +4277,8 @@ window.raporModalAc = function(tip) {
   $('raporModal').classList.add('active'); 
   document.body.style.overflow = 'hidden';
 };
-window.raporModalKapat = function() { 
-  $('raporModal').classList.remove('active'); 
-  document.body.style.overflow = '';
-};
-window.raporTipiSec = function(tip) { pageRaporTipiSec(tip); };
 window.raporYazdir = function() {
-  const html = '<!DOCTYPE html><html lang="tr"><head><meta charset="UTF-8"><title>Rapor</title><style>body{font-family:Segoe UI,Arial,sans-serif;color:#111;background:#fff;padding:24px;font-size:13px}h4{font-size:14px;margin:18px 0 10px;border-bottom:2px solid #111;padding-bottom:6px}.rapor-bolum{margin-bottom:18px}.rapor-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}.rapor-kutu{border:1px solid #ccc;border-radius:6px;padding:10px;background:#f8f8f8}.rk-lbl{font-size:10.5px;color:#666;text-transform:uppercase;font-weight:700}.rk-val{font-size:18px;font-weight:900;margin-top:4px}.rapor-liste{border:1px solid #ccc;border-radius:6px;padding:10px;background:#f8f8f8}.rl-item{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid #eee}.rl-item:last-child{border-bottom:0}@media print{body{padding:0}}</style></head><body>' + raporHTML(aktifRaporTipi) + '<script>window.onload=()=>setTimeout(()=>window.print(),400);<\/script></body></html>';
+  const html = '<!DOCTYPE html><html lang="tr"><head><meta charset="UTF-8"><title>Rapor</title><style>body{font-family:Segoe UI,Arial,sans-serif;color:#111;background:#fff;padding:24px;font-size:13px}h4{font-size:14px;margin:18px 0 10px;border-bottom:2px solid #111;padding-bottom:6px}.rapor-bolum{margin-bottom:18px}.rapor-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}.rapor-kutu{border:1px solid #ccc;border-radius:6px;padding:10px;background:#f8f8f8}.rk-lbl{font-size:10.5px;color:#666;text-transform:uppercase;font-weight:700}.rk-val{font-size:18px;font-weight:900;margin-top:4px}.rapor-liste{border:1px solid #ccc;border-radius:6px;padding:10px;background:#f8f8f8}.rl-item{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid #eee}.rl-item:last-child{border-bottom:0}@media print{body{padding:0}}</style></head><body>' + raporHTML(aktifRaporTipi) + '<scr' + 'ipt>window.onload=()=>setTimeout(()=>window.print(),400);</scr' + 'ipt></body></html>';
   const w = window.open('', '_blank', 'width=900,height=1000');
   w.document.write(html); w.document.close();
 };
