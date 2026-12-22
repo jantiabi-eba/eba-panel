@@ -5401,6 +5401,62 @@ window.iptalGeriAl = function(id) {
   save(); render(); renderDashboard(); renderIptalArsiv(); renderMobilAnasayfa();
   toast('↩️ Sipariş iptalden geri alındı', 'success');
 };
+		  
+// ===== v9.8: BASİT GİRİŞ/ÇIKIŞ SİSTEMİ (Firebase yok) =====
+// ⚠️ AŞAĞIDAKİ ŞİFREYİ KENDİ ŞİFRENLE DEĞİŞTİR!
+const AUTH_EMAIL = 'emre@eskisehirbaskiatolyesi.com';
+const AUTH_PASSWORD = 'eba2019'; //
+const AUTH_KEY = 'eba_logged_in';
+
+window.girisYap = function() {
+  const email = document.getElementById('loginEmail')?.value?.trim();
+  const password = document.getElementById('loginPassword')?.value;
+  const errorBox = document.getElementById('loginError');
+  const btn = document.getElementById('loginBtn');
+
+  if (!email || !password) {
+    if (errorBox) { errorBox.textContent = 'E-posta ve şifre zorunlu!'; errorBox.classList.add('aktif'); }
+    return;
+  }
+  if (btn) { btn.disabled = true; btn.textContent = 'Giriş yapılıyor...'; }
+  if (errorBox) errorBox.classList.remove('aktif');
+
+  setTimeout(() => {
+    if (email === AUTH_EMAIL && password === AUTH_PASSWORD) {
+      localStorage.setItem(AUTH_KEY, '1');
+      localStorage.setItem('eba_auth_email', email);
+      if (btn) { btn.disabled = false; btn.textContent = 'GİRİŞ YAP'; }
+      document.getElementById('loginOverlay')?.classList.add('hidden');
+      if (document.getElementById('kullaniciMail')) document.getElementById('kullaniciMail').textContent = email;
+      if (document.getElementById('mobilMenuMail')) document.getElementById('mobilMenuMail').textContent = email;
+      if (typeof baslatUygulama === 'function') baslatUygulama();
+      else if (typeof buluttanIlkYukleme === 'function') buluttanIlkYukleme();
+      if (typeof toast === 'function') toast('✅ Giriş başarılı!', 'success');
+    } else {
+      if (errorBox) { errorBox.textContent = 'E-posta veya şifre hatalı!'; errorBox.classList.add('aktif'); }
+      if (btn) { btn.disabled = false; btn.textContent = 'GİRİŞ YAP'; }
+    }
+  }, 300);
+};
+
+window.cikisYap = function() {
+  if (!confirm('Oturumu kapatmak istediğinize emin misiniz?')) return;
+  localStorage.removeItem(AUTH_KEY);
+  localStorage.removeItem('eba_auth_email');
+  document.getElementById('loginOverlay')?.classList.remove('hidden');
+  if (document.getElementById('loginPassword')) document.getElementById('loginPassword').value = '';
+  if (typeof toast === 'function') toast('🚪 Çıkış yapıldı', 'success');
+};
+
+// Sayfa açıldığında oturum kontrolü
+window.addEventListener('DOMContentLoaded', () => {
+  if (localStorage.getItem(AUTH_KEY) === '1') {
+    const email = localStorage.getItem('eba_auth_email') || AUTH_EMAIL;
+    document.getElementById('loginOverlay')?.classList.add('hidden');
+    if (document.getElementById('kullaniciMail')) document.getElementById('kullaniciMail').textContent = email;
+    if (document.getElementById('mobilMenuMail')) document.getElementById('mobilMenuMail').textContent = email;
+  }
+});
 </script>
 <script>
 if ('serviceWorker' in navigator) {
