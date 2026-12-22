@@ -5457,6 +5457,51 @@ window.addEventListener('DOMContentLoaded', () => {
     if (document.getElementById('mobilMenuMail')) document.getElementById('mobilMenuMail').textContent = email;
   }
 });
+		  // ===== ACİL DURUM KURTARMA (v9.8) =====
+window.STORAGE_KEY = 'eba_panel_v6';
+window.CUSTOMERS_KEY = 'eba_musteriler_v6';
+window.SABLON_KEY = 'eba_sablonlar';
+window.PERSONEL_KEY = 'eba_personel';
+window.TRASH_KEY = 'eba_trash';
+window.HIZLI_NOT_KEY = 'eba_hizli_notlar';
+window.HEDEF_KEY = 'eba_hedef';
+window.AYARLAR_KEY = 'eba_ayarlar';
+
+window.state = { orders: [] };
+window.musteriler = {};
+window.sablonlar = [];
+window.personel = [];
+window.trash = [];
+window.hizliNotlar = [];
+window.hedef = 0;
+window.ayarlar = { teslimGun: 3, odemeGun: 7 };
+window.gizliMod = false;
+window.dashboardFilter = 'aktif';
+window.seciliSiparisler = new Set();
+window.editingId = null;
+
+window.load = function() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) { const p = JSON.parse(raw); if (p && Array.isArray(p.orders)) state = p; }
+    if (!Array.isArray(state.orders)) state.orders = [];
+    const m = localStorage.getItem(CUSTOMERS_KEY);
+    if (m) { const pm = JSON.parse(m); if (pm && typeof pm === 'object') musteriler = pm; }
+  } catch(e) { console.error('load hatası:', e); }
+};
+
+window.baslatUygulama = function() {
+  load();
+  if (typeof render === 'function') render();
+  if (typeof renderDashboard === 'function') renderDashboard();
+  if (typeof renderCiro === 'function') renderCiro();
+  if (typeof takvimCiz === 'function') takvimCiz();
+  if (typeof renderAktiviteAkisi === 'function') renderAktiviteAkisi();
+  if (typeof renderMobilAnasayfa === 'function') renderMobilAnasayfa();
+  if (typeof updateStats === 'function') updateStats();
+  document.documentElement.setAttribute('data-theme', localStorage.getItem('eba_theme') || 'dark');
+  console.log('✅ Uygulama başlatıldı. Sipariş sayısı:', state.orders.length);
+};
 </script>
 <script>
 if ('serviceWorker' in navigator) {
