@@ -252,7 +252,6 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
 .kv-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);font-size:13px}
 .kv-row:last-child{border-bottom:none}
 
-/* WHATSAPP */
 .wa-layout{display:grid;grid-template-columns:340px 1fr;gap:16px}
 @media(max-width:900px){.wa-layout{grid-template-columns:1fr}}
 .wa-sablon-btn{width:100%;text-align:left;background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:12px 14px;cursor:pointer;color:var(--text);margin-bottom:8px;transition:all .15s}
@@ -262,7 +261,6 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
 .wa-sablon-btn small{color:var(--text2);font-size:11px}
 .wa-mesaj-onizleme{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:14px;white-space:pre-wrap;font-size:13px;line-height:1.6;min-height:180px;font-family:inherit;width:100%;color:var(--text);resize:vertical}
 
-/* GİZLİ MOD */
 body.gizli-mod .stat-value,
 body.gizli-mod .durum-item-tutar,
 body.gizli-mod .kpi .v,
@@ -290,6 +288,7 @@ body.gizli-mod .tutar-cell{filter:blur(7px);user-select:none}
 </head>
 <body>
 
+<!-- LOADER -->
 <div id="loader" class="loader">
   <div class="loader-box">
     <img src="eba-logo.png" alt="EBA" class="loader-logo" onerror="this.style.display='none'">
@@ -298,6 +297,7 @@ body.gizli-mod .tutar-cell{filter:blur(7px);user-select:none}
   </div>
 </div>
 
+<!-- LOGIN -->
 <div id="loginScreen" class="login-screen hidden">
   <div class="login-card">
     <div class="login-header">
@@ -330,6 +330,7 @@ body.gizli-mod .tutar-cell{filter:blur(7px);user-select:none}
   </div>
 </div>
 
+<!-- APP -->
 <div id="app" class="app hidden">
   <header class="topbar">
     <div class="topbar-left">
@@ -376,12 +377,11 @@ body.gizli-mod .tutar-cell{filter:blur(7px);user-select:none}
       <div class="sidebar-divider"></div>
       <button class="nav-item" data-page="ayarlar"><span class="nav-icon">⚙️</span><span>Ayarlar</span></button>
     </nav>
-    <div class="sidebar-footer"><small>v8.0 · Bulut</small></div>
+    <div class="sidebar-footer"><small>v8.1 · Bulut</small></div>
   </aside>
 
   <main id="mainContent" class="main-content">
 
-    <!-- ANA SAYFA -->
     <section id="page-dashboard" class="page active">
       <div class="page-header">
         <div><h2>ANA SAYFA</h2><p class="page-sub">Genel durum, kâr analizi ve aktif işler</p></div>
@@ -411,22 +411,12 @@ body.gizli-mod .tutar-cell{filter:blur(7px);user-select:none}
 
       <div class="dashboard-grid">
         <div class="card">
-          <div class="card-header">
-            <h3>⏳ Bekleyen & Hazırlanan İşler</h3>
-            <button class="link-btn" onclick="hizliDurumSec('aktif')">Tümünü gör →</button>
-          </div>
-          <div class="card-body">
-            <div id="bekleyenIslerListe" class="durum-list"><p class="empty-state">Bekleyen iş yok.</p></div>
-          </div>
+          <div class="card-header"><h3>⏳ Bekleyen & Hazırlanan İşler</h3><button class="link-btn" onclick="hizliDurumSec('aktif')">Tümünü gör →</button></div>
+          <div class="card-body"><div id="bekleyenIslerListe" class="durum-list"><p class="empty-state">Bekleyen iş yok.</p></div></div>
         </div>
         <div class="card">
-          <div class="card-header">
-            <h3>✅ Son Teslim Edilenler</h3>
-            <button class="link-btn" onclick="hizliDurumSec('Teslim Edildi')">Tümünü gör →</button>
-          </div>
-          <div class="card-body">
-            <div id="sonTeslimListe" class="durum-list"><p class="empty-state">Henüz teslim yok.</p></div>
-          </div>
+          <div class="card-header"><h3>✅ Son Teslim Edilenler</h3><button class="link-btn" onclick="hizliDurumSec('Teslim Edildi')">Tümünü gör →</button></div>
+          <div class="card-body"><div id="sonTeslimListe" class="durum-list"><p class="empty-state">Henüz teslim yok.</p></div></div>
         </div>
       </div>
 
@@ -439,7 +429,6 @@ body.gizli-mod .tutar-cell{filter:blur(7px);user-select:none}
       </div>
     </section>
 
-    <!-- SİPARİŞLER -->
     <section id="page-siparisler" class="page hidden">
       <div class="page-header">
         <div><h2>Siparişler</h2><p class="page-sub" id="siparislerAltBaslik">Toplam 0 sipariş</p></div>
@@ -473,17 +462,8 @@ body.gizli-mod .tutar-cell{filter:blur(7px);user-select:none}
         <table class="data-table">
           <thead>
             <tr>
-              <th>No / Fatura</th>
-              <th>Müşteri / Firma</th>
-              <th>İş / Detay</th>
-              <th>Adet</th>
-              <th>Tutar</th>
-              <th>Maliyet</th>
-              <th>Kâr</th>
-              <th>Durum</th>
-              <th>Ödeme</th>
-              <th>Tarih / Teslim</th>
-              <th></th>
+              <th>No / Fatura</th><th>Müşteri / Firma</th><th>İş / Detay</th><th>Adet</th>
+              <th>Tutar</th><th>Maliyet</th><th>Kâr</th><th>Durum</th><th>Ödeme</th><th>Tarih / Teslim</th><th></th>
             </tr>
           </thead>
           <tbody id="siparisTabloBody"><tr><td colspan="11" class="empty-state">Kayıt yok.</td></tr></tbody>
@@ -492,7 +472,6 @@ body.gizli-mod .tutar-cell{filter:blur(7px);user-select:none}
       <div class="mobile-list mobile-only" id="siparisMobilListe"><p class="empty-state">Kayıt yok.</p></div>
     </section>
 
-    <!-- CARİ -->
     <section id="page-cari" class="page hidden">
       <div class="page-header">
         <div><h2>Cari Kartlar</h2><p class="page-sub">Müşteri, firma ve bakiye takibi</p></div>
@@ -511,52 +490,23 @@ body.gizli-mod .tutar-cell{filter:blur(7px);user-select:none}
       <div class="mobile-list mobile-only" id="cariMobilListe"><p class="empty-state">Müşteri yok.</p></div>
     </section>
 
-    <!-- WHATSAPP -->
     <section id="page-whatsapp" class="page hidden">
-      <div class="page-header">
-        <div><h2>WhatsApp Şablon Merkezi</h2><p class="page-sub">Müşteriye tek tıkla iş emri / sipariş bildirimi gönder</p></div>
-      </div>
-
+      <div class="page-header"><div><h2>WhatsApp Şablon Merkezi</h2><p class="page-sub">Müşteriye tek tıkla iş emri / sipariş bildirimi gönder</p></div></div>
       <div class="wa-layout">
         <div class="card">
           <div class="card-header"><h3>1. Müşteri & Sipariş Seç</h3></div>
           <div class="card-body">
-            <div class="form-group">
-              <label>Müşteri Seç</label>
-              <select id="waMusteriSec"><option value="">— Müşteri seçin —</option></select>
-            </div>
-            <div class="form-group">
-              <label>İlgili Sipariş (opsiyonel)</label>
-              <select id="waSiparisSec"><option value="">— Sipariş seçin —</option></select>
-            </div>
-            <div class="form-group">
-              <label>Telefon (otomatik gelir, düzenlenebilir)</label>
-              <input type="tel" id="waTelefon" placeholder="05xx xxx xx xx">
-            </div>
+            <div class="form-group"><label>Müşteri Seç</label><select id="waMusteriSec"><option value="">— Müşteri seçin —</option></select></div>
+            <div class="form-group"><label>İlgili Sipariş (opsiyonel)</label><select id="waSiparisSec"><option value="">— Sipariş seçin —</option></select></div>
+            <div class="form-group"><label>Telefon</label><input type="tel" id="waTelefon" placeholder="05xx xxx xx xx"></div>
             <div class="section-title">Hazır Şablonlar</div>
-            <button class="wa-sablon-btn active" data-sablon="isEmri">
-              <strong>📋 İş Emri Açıldı</strong>
-              <small>Sipariş alındı, işleme başlandı</small>
-            </button>
-            <button class="wa-sablon-btn" data-sablon="hazir">
-              <strong>✅ Siparişiniz Hazır</strong>
-              <small>Teslime hazır bilgisi</small>
-            </button>
-            <button class="wa-sablon-btn" data-sablon="detay">
-              <strong>📦 Sipariş Detayı</strong>
-              <small>Ürün, adet, tutar, teslim</small>
-            </button>
-            <button class="wa-sablon-btn" data-sablon="teslim">
-              <strong>🚚 Teslime Çıktı</strong>
-              <small>Kurye / teslim bilgisi</small>
-            </button>
-            <button class="wa-sablon-btn" data-sablon="ozel">
-              <strong>✍️ Özel Mesaj</strong>
-              <small>Serbest metin</small>
-            </button>
+            <button class="wa-sablon-btn active" data-sablon="isEmri"><strong>📋 İş Emri Açıldı</strong><small>Sipariş alındı, işleme başlandı</small></button>
+            <button class="wa-sablon-btn" data-sablon="hazir"><strong>✅ Siparişiniz Hazır</strong><small>Teslime hazır bilgisi</small></button>
+            <button class="wa-sablon-btn" data-sablon="detay"><strong>📦 Sipariş Detayı</strong><small>Ürün, adet, tutar, teslim</small></button>
+            <button class="wa-sablon-btn" data-sablon="teslim"><strong>🚚 Teslime Çıktı</strong><small>Kurye / teslim bilgisi</small></button>
+            <button class="wa-sablon-btn" data-sablon="ozel"><strong>✍️ Özel Mesaj</strong><small>Serbest metin</small></button>
           </div>
         </div>
-
         <div class="card">
           <div class="card-header"><h3>2. Mesaj Önizleme & Gönder</h3></div>
           <div class="card-body">
@@ -565,13 +515,11 @@ body.gizli-mod .tutar-cell{filter:blur(7px);user-select:none}
               <button class="btn btn-success" id="btnWhatsappGonder">💬 WhatsApp'ta Aç</button>
               <button class="btn btn-ghost" id="btnWaMesajKopyala">📋 Mesajı Kopyala</button>
             </div>
-            <p class="form-hint" style="margin-top:10px">Telefon numarası 05xx... formatında olmalı; sistem otomatik olarak ülke kodunu (+90) ekler ve WhatsApp Web / uygulamayı açar.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- CİRO -->
     <section id="page-ciro" class="page hidden">
       <div class="page-header">
         <div><h2>Ciro & Kâr</h2><p class="page-sub">Gelir, maliyet, net kâr analizi</p></div>
@@ -594,7 +542,6 @@ body.gizli-mod .tutar-cell{filter:blur(7px);user-select:none}
       </div></div>
     </section>
 
-    <!-- TAKVİM -->
     <section id="page-takvim" class="page hidden">
       <div class="page-header">
         <div><h2>Teslim Takvimi</h2><p class="page-sub">Teslim tarihlerine göre işler</p></div>
@@ -607,7 +554,6 @@ body.gizli-mod .tutar-cell{filter:blur(7px);user-select:none}
       <div class="card"><div class="card-body"><div class="takvim-grid" id="takvimGrid"></div></div></div>
     </section>
 
-    <!-- İPTAL -->
     <section id="page-iptal" class="page hidden">
       <div class="page-header">
         <div><h2>İptal Arşivi</h2><p class="page-sub" id="iptalAltBaslik">İptal edilen siparişler</p></div>
@@ -621,7 +567,6 @@ body.gizli-mod .tutar-cell{filter:blur(7px);user-select:none}
       <div class="mobile-list mobile-only" id="iptalMobilListe"><p class="empty-state">İptal kaydı yok.</p></div>
     </section>
 
-    <!-- AKTİVİTE -->
     <section id="page-aktivite" class="page hidden">
       <div class="page-header">
         <div><h2>Aktivite Akışı</h2><p class="page-sub">Son işlemler</p></div>
@@ -630,12 +575,11 @@ body.gizli-mod .tutar-cell{filter:blur(7px);user-select:none}
       <div class="card"><div class="card-body"><div id="aktiviteAkisi" class="aktivite-akisi"><p class="empty-state">Henüz aktivite yok.</p></div></div></div>
     </section>
 
-    <!-- AYARLAR -->
     <section id="page-ayarlar" class="page hidden">
       <div class="page-header"><div><h2>Ayarlar</h2><p class="page-sub">Yedekleme, bulut durumu ve sistem</p></div></div>
       <div class="settings-grid">
         <div class="card"><div class="card-header"><h3>Yedekleme</h3></div><div class="card-body">
-          <p class="muted">Veriler hem tarayıcıya (localStorage) hem Firebase bulutuna otomatik kaydedilir.</p>
+          <p class="muted">Veriler hem tarayıcıya hem Firebase bulutuna otomatik kaydedilir.</p>
           <div class="btn-row">
             <button class="btn btn-primary" id="btnYedekIndir">💾 Yedek İndir (JSON)</button>
             <button class="btn btn-ghost" id="btnYedekYukle">📥 Yedek Yükle</button>
@@ -667,154 +611,66 @@ body.gizli-mod .tutar-cell{filter:blur(7px);user-select:none}
     <div class="modal-header"><h3 id="siparisModalBaslik">Yeni Sipariş</h3><button class="modal-close" data-close="siparisModal">✕</button></div>
     <form id="siparisForm" class="modal-body">
       <input type="hidden" id="siparisId">
-
       <div class="section-title">Müşteri Bilgileri</div>
       <div class="form-row">
-        <div class="form-group">
-          <label>Müşteri Türü</label>
-          <select id="sfMusteriTuru">
-            <option value="bireysel">Bireysel</option>
-            <option value="kurumsal">Kurumsal</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label>Yetkili Ad Soyad *</label>
-          <input type="text" id="sfMusteri" list="musteriListesi" required>
-          <datalist id="musteriListesi"></datalist>
-        </div>
+        <div class="form-group"><label>Müşteri Türü</label><select id="sfMusteriTuru"><option value="bireysel">Bireysel</option><option value="kurumsal">Kurumsal</option></select></div>
+        <div class="form-group"><label>Yetkili Ad Soyad *</label><input type="text" id="sfMusteri" list="musteriListesi" required><datalist id="musteriListesi"></datalist></div>
       </div>
       <div class="form-row">
-        <div class="form-group">
-          <label>Firma Ünvanı</label>
-          <input type="text" id="sfFirma" placeholder="Kurumsal ise firma adı">
-        </div>
-        <div class="form-group">
-          <label>Vergi No / TC</label>
-          <input type="text" id="sfVergiNo" placeholder="Vergi no veya TC">
-        </div>
+        <div class="form-group"><label>Firma Ünvanı</label><input type="text" id="sfFirma"></div>
+        <div class="form-group"><label>Vergi No / TC</label><input type="text" id="sfVergiNo"></div>
       </div>
       <div class="form-row">
-        <div class="form-group">
-          <label>Telefon</label>
-          <input type="tel" id="sfTelefon" placeholder="05xx xxx xx xx">
-        </div>
-        <div class="form-group">
-          <label>E-posta</label>
-          <input type="email" id="sfEmail">
-        </div>
+        <div class="form-group"><label>Telefon</label><input type="tel" id="sfTelefon"></div>
+        <div class="form-group"><label>E-posta</label><input type="email" id="sfEmail"></div>
       </div>
-      <div class="form-group">
-        <label>Adres</label>
-        <textarea id="sfAdres" rows="2" placeholder="Fatura / teslim adresi"></textarea>
-      </div>
+      <div class="form-group"><label>Adres</label><textarea id="sfAdres" rows="2"></textarea></div>
 
       <div class="section-title">Sipariş & Üretim Detayları</div>
       <div class="form-row">
-        <div class="form-group">
-          <label>İş / Ürün *</label>
-          <input type="text" id="sfIs" required placeholder="Örn: Tişört, Polar, Kartvizit...">
-        </div>
-        <div class="form-group">
-          <label>Adet</label>
-          <input type="number" id="sfAdet" min="1" step="1" value="1">
-        </div>
+        <div class="form-group"><label>İş / Ürün *</label><input type="text" id="sfIs" required></div>
+        <div class="form-group"><label>Adet</label><input type="number" id="sfAdet" min="1" step="1" value="1"></div>
       </div>
       <div class="form-row">
-        <div class="form-group">
-          <label>Sipariş Tutarı (₺) *</label>
-          <input type="number" id="sfTutar" min="0" step="0.01" required>
-        </div>
-        <div class="form-group">
-          <label>Ürün Maliyeti (₺)</label>
-          <input type="number" id="sfMaliyet" min="0" step="0.01" placeholder="0.00">
-          <small class="form-hint">Zorunlu değil. Doldurulursa Net Kâr otomatik hesaplanır.</small>
-        </div>
+        <div class="form-group"><label>Sipariş Tutarı (₺) *</label><input type="number" id="sfTutar" min="0" step="0.01" required></div>
+        <div class="form-group"><label>Ürün Maliyeti (₺)</label><input type="number" id="sfMaliyet" min="0" step="0.01" placeholder="0.00"><small class="form-hint">Zorunlu değil. Net kâr otomatik hesaplanır.</small></div>
       </div>
       <div class="form-row">
-        <div class="form-group">
-          <label>Durum</label>
-          <select id="sfDurum">
-            <option>Bekliyor</option><option>Onaylandı</option><option>Üretimde</option>
-            <option>Baskıda</option><option>Hazır</option><option>Teslim Edildi</option><option>İptal Edildi</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label>Ödeme Durumu</label>
-          <select id="sfOdeme">
-            <option>Ödenmedi</option><option>Kısmi Ödendi</option><option>Ödendi</option>
-          </select>
-        </div>
+        <div class="form-group"><label>Durum</label><select id="sfDurum"><option>Bekliyor</option><option>Onaylandı</option><option>Üretimde</option><option>Baskıda</option><option>Hazır</option><option>Teslim Edildi</option><option>İptal Edildi</option></select></div>
+        <div class="form-group"><label>Ödeme Durumu</label><select id="sfOdeme"><option>Ödenmedi</option><option>Kısmi Ödendi</option><option>Ödendi</option></select></div>
       </div>
       <div class="form-row">
-        <div class="form-group">
-          <label>Ödeme Türü</label>
-          <select id="sfOdemeTuru">
-            <option value="">Seçiniz</option><option>Nakit</option><option>Kart</option><option>Havale / EFT</option><option>Diğer</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label>Kanal</label>
-          <select id="sfKanal">
-            <option value="">Seçiniz</option><option>Atölye</option><option>WhatsApp</option><option>Web</option><option>Telefon</option>
-          </select>
-        </div>
+        <div class="form-group"><label>Ödeme Türü</label><select id="sfOdemeTuru"><option value="">Seçiniz</option><option>Nakit</option><option>Kart</option><option>Havale / EFT</option><option>Diğer</option></select></div>
+        <div class="form-group"><label>Kanal</label><select id="sfKanal"><option value="">Seçiniz</option><option>Atölye</option><option>WhatsApp</option><option>Web</option><option>Telefon</option></select></div>
       </div>
       <div class="form-row">
-        <div class="form-group">
-          <label>Sipariş Tarihi</label>
-          <input type="date" id="sfTarih">
-        </div>
-        <div class="form-group">
-          <label>Teslim Tarihi</label>
-          <input type="date" id="sfTeslim">
-        </div>
+        <div class="form-group"><label>Sipariş Tarihi</label><input type="date" id="sfTarih"></div>
+        <div class="form-group"><label>Teslim Tarihi</label><input type="date" id="sfTeslim"></div>
       </div>
-      <div class="form-group">
-        <label>Öncelik</label>
-        <select id="sfOncelik"><option value="normal">Normal</option><option value="acil">Acil</option><option value="vip">VIP</option></select>
-      </div>
+      <div class="form-group"><label>Öncelik</label><select id="sfOncelik"><option value="normal">Normal</option><option value="acil">Acil</option><option value="vip">VIP</option></select></div>
 
       <div class="section-title">Fatura Bilgileri</div>
       <div class="form-row">
-        <div class="form-group">
-          <label>Fatura No</label>
-          <input type="text" id="sfFaturaNo" placeholder="Örn: GIB2026000000045">
-        </div>
-        <div class="form-group">
-          <label>Fatura Tarihi</label>
-          <input type="date" id="sfFaturaTarihi">
-        </div>
+        <div class="form-group"><label>Fatura No</label><input type="text" id="sfFaturaNo"></div>
+        <div class="form-group"><label>Fatura Tarihi</label><input type="date" id="sfFaturaTarihi"></div>
       </div>
       <div class="form-row">
-        <div class="form-group">
-          <label>Fatura Tutarı (₺)</label>
-          <input type="number" id="sfFaturaTutar" min="0" step="0.01">
-        </div>
-        <div class="form-group">
-          <label>Fatura Notu</label>
-          <input type="text" id="sfFaturaNot" placeholder="Fatura ile ilgili not">
-        </div>
+        <div class="form-group"><label>Fatura Tutarı (₺)</label><input type="number" id="sfFaturaTutar" min="0" step="0.01"></div>
+        <div class="form-group"><label>Fatura Notu</label><input type="text" id="sfFaturaNot"></div>
       </div>
 
       <div id="iptalAlanlari" class="iptal-alanlari hidden">
         <div class="section-title" style="color:#ff6b78;border-color:rgba(220,38,38,.3)">İptal Bilgisi</div>
-        <div class="form-group">
-          <label>İptal Sebebi *</label>
-          <select id="sfIptalSebep">
-            <option value="">Sebep seçin...</option>
-            <option>Müşteri vazgeçti</option><option>Fiyat uyuşmazlığı</option>
-            <option>Üretim hatası</option><option>Tasarım onaylanmadı</option>
-            <option>Mükerrer sipariş</option><option>Ödeme yapılmadı</option><option>Diğer</option>
-          </select>
+        <div class="form-group"><label>İptal Sebebi *</label>
+          <select id="sfIptalSebep"><option value="">Sebep seçin...</option><option>Müşteri vazgeçti</option><option>Fiyat uyuşmazlığı</option><option>Üretim hatası</option><option>Tasarım onaylanmadı</option><option>Mükerrer sipariş</option><option>Ödeme yapılmadı</option><option>Diğer</option></select>
         </div>
         <div class="form-group"><label>İptal Notu</label><textarea id="sfIptalNot" rows="2"></textarea></div>
       </div>
-
       <div class="form-group"><label>Sipariş Notu</label><textarea id="sfNot" rows="2"></textarea></div>
-      <div class="form-group"><label>Özel Talimat / Detay</label><textarea id="sfOzel" rows="2" placeholder="Baskı detayı, renk, ölçü, özel istek..."></textarea></div>
+      <div class="form-group"><label>Özel Talimat / Detay</label><textarea id="sfOzel" rows="2"></textarea></div>
     </form>
     <div class="modal-footer">
-      <button class="btn btn-ghost" id="btnSiparisWhatsapp" title="WhatsApp'ta Aç">💬 WhatsApp</button>
+      <button class="btn btn-ghost" id="btnSiparisWhatsapp">💬 WhatsApp</button>
       <button class="btn btn-ghost" data-close="siparisModal">İptal</button>
       <button class="btn btn-primary" id="btnSiparisKaydet">Kaydet</button>
     </div>
@@ -829,10 +685,7 @@ body.gizli-mod .tutar-cell{filter:blur(7px);user-select:none}
     <form id="musteriForm" class="modal-body">
       <input type="hidden" id="musteriId">
       <div class="form-row">
-        <div class="form-group">
-          <label>Müşteri Türü</label>
-          <select id="mfMusteriTuru"><option value="bireysel">Bireysel</option><option value="kurumsal">Kurumsal</option></select>
-        </div>
+        <div class="form-group"><label>Müşteri Türü</label><select id="mfMusteriTuru"><option value="bireysel">Bireysel</option><option value="kurumsal">Kurumsal</option></select></div>
         <div class="form-group"><label>Yetkili Ad Soyad *</label><input type="text" id="mfAd" required></div>
       </div>
       <div class="form-row">
@@ -864,41 +717,83 @@ body.gizli-mod .tutar-cell{filter:blur(7px);user-select:none}
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
-const FIREBASE_CONFIG = {
-  apiKey: "AIzaSyBx3RVJLI36wz3kCYe2ZcaSC6c1uGErqVo",
-  authDomain: "eskisehir-baski-atolyesi.firebaseapp.com",
-  projectId: "eskisehir-baski-atolyesi",
-  storageBucket: "eskisehir-baski-atolyesi.firebasestorage.app",
-  messagingSenderId: "935289776115",
-  appId: "1:935289776115:web:89e7f50a1fa306bce0d486"
+const FIREBASE_CONFIG={
+  apiKey:"AIzaSyBx3RVJLI36wz3kCYe2ZcaSC6c1uGErqVo",
+  authDomain:"eskisehir-baski-atolyesi.firebaseapp.com",
+  projectId:"eskisehir-baski-atolyesi",
+  storageBucket:"eskisehir-baski-atolyesi.firebasestorage.app",
+  messagingSenderId:"935289776115",
+  appId:"1:935289776115:web:89e7f50a1fa306bce0d486"
 };
-
-const STORAGE_KEY='eba_panel_v6', MUSTERI_KEY='eba_musteriler_v6', AYAR_KEY='eba_ayarlar',
-      AKTIVITE_KEY='eba_aktivite', HIZLI_NOT_KEY='eba_hizli_notlar', GIZLI_KEY='eba_gizli_mod';
+const STORAGE_KEY='eba_panel_v6',MUSTERI_KEY='eba_musteriler_v6',AKTIVITE_KEY='eba_aktivite',HIZLI_NOT_KEY='eba_hizli_notlar',GIZLI_KEY='eba_gizli_mod';
 
 let state={
-  siparisler:[], musteriler:[], aktivite:[], hizliNotlar:[],
-  user:null, currentPage:'dashboard', activeDurumTab:'',
-  takvimAy:new Date(), confirmCallback:null,
-  firebaseReady:false, gizliMod:false,
-  waSablon:'isEmri', waMusteriId:'', waSiparisId:''
+  siparisler:[],musteriler:[],aktivite:[],hizliNotlar:[],
+  user:null,currentPage:'dashboard',activeDurumTab:'',
+  takvimAy:new Date(),confirmCallback:null,
+  firebaseReady:false,gizliMod:false,
+  waSablon:'isEmri',waMusteriId:'',waSiparisId:''
 };
-
-let fbAuth, fbDb, fbUnsub=null, syncTimer=null;
+let fbAuth,fbDb,fbUnsub=null,syncTimer=null;
 
 const $=id=>document.getElementById(id);
-const fmt=n=>{
-  if(state.gizliMod) return '₺••••';
-  return '₺'+(Number(n)||0).toLocaleString('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2});
-};
+const fmt=n=>state.gizliMod?'₺••••':'₺'+(Number(n)||0).toLocaleString('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2});
 const fmtRaw=n=>'₺'+(Number(n)||0).toLocaleString('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2});
 const todayISO=()=>new Date().toISOString().slice(0,10);
 const escapeHtml=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const notMetni=n=>typeof n==='string'?n:(n&&(n.metin||n.text||n.not))?(n.metin||n.text||n.not):'';
 
+function normalizeDate(v){
+  if(!v) return '';
+  if(typeof v==='number'||/^\d{10,}$/.test(String(v))){
+    const d=new Date(Number(v));
+    if(!isNaN(d)) return d.toISOString().slice(0,10);
+  }
+  const s=String(v);
+  if(/^\d{4}-\d{2}-\d{2}/.test(s)) return s.slice(0,10);
+  const d=new Date(s);
+  if(!isNaN(d)) return d.toISOString().slice(0,10);
+  return s;
+}
+function normalizeSiparis(s){
+  return {
+    ...s,
+    id:String(s.id||('sip_'+Math.random().toString(36).slice(2,9))),
+    musteri:String(s.musteri||s.adSoyad||'Bilinmeyen'),
+    firma:String(s.firma||''),
+    yetkili:String(s.yetkili||s.musteri||''),
+    musteriTuru:s.musteriTuru||(s.firma?'kurumsal':'bireysel'),
+    vergiNo:String(s.vergiNo||''),
+    telefon:String(s.telefon||''),
+    email:String(s.email||''),
+    adres:String(s.adres||''),
+    is:String(s.is||'Sipariş'),
+    adet:Number(s.adet)||1,
+    tutar:Number(s.tutar)||0,
+    maliyet:Number(s.maliyet)||0,
+    durum:['Bekliyor','Onaylandı','Üretimde','Baskıda','Hazır','Teslim Edildi','İptal Edildi'].includes(s.durum)?s.durum:'Bekliyor',
+    odeme:['Ödenmedi','Kısmi Ödendi','Ödendi'].includes(s.odeme)?s.odeme:'Ödenmedi',
+    odemeTuru:s.odemeTuru||'',
+    kanal:s.kanal||'',
+    oncelik:s.oncelik||'normal',
+    tarih:normalizeDate(s.tarih)||todayISO(),
+    teslim:normalizeDate(s.teslim),
+    faturaNo:String(s.faturaNo||''),
+    faturaTarihi:normalizeDate(s.faturaTarihi),
+    faturaTutar:Number(s.faturaTutar)||0,
+    faturaNot:String(s.faturaNot||''),
+    not:String(s.not||''),
+    ozel:String(s.ozel||''),
+    siparisNo:String(s.siparisNo||s.takipNo||''),
+    iptalSebep:String(s.iptalSebep||''),
+    iptalNot:String(s.iptalNot||''),
+    iptalTarih:s.iptalTarih||''
+  };
+}
+
 function loadLocal(){
   const parseArr=key=>{try{const v=JSON.parse(localStorage.getItem(key)||'[]');return Array.isArray(v)?v:[];}catch(e){return [];}};
-  state.siparisler=parseArr(STORAGE_KEY);
+  state.siparisler=parseArr(STORAGE_KEY).map(normalizeSiparis);
   state.musteriler=parseArr(MUSTERI_KEY);
   state.aktivite=parseArr(AKTIVITE_KEY);
   state.hizliNotlar=parseArr(HIZLI_NOT_KEY).map(notMetni).filter(Boolean);
@@ -919,8 +814,8 @@ function initFirebase(){
     firebase.initializeApp(FIREBASE_CONFIG);
     fbAuth=firebase.auth(); fbDb=firebase.firestore();
     fbAuth.onAuthStateChanged(user=>{
-      if(user){ state.user={email:user.email,uid:user.uid}; startApp(); subscribeCloud(); }
-      else { state.user=null; if(fbUnsub){fbUnsub();fbUnsub=null;} showLogin(); }
+      if(user){state.user={email:user.email,uid:user.uid}; startApp(); subscribeCloud();}
+      else{state.user=null; if(fbUnsub){fbUnsub();fbUnsub=null;} showLogin();}
     });
   }catch(e){showLoginWithError('Firebase başlatılamadı: '+e.message);}
 }
@@ -931,31 +826,38 @@ function showLoginWithError(msg){
 function updateSyncStatus(cls,text){
   const el=$('syncStatus'); if(!el) return;
   el.className='sync-status '+cls;
-  el.querySelector('.sync-text').textContent=text;
+  const t=el.querySelector('.sync-text'); if(t) t.textContent=text;
 }
 function subscribeCloud(){
   if(!fbDb||!state.user) return;
   const uid=state.user.uid; state.firebaseReady=true;
-  updateSyncStatus('syncing','Bağlanıyor...'); $('fbDurum').textContent='Bağlanıyor...';
+  updateSyncStatus('syncing','Bağlanıyor...');
+  const fbD=$('fbDurum'); if(fbD) fbD.textContent='Bağlanıyor...';
   fbUnsub=fbDb.collection('paneller').doc(uid).onSnapshot(doc=>{
-    if(doc.exists){
-      const d=doc.data()||{};
-      if(Array.isArray(d.siparisler)) state.siparisler=d.siparisler;
-      if(Array.isArray(d.musteriler)) state.musteriler=d.musteriler;
-      if(Array.isArray(d.aktivite)) state.aktivite=d.aktivite;
-      if(Array.isArray(d.hizliNotlar)) state.hizliNotlar=d.hizliNotlar.map(notMetni).filter(Boolean);
-      saveLocal(); render();
+    try{
+      if(doc.exists){
+        const d=doc.data()||{};
+        if(Array.isArray(d.siparisler)) state.siparisler=d.siparisler.map(normalizeSiparis);
+        if(Array.isArray(d.musteriler)) state.musteriler=d.musteriler;
+        if(Array.isArray(d.aktivite)) state.aktivite=d.aktivite;
+        if(Array.isArray(d.hizliNotlar)) state.hizliNotlar=d.hizliNotlar.map(notMetni).filter(Boolean);
+        saveLocal();
+      }else{
+        updateSyncStatus('syncing','İlk Yükleme...');
+        cloudSyncNow(true);
+      }
+      render();
       updateSyncStatus('ok','Bulut Bağlı');
-      $('fbDurum').textContent='Bağlı';
-      $('fbSonSenkron').textContent=new Date().toLocaleTimeString('tr-TR');
-    }else{
-      updateSyncStatus('syncing','İlk Yükleme...');
-      $('fbDurum').textContent='İlk yükleme yapılıyor';
-      cloudSyncNow(true);
+      if(fbD) fbD.textContent='Bağlı';
+      const fs=$('fbSonSenkron'); if(fs) fs.textContent=new Date().toLocaleTimeString('tr-TR');
+    }catch(e){
+      console.error('Snapshot render hatası:',e);
+      updateSyncStatus('ok','Bulut Bağlı');
     }
   },err=>{
+    console.error('Snapshot hatası:',err);
     updateSyncStatus('err','Bulut Hatası');
-    $('fbDurum').textContent='Hata: '+err.code;
+    if(fbD) fbD.textContent='Hata: '+err.code;
   });
 }
 function scheduleCloudSync(){
@@ -969,16 +871,17 @@ async function cloudSyncNow(silent){
   try{
     const uid=state.user.uid;
     await fbDb.collection('paneller').doc(uid).set({
-      siparisler:state.siparisler, musteriler:state.musteriler,
-      aktivite:state.aktivite, hizliNotlar:state.hizliNotlar,
+      siparisler:state.siparisler,musteriler:state.musteriler,
+      aktivite:state.aktivite,hizliNotlar:state.hizliNotlar,
       guncelleme:firebase.firestore.FieldValue.serverTimestamp()
     },{merge:true});
     updateSyncStatus('ok','Bulut Bağlı');
-    $('fbDurum').textContent='Bağlı';
-    $('fbSonSenkron').textContent=new Date().toLocaleTimeString('tr-TR');
+    const fbD=$('fbDurum'); if(fbD) fbD.textContent='Bağlı';
+    const fs=$('fbSonSenkron'); if(fs) fs.textContent=new Date().toLocaleTimeString('tr-TR');
   }catch(e){
+    console.error('Sync hatası:',e);
     updateSyncStatus('err','Kayıt Hatası');
-    $('fbDurum').textContent='Hata: '+e.code;
+    const fbD=$('fbDurum'); if(fbD) fbD.textContent='Hata: '+e.code;
   }
 }
 function addAktivite(icon,text){
@@ -992,43 +895,49 @@ function startApp(){
   $('userEmail').textContent=state.user.email;
   $('dropdownEmail').textContent=state.user.email;
   $('userAvatar').textContent=(state.user.email||'E')[0].toUpperCase();
-  applyGizliMod();
-  render();
+  applyGizliMod(); render();
 }
 function cikisYap(){if(fbUnsub){fbUnsub();fbUnsub=null;}if(fbAuth) fbAuth.signOut().catch(()=>{});}
-
 function applyGizliMod(){
   document.body.classList.toggle('gizli-mod',state.gizliMod);
   const btn=$('privacyBtn');
-  if(btn){
-    btn.classList.toggle('gizli',state.gizliMod);
-    btn.textContent=state.gizliMod?'🙈':'👁';
-    btn.title=state.gizliMod?'Tutarları göster':'Tutarları gizle';
-  }
+  if(btn){btn.classList.toggle('gizli',state.gizliMod);btn.textContent=state.gizliMod?'🙈':'👁';}
 }
 
+function safeSet(id,val){const el=$(id); if(el) el.textContent=val;}
+
 function render(){
-  updateStats(); renderDashboardLists(); updateStatusTabs();
-  renderSiparisler(); renderCari(); renderWhatsapp(); renderCiro();
-  renderTakvim(); renderIptal(); renderAktiviteAkisi(); renderHizliNotlar(); updateBadges();
+  try{updateStats();}catch(e){console.error('updateStats:',e);}
+  try{renderDashboardLists();}catch(e){console.error('renderDashboardLists:',e);}
+  try{updateStatusTabs();}catch(e){console.error('updateStatusTabs:',e);}
+  try{renderSiparisler();}catch(e){console.error('renderSiparisler:',e);}
+  try{renderCari();}catch(e){console.error('renderCari:',e);}
+  try{renderWhatsapp();}catch(e){console.error('renderWhatsapp:',e);}
+  try{renderCiro();}catch(e){console.error('renderCiro:',e);}
+  try{renderTakvim();}catch(e){console.error('renderTakvim:',e);}
+  try{renderIptal();}catch(e){console.error('renderIptal:',e);}
+  try{renderAktiviteAkisi();}catch(e){console.error('renderAktiviteAkisi:',e);}
+  try{renderHizliNotlar();}catch(e){console.error('renderHizliNotlar:',e);}
+  try{updateBadges();}catch(e){console.error('updateBadges:',e);}
 }
+
 function updateStatusTabs(){
   const sp=state.siparisler;
   const aktif=['Bekliyor','Onaylandı','Üretimde','Baskıda','Hazır'];
-  $('tcTumu').textContent=sp.length;
-  $('tcAktif').textContent=sp.filter(s=>aktif.includes(s.durum)).length;
-  $('tcBekliyor').textContent=sp.filter(s=>s.durum==='Bekliyor').length;
-  $('tcOnaylandi').textContent=sp.filter(s=>s.durum==='Onaylandı').length;
-  $('tcUretimde').textContent=sp.filter(s=>s.durum==='Üretimde').length;
-  $('tcBaskida').textContent=sp.filter(s=>s.durum==='Baskıda').length;
-  $('tcHazir').textContent=sp.filter(s=>s.durum==='Hazır').length;
-  $('tcTeslim').textContent=sp.filter(s=>s.durum==='Teslim Edildi').length;
-  $('tcIptal').textContent=sp.filter(s=>s.durum==='İptal Edildi').length;
+  safeSet('tcTumu',sp.length);
+  safeSet('tcAktif',sp.filter(s=>aktif.includes(s.durum)).length);
+  safeSet('tcBekliyor',sp.filter(s=>s.durum==='Bekliyor').length);
+  safeSet('tcOnaylandi',sp.filter(s=>s.durum==='Onaylandı').length);
+  safeSet('tcUretimde',sp.filter(s=>s.durum==='Üretimde').length);
+  safeSet('tcBaskida',sp.filter(s=>s.durum==='Baskıda').length);
+  safeSet('tcHazir',sp.filter(s=>s.durum==='Hazır').length);
+  safeSet('tcTeslim',sp.filter(s=>s.durum==='Teslim Edildi').length);
+  safeSet('tcIptal',sp.filter(s=>s.durum==='İptal Edildi').length);
 }
 function updateBadges(){
   const aktif=['Bekliyor','Onaylandı','Üretimde','Baskıda','Hazır'];
-  $('badgeSiparisler').textContent=state.siparisler.filter(s=>aktif.includes(s.durum)).length;
-  $('badgeIptal').textContent=state.siparisler.filter(s=>s.durum==='İptal Edildi').length;
+  safeSet('badgeSiparisler',state.siparisler.filter(s=>aktif.includes(s.durum)).length);
+  safeSet('badgeIptal',state.siparisler.filter(s=>s.durum==='İptal Edildi').length);
 }
 function updateStats(){
   const aktifDurumlar=['Bekliyor','Onaylandı','Üretimde','Baskıda','Hazır'];
@@ -1042,44 +951,44 @@ function updateStats(){
   const tahsil=gecerli.filter(s=>s.odeme==='Ödendi').reduce((a,b)=>a+(Number(b.tutar)||0),0);
   const bekleyenTahsil=gecerli.filter(s=>s.odeme!=='Ödendi').reduce((a,b)=>a+(Number(b.tutar)||0),0);
 
-  $('statToplamSiparis').textContent=state.siparisler.length;
-  $('statAktifSiparis').textContent=aktif+' aktif';
-  $('statToplamCiro').textContent=fmt(ciro);
-  $('statToplamMaliyet').textContent=fmt(maliyet);
-  $('statNetKar').textContent=fmt(kar);
+  safeSet('statToplamSiparis',state.siparisler.length);
+  safeSet('statAktifSiparis',aktif+' aktif');
+  safeSet('statToplamCiro',fmt(ciro));
+  safeSet('statToplamMaliyet',fmt(maliyet));
+  safeSet('statNetKar',fmt(kar));
   const marj=ciro>0?(kar/ciro*100):0;
-  $('statKarMarji').textContent='Kâr marjı: %'+marj.toFixed(1);
-  $('statBekleyen').textContent=aktif;
-  $('statTamamlanan').textContent=teslim;
+  safeSet('statKarMarji','Kâr marjı: %'+marj.toFixed(1));
+  safeSet('statBekleyen',aktif);
+  safeSet('statTamamlanan',teslim);
   const oran=state.siparisler.length>0?(teslim/state.siparisler.length*100):0;
-  $('statTeslimOran').textContent='Tamamlanma: %'+oran.toFixed(0);
-  $('statIptal').textContent=iptal.length;
+  safeSet('statTeslimOran','Tamamlanma: %'+oran.toFixed(0));
 
-  const now=new Date(), y=now.getFullYear(), m=now.getMonth();
+  const now=new Date(),y=now.getFullYear(),m=now.getMonth();
   const buAy=state.siparisler.filter(s=>{
     if(!s.tarih||s.durum==='İptal Edildi') return false;
-    const d=new Date(s.tarih); return d.getFullYear()===y&&d.getMonth()===m;
+    const d=new Date(s.tarih);
+    return !isNaN(d)&&d.getFullYear()===y&&d.getMonth()===m;
   });
   const buAyCiro=buAy.reduce((a,b)=>a+(Number(b.tutar)||0),0);
   const buAyMal=buAy.reduce((a,b)=>a+(Number(b.maliyet)||0),0);
-  $('kpiBuAyCiro').textContent=fmt(buAyCiro);
-  $('kpiBuAySiparis').textContent=buAy.length;
-  $('kpiBuAyKar').textContent=fmt(buAyCiro-buAyMal);
-  $('kpiOrtalama').textContent=fmt(gecerli.length?ciro/gecerli.length:0);
-  $('kpiTahsilat').textContent=fmt(tahsil);
-  $('kpiBekleyenTahsilat').textContent=fmt(bekleyenTahsil);
+  safeSet('kpiBuAyCiro',fmt(buAyCiro));
+  safeSet('kpiBuAySiparis',buAy.length);
+  safeSet('kpiBuAyKar',fmt(buAyCiro-buAyMal));
+  safeSet('kpiOrtalama',fmt(gecerli.length?ciro/gecerli.length:0));
+  safeSet('kpiTahsilat',fmt(tahsil));
+  safeSet('kpiBekleyenTahsilat',fmt(bekleyenTahsil));
 }
-function durumCls(d){return ({'Bekliyor':'bekliyor','Onaylandı':'onaylandi','Üretimde':'uretimde','Baskıda':'baskida','Hazır':'hazir','Teslim Edildi':'teslim','İptal Edildi':'iptal'})[d]||'bekliyor';}
-function odemeCls(o){return ({'Ödenmedi':'odenmedi','Kısmi Ödendi':'kismi','Ödendi':'odendi'})[o]||'odenmedi';}
+function durumCls(d){return({'Bekliyor':'bekliyor','Onaylandı':'onaylandi','Üretimde':'uretimde','Baskıda':'baskida','Hazır':'hazir','Teslim Edildi':'teslim','İptal Edildi':'iptal'})[d]||'bekliyor';}
+function odemeCls(o){return({'Ödenmedi':'odenmedi','Kısmi Ödendi':'kismi','Ödendi':'odendi'})[o]||'odenmedi';}
 
 function renderDashboardLists(){
   const aktifDurumlar=['Bekliyor','Onaylandı','Üretimde','Baskıda','Hazır'];
   const bekleyen=state.siparisler.filter(s=>aktifDurumlar.includes(s.durum))
     .sort((a,b)=>(a.teslim||'9999').localeCompare(b.teslim||'9999')).slice(0,6);
   const bekEl=$('bekleyenIslerListe');
-  if(!bekleyen.length){bekEl.innerHTML='<p class="empty-state">Bekleyen iş yok.</p>';}
-  else{
-    bekEl.innerHTML=bekleyen.map(s=>`
+  if(bekEl){
+    if(!bekleyen.length) bekEl.innerHTML='<p class="empty-state">Bekleyen iş yok.</p>';
+    else bekEl.innerHTML=bekleyen.map(s=>`
       <div class="durum-item" onclick="openSiparisModal('${s.id}')">
         <div class="durum-item-left">
           <span class="durum-item-title">${escapeHtml(s.musteri||'Bilinmeyen')}${s.firma?' · '+escapeHtml(s.firma):''} — ${escapeHtml(s.is)}</span>
@@ -1094,9 +1003,9 @@ function renderDashboardLists(){
   const teslim=state.siparisler.filter(s=>s.durum==='Teslim Edildi')
     .sort((a,b)=>(b.tarih||'').localeCompare(a.tarih||'')).slice(0,6);
   const tesEl=$('sonTeslimListe');
-  if(!teslim.length){tesEl.innerHTML='<p class="empty-state">Henüz teslim yok.</p>';}
-  else{
-    tesEl.innerHTML=teslim.map(s=>`
+  if(tesEl){
+    if(!teslim.length) tesEl.innerHTML='<p class="empty-state">Henüz teslim yok.</p>';
+    else tesEl.innerHTML=teslim.map(s=>`
       <div class="durum-item" onclick="openSiparisModal('${s.id}')">
         <div class="durum-item-left">
           <span class="durum-item-title">${escapeHtml(s.musteri||'Bilinmeyen')}${s.firma?' · '+escapeHtml(s.firma):''} — ${escapeHtml(s.is)}</span>
@@ -1112,11 +1021,11 @@ function renderDashboardLists(){
 
 function getFilteredSiparisler(){
   let list=[...state.siparisler];
-  const arama=($('siparisArama').value||'').toLowerCase().trim();
+  const arama=($('siparisArama')&&$('siparisArama').value||'').toLowerCase().trim();
   const durumTab=state.activeDurumTab;
-  const odeme=$('filtreOdeme').value;
-  const tur=$('filtreTur').value;
-  const sira=$('filtreSiralama').value;
+  const odeme=$('filtreOdeme')?$('filtreOdeme').value:'';
+  const tur=$('filtreTur')?$('filtreTur').value:'';
+  const sira=$('filtreSiralama')?$('filtreSiralama').value:'tarih_desc';
   const aktif=['Bekliyor','Onaylandı','Üretimde','Baskıda','Hazır'];
   if(durumTab==='aktif') list=list.filter(s=>aktif.includes(s.durum));
   else if(durumTab) list=list.filter(s=>s.durum===durumTab);
@@ -1136,8 +1045,9 @@ function getFilteredSiparisler(){
 
 function renderSiparisler(){
   const list=getFilteredSiparisler();
-  $('siparislerAltBaslik').textContent=`Toplam ${list.length} sipariş`;
+  safeSet('siparislerAltBaslik',`Toplam ${list.length} sipariş`);
   const body=$('siparisTabloBody'), mobil=$('siparisMobilListe');
+  if(!body||!mobil) return;
   if(!list.length){
     body.innerHTML='<tr><td colspan="11" class="empty-state">Kayıt yok.</td></tr>';
     mobil.innerHTML='<p class="empty-state">Kayıt yok.</p>';
@@ -1187,10 +1097,11 @@ function renderSiparisler(){
 }
 
 function renderCari(){
-  const arama=($('cariArama').value||'').toLowerCase().trim();
+  const arama=($('cariArama')&&$('cariArama').value||'').toLowerCase().trim();
   let list=[...state.musteriler];
   if(arama) list=list.filter(m=>[m.ad,m.firma,m.yetkili,m.telefon,m.email].some(v=>(v||'').toLowerCase().includes(arama)));
   const body=$('cariTabloBody'), mobil=$('cariMobilListe');
+  if(!body||!mobil) return;
   if(!list.length){
     body.innerHTML='<tr><td colspan="9" class="empty-state">Müşteri yok.</td></tr>';
     mobil.innerHTML='<p class="empty-state">Müşteri yok.</p>';
@@ -1226,23 +1137,22 @@ function renderCari(){
     </div>`).join('');
 }
 
-/* WHATSAPP */
 function renderWhatsapp(){
   const selM=$('waMusteriSec'), selS=$('waSiparisSec');
-  if(!selM) return;
-  const curM=selM.value, curS=selS.value;
+  if(!selM||!selS) return;
+  const curM=state.waMusteriId||selM.value;
   selM.innerHTML='<option value="">— Müşteri seçin —</option>'+
     state.musteriler.map(m=>`<option value="${m.id}">${escapeHtml(m.ad)}${m.firma?' ('+escapeHtml(m.firma)+')':''} — ${escapeHtml(m.telefon||'')}</option>`).join('');
-  selM.value=state.waMusteriId||curM||'';
-  const musteri=state.musteriler.find(m=>m.id===(state.waMusteriId||curM));
+  selM.value=state.waMusteriId||'';
+  const musteri=state.musteriler.find(m=>m.id===state.waMusteriId);
   const sipList=musteri?state.siparisler.filter(s=>s.musteri===musteri.ad||(musteri.firma&&s.firma===musteri.firma)):[];
   selS.innerHTML='<option value="">— Sipariş seçin —</option>'+
     sipList.map(s=>`<option value="${s.id}">${escapeHtml(s.siparisNo||'-')} — ${escapeHtml(s.is)} (${escapeHtml(s.durum)})</option>`).join('');
-  selS.value=state.waSiparisId||curS||'';
+  selS.value=state.waSiparisId||'';
 }
 function waTelefonNormalize(t){
   if(!t) return '';
-  let d=t.replace(/\D/g,'');
+  let d=String(t).replace(/\D/g,'');
   if(d.startsWith('0')) d='9'+d;
   if(!d.startsWith('90')&&d.length===10) d='90'+d;
   return d;
@@ -1250,7 +1160,6 @@ function waTelefonNormalize(t){
 function buildWaMessage(){
   const musteri=state.musteriler.find(m=>m.id===state.waMusteriId);
   const siparis=state.siparisler.find(s=>s.id===state.waSiparisId);
-  const sablon=state.waSablon;
   const ad=musteri?(musteri.ad||''):(siparis?siparis.musteri:'');
   const firma=(musteri&&musteri.firma)||(siparis&&siparis.firma)||'';
   const isAdi=siparis?siparis.is:'';
@@ -1258,56 +1167,33 @@ function buildWaMessage(){
   const teslim=siparis&&siparis.teslim?siparis.teslim:'';
   const no=siparis&&siparis.siparisNo?siparis.siparisNo:'';
   const adet=siparis?siparis.adet:'';
-  if(sablon==='isEmri'){
-    return `Sayın ${ad}${firma?' ('+firma+')':''},\n\nİş emriniz açıldı. Siparişiniz üretim planına alınmıştır.\n\nSipariş No: ${no}\nÜrün: ${isAdi}\nAdet: ${adet}\nTutar: ${tutar}\nTahmini Teslim: ${teslim||'Belirtilecek'}\n\nEskişehir Baskı Atölyesi`;
-  }
-  if(sablon==='hazir'){
-    return `Sayın ${ad},\n\nSiparişiniz hazır! Teslim alabilirsiniz.\n\nSipariş No: ${no}\nÜrün: ${isAdi}\nTutar: ${tutar}\n\nEskişehir Baskı Atölyesi`;
-  }
-  if(sablon==='detay'){
-    return `Sayın ${ad}${firma?' ('+firma+')':''},\n\nSipariş Detayları:\nSipariş No: ${no}\nÜrün: ${isAdi}\nAdet: ${adet}\nTutar: ${tutar}\nTahmini Teslim: ${teslim||'Belirtilecek'}\n\nEskişehir Baskı Atölyesi`;
-  }
-  if(sablon==='teslim'){
-    return `Sayın ${ad},\n\nSiparişiniz teslime çıkmıştır. Teslim tarihi: ${teslim||'Belirtilecek'}.\n\nSipariş No: ${no}\nÜrün: ${isAdi}\n\nEskişehir Baskı Atölyesi`;
-  }
+  if(state.waSablon==='isEmri') return `Sayın ${ad}${firma?' ('+firma+')':''},\n\nİş emriniz açıldı. Siparişiniz üretim planına alınmıştır.\n\nSipariş No: ${no}\nÜrün: ${isAdi}\nAdet: ${adet}\nTutar: ${tutar}\nTahmini Teslim: ${teslim||'Belirtilecek'}\n\nEskişehir Baskı Atölyesi`;
+  if(state.waSablon==='hazir') return `Sayın ${ad},\n\nSiparişiniz hazır! Teslim alabilirsiniz.\n\nSipariş No: ${no}\nÜrün: ${isAdi}\nTutar: ${tutar}\n\nEskişehir Baskı Atölyesi`;
+  if(state.waSablon==='detay') return `Sayın ${ad}${firma?' ('+firma+')':''},\n\nSipariş Detayları:\nSipariş No: ${no}\nÜrün: ${isAdi}\nAdet: ${adet}\nTutar: ${tutar}\nTahmini Teslim: ${teslim||'Belirtilecek'}\n\nEskişehir Baskı Atölyesi`;
+  if(state.waSablon==='teslim') return `Sayın ${ad},\n\nSiparişiniz teslime çıkmıştır. Teslim tarihi: ${teslim||'Belirtilecek'}.\n\nSipariş No: ${no}\nÜrün: ${isAdi}\n\nEskişehir Baskı Atölyesi`;
   return `Sayın ${ad},\n\n`;
 }
-function updateWaPreview(){
-  const msg=buildWaMessage();
-  $('waMesaj').value=msg;
-}
+function updateWaPreview(){const el=$('waMesaj'); if(el) el.value=buildWaMessage();}
 function waGonder(){
   const tel=waTelefonNormalize($('waTelefon').value);
   const msg=$('waMesaj').value;
   if(!tel){alert('Telefon numarası gerekli.');return;}
   if(!msg.trim()){alert('Mesaj gerekli.');return;}
-  const url='https://wa.me/'+tel+'?text='+encodeURIComponent(msg);
-  window.open(url,'_blank');
+  window.open('https://wa.me/'+tel+'?text='+encodeURIComponent(msg),'_blank');
   addAktivite('💬','WhatsApp mesajı gönderildi: '+tel);
 }
 function openWhatsappForMusteri(id){
   state.waMusteriId=id; state.waSiparisId='';
   showPage('whatsapp');
-  setTimeout(()=>{
-    const m=state.musteriler.find(x=>x.id===id);
-    $('waTelefon').value=m?m.telefon:'';
-    renderWhatsapp();
-    updateWaPreview();
-  },100);
+  setTimeout(()=>{const m=state.musteriler.find(x=>x.id===id); const t=$('waTelefon'); if(t) t.value=m?m.telefon:''; renderWhatsapp(); updateWaPreview();},100);
 }
 function hizliWhatsapp(siparisId){
   const s=state.siparisler.find(x=>x.id===siparisId);
   if(!s) return;
   state.waMusteriId=(state.musteriler.find(m=>m.ad===s.musteri)||{}).id||'';
-  state.waSiparisId=siparisId;
-  state.waSablon='detay';
+  state.waSiparisId=siparisId; state.waSablon='detay';
   showPage('whatsapp');
-  setTimeout(()=>{
-    $('waTelefon').value=s.telefon||'';
-    document.querySelectorAll('.wa-sablon-btn').forEach(b=>b.classList.toggle('active',b.dataset.sablon==='detay'));
-    renderWhatsapp();
-    updateWaPreview();
-  },100);
+  setTimeout(()=>{const t=$('waTelefon'); if(t) t.value=s.telefon||''; document.querySelectorAll('.wa-sablon-btn').forEach(b=>b.classList.toggle('active',b.dataset.sablon==='detay')); renderWhatsapp(); updateWaPreview();},100);
 }
 
 function donemFiltrele(donem){
@@ -1315,6 +1201,7 @@ function donemFiltrele(donem){
   return state.siparisler.filter(s=>{
     if(!s.tarih) return false;
     const d=new Date(s.tarih);
+    if(isNaN(d)) return false;
     if(donem==='bu_ay') return d.getFullYear()===y&&d.getMonth()===m;
     if(donem==='gecen_ay'){const pm=m===0?11:m-1,py=m===0?y-1:y; return d.getFullYear()===py&&d.getMonth()===pm;}
     if(donem==='bu_yil') return d.getFullYear()===y;
@@ -1322,7 +1209,7 @@ function donemFiltrele(donem){
   });
 }
 function renderCiro(){
-  const donem=$('ciroDonem').value;
+  const sel=$('ciroDonem'); const donem=sel?sel.value:'tum';
   const list=donemFiltrele(donem);
   const aktif=list.filter(s=>s.durum!=='İptal Edildi');
   const iptal=list.filter(s=>s.durum==='İptal Edildi');
@@ -1330,42 +1217,35 @@ function renderCiro(){
   const maliyet=aktif.reduce((a,b)=>a+(Number(b.maliyet)||0),0);
   const kar=brut-maliyet;
   const iptalTutar=iptal.reduce((a,b)=>a+(Number(b.tutar)||0),0);
-  $('ciroBrut').textContent=fmt(brut);
-  $('ciroMaliyet').textContent=fmt(maliyet);
-  $('ciroKar').textContent=fmt(kar);
-  $('ciroSiparisSayisi').textContent=aktif.length;
-  $('ciroOrtalama').textContent=fmt(aktif.length?brut/aktif.length:0);
-  $('ciroIptal').textContent=fmt(iptalTutar);
+  safeSet('ciroBrut',fmt(brut));
+  safeSet('ciroMaliyet',fmt(maliyet));
+  safeSet('ciroKar',fmt(kar));
+  safeSet('ciroSiparisSayisi',aktif.length);
+  safeSet('ciroOrtalama',fmt(aktif.length?brut/aktif.length:0));
+  safeSet('ciroIptal',fmt(iptalTutar));
 
   const aylik={};
   list.forEach(s=>{
     if(!s.tarih) return;
     const key=s.tarih.slice(0,7);
     if(!aylik[key]) aylik[key]={sip:0,ciro:0,maliyet:0};
-    if(s.durum!=='İptal Edildi'){
-      aylik[key].sip++;
-      aylik[key].ciro+=Number(s.tutar)||0;
-      aylik[key].maliyet+=Number(s.maliyet)||0;
-    }
+    if(s.durum!=='İptal Edildi'){aylik[key].sip++;aylik[key].ciro+=Number(s.tutar)||0;aylik[key].maliyet+=Number(s.maliyet)||0;}
   });
   const keys=Object.keys(aylik).sort().reverse();
   const body=$('ciroTabloBody');
+  if(!body) return;
   if(!keys.length){body.innerHTML='<tr><td colspan="6" class="empty-state">Veri yok.</td></tr>';return;}
   body.innerHTML=keys.map(k=>{
-    const v=aylik[k];
-    const kar=v.ciro-v.maliyet;
-    const marj=v.ciro>0?(kar/v.ciro*100):0;
+    const v=aylik[k]; const kar=v.ciro-v.maliyet; const marj=v.ciro>0?(kar/v.ciro*100):0;
     return `<tr><td>${k}</td><td>${v.sip}</td><td class="tutar-cell">${fmt(v.ciro)}</td><td class="tutar-cell">${fmt(v.maliyet)}</td><td class="tutar-cell"><strong>${fmt(kar)}</strong></td><td>%${marj.toFixed(1)}</td></tr>`;
   }).join('');
 }
 
 function renderTakvim(){
   const ay=state.takvimAy, y=ay.getFullYear(), m=ay.getMonth();
-  $('takvimAyBaslik').textContent=ay.toLocaleDateString('tr-TR',{month:'long',year:'numeric'});
-  const grid=$('takvimGrid');
-  const first=new Date(y,m,1);
-  const startDay=(first.getDay()+6)%7;
-  const daysInMonth=new Date(y,m+1,0).getDate();
+  safeSet('takvimAyBaslik',ay.toLocaleDateString('tr-TR',{month:'long',year:'numeric'}));
+  const grid=$('takvimGrid'); if(!grid) return;
+  const first=new Date(y,m,1); const startDay=(first.getDay()+6)%7; const daysInMonth=new Date(y,m+1,0).getDate();
   let html='';
   for(let i=0;i<startDay;i++) html+='<div class="takvim-gun bos"></div>';
   const bugun=todayISO();
@@ -1385,16 +1265,13 @@ function renderTakvim(){
 }
 
 function renderIptal(){
-  const arama=($('iptalArama').value||'').toLowerCase().trim();
+  const arama=($('iptalArama')&&$('iptalArama').value||'').toLowerCase().trim();
   let list=state.siparisler.filter(s=>s.durum==='İptal Edildi');
   if(arama) list=list.filter(s=>[s.musteri,s.iptalSebep,s.siparisNo,s.is,s.firma].some(v=>(v||'').toLowerCase().includes(arama)));
-  $('iptalAltBaslik').textContent=`${list.length} iptal kaydı`;
+  safeSet('iptalAltBaslik',`${list.length} iptal kaydı`);
   const body=$('iptalTabloBody'), mobil=$('iptalMobilListe');
-  if(!list.length){
-    body.innerHTML='<tr><td colspan="6" class="empty-state">İptal kaydı yok.</td></tr>';
-    mobil.innerHTML='<p class="empty-state">İptal kaydı yok.</p>';
-    return;
-  }
+  if(!body||!mobil) return;
+  if(!list.length){body.innerHTML='<tr><td colspan="6" class="empty-state">İptal kaydı yok.</td></tr>';mobil.innerHTML='<p class="empty-state">İptal kaydı yok.</p>';return;}
   body.innerHTML=list.map(s=>`
     <tr>
       <td><strong>${escapeHtml(s.siparisNo||'-')}</strong></td>
@@ -1415,7 +1292,7 @@ function renderIptal(){
 }
 
 function renderAktiviteAkisi(){
-  const el=$('aktiviteAkisi');
+  const el=$('aktiviteAkisi'); if(!el) return;
   if(!state.aktivite.length){el.innerHTML='<p class="empty-state">Henüz aktivite yok.</p>';return;}
   el.innerHTML=state.aktivite.slice(0,60).map(a=>`
     <div class="aktivite-item">
@@ -1425,7 +1302,7 @@ function renderAktiviteAkisi(){
 }
 
 function renderHizliNotlar(){
-  const el=$('hizliNotlarListe');
+  const el=$('hizliNotlarListe'); if(!el) return;
   if(!state.hizliNotlar.length){el.innerHTML='';return;}
   el.innerHTML=state.hizliNotlar.map((n,i)=>`
     <div class="hizli-not-item"><span>${escapeHtml(notMetni(n))}</span><button onclick="notSil(${i})">✕</button></div>`).join('');
@@ -1469,7 +1346,6 @@ function toggleIptalAlanlari(){
   const iptalMi=$('sfDurum').value==='İptal Edildi';
   $('iptalAlanlari').classList.toggle('hidden',!iptalMi);
 }
-
 function siparisKaydet(){
   const durum=$('sfDurum').value;
   const iptalSebep=$('sfIptalSebep').value;
@@ -1496,10 +1372,10 @@ function siparisKaydet(){
     odemeTuru:$('sfOdemeTuru').value,
     kanal:$('sfKanal').value,
     oncelik:$('sfOncelik').value,
-    tarih:$('sfTarih').value||todayISO(),
-    teslim:$('sfTeslim').value||'',
+    tarih:normalizeDate($('sfTarih').value)||todayISO(),
+    teslim:normalizeDate($('sfTeslim').value),
     faturaNo:$('sfFaturaNo').value.trim(),
-    faturaTarihi:$('sfFaturaTarihi').value||'',
+    faturaTarihi:normalizeDate($('sfFaturaTarihi').value),
     faturaTutar:Number($('sfFaturaTutar').value)||0,
     faturaNot:$('sfFaturaNot').value.trim(),
     not:$('sfNot').value.trim(),
@@ -1508,21 +1384,13 @@ function siparisKaydet(){
     iptalNot:durum==='İptal Edildi'?$('sfIptalNot').value.trim():'',
     iptalTarih:durum==='İptal Edildi'?(eski&&eski.iptalTarih?eski.iptalTarih:new Date().toISOString()):''
   };
-  if(eski){
-    const idx=state.siparisler.findIndex(x=>x.id===id);
-    state.siparisler[idx]=data;
-    addAktivite('✏️',`Sipariş güncellendi: ${data.musteri} - ${data.is}`);
-  }else{
-    state.siparisler.unshift(data);
-    addAktivite('➕',`Yeni sipariş: ${data.musteri} - ${data.is} (${fmtRaw(data.tutar)})`);
-  }
+  if(eski){const idx=state.siparisler.findIndex(x=>x.id===id);state.siparisler[idx]=data;addAktivite('✏️',`Sipariş güncellendi: ${data.musteri} - ${data.is}`);}
+  else{state.siparisler.unshift(data);addAktivite('➕',`Yeni sipariş: ${data.musteri} - ${data.is} (${fmtRaw(data.tutar)})`);}
   save(); closeModal('siparisModal'); render();
-  updateSyncStatus('ok','Bulut Bağlı');
 }
 
 function silSiparis(id){
-  const s=state.siparisler.find(x=>x.id===id);
-  if(!s) return;
+  const s=state.siparisler.find(x=>x.id===id); if(!s) return;
   openConfirm('Siparişi Sil',`"${s.musteri} - ${s.is}" kalıcı olarak silinecek. Emin misiniz?`,()=>{
     state.siparisler=state.siparisler.filter(x=>x.id!==id);
     addAktivite('🗑',`Sipariş silindi: ${s.musteri} - ${s.is}`);
@@ -1530,9 +1398,8 @@ function silSiparis(id){
   });
 }
 function geriYukle(id){
-  const s=state.siparisler.find(x=>x.id===id);
-  if(!s) return;
-  s.durum='Bekliyor'; s.iptalSebep=''; s.iptalNot=''; s.iptalTarih='';
+  const s=state.siparisler.find(x=>x.id===id); if(!s) return;
+  s.durum='Bekliyor';s.iptalSebep='';s.iptalNot='';s.iptalTarih='';
   addAktivite('♻️',`İptalden geri yüklendi: ${s.musteri} - ${s.is}`);
   save(); render();
 }
@@ -1554,31 +1421,13 @@ function openMusteriModal(id){
 function musteriKaydet(){
   const id=$('musteriId').value;
   const eski=id?state.musteriler.find(x=>x.id===id):null;
-  const data={
-    id:id||('mus_'+Date.now()),
-    musteriTuru:$('mfMusteriTuru').value,
-    ad:$('mfAd').value.trim(),
-    yetkili:$('mfAd').value.trim(),
-    firma:$('mfFirma').value.trim(),
-    vergiNo:$('mfVergiNo').value.trim(),
-    telefon:$('mfTelefon').value.trim(),
-    email:$('mfEmail').value.trim(),
-    adres:$('mfAdres').value.trim(),
-    not:$('mfNot').value.trim()
-  };
-  if(eski){
-    const idx=state.musteriler.findIndex(x=>x.id===id);
-    state.musteriler[idx]=data;
-    addAktivite('✏️',`Müşteri güncellendi: ${data.ad}`);
-  }else{
-    state.musteriler.push(data);
-    addAktivite('👤',`Yeni müşteri: ${data.ad}`);
-  }
+  const data={id:id||('mus_'+Date.now()),musteriTuru:$('mfMusteriTuru').value,ad:$('mfAd').value.trim(),yetkili:$('mfAd').value.trim(),firma:$('mfFirma').value.trim(),vergiNo:$('mfVergiNo').value.trim(),telefon:$('mfTelefon').value.trim(),email:$('mfEmail').value.trim(),adres:$('mfAdres').value.trim(),not:$('mfNot').value.trim()};
+  if(eski){const idx=state.musteriler.findIndex(x=>x.id===id);state.musteriler[idx]=data;addAktivite('✏️',`Müşteri güncellendi: ${data.ad}`);}
+  else{state.musteriler.push(data);addAktivite('👤',`Yeni müşteri: ${data.ad}`);}
   save(); closeModal('musteriModal'); render();
 }
 function silMusteri(id){
-  const m=state.musteriler.find(x=>x.id===id);
-  if(!m) return;
+  const m=state.musteriler.find(x=>x.id===id); if(!m) return;
   openConfirm('Müşteriyi Sil',`"${m.ad}" silinecek. Emin misiniz?`,()=>{
     state.musteriler=state.musteriler.filter(x=>x.id!==id);
     addAktivite('🗑',`Müşteri silindi: ${m.ad}`);
@@ -1586,13 +1435,8 @@ function silMusteri(id){
   });
 }
 
-function closeModal(id){$(id).classList.add('hidden');}
-function openConfirm(baslik,mesaj,cb){
-  $('confirmBaslik').textContent=baslik;
-  $('confirmMesaj').textContent=mesaj;
-  state.confirmCallback=cb;
-  $('confirmModal').classList.remove('hidden');
-}
+function closeModal(id){const el=$(id); if(el) el.classList.add('hidden');}
+function openConfirm(baslik,mesaj,cb){$('confirmBaslik').textContent=baslik;$('confirmMesaj').textContent=mesaj;state.confirmCallback=cb;$('confirmModal').classList.remove('hidden');}
 function showPage(page){
   state.currentPage=page;
   document.querySelectorAll('.page').forEach(p=>{p.classList.remove('active');p.classList.add('hidden');});
@@ -1609,11 +1453,7 @@ function hizliDurumSec(durum){
   renderSiparisler();
 }
 function yedekIndir(){
-  const data={
-    siparisler:state.siparisler, musteriler:state.musteriler,
-    aktivite:state.aktivite, hizliNotlar:state.hizliNotlar,
-    tarih:new Date().toISOString()
-  };
+  const data={siparisler:state.siparisler,musteriler:state.musteriler,aktivite:state.aktivite,hizliNotlar:state.hizliNotlar,tarih:new Date().toISOString()};
   const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
   const url=URL.createObjectURL(blob);
   const a=document.createElement('a'); a.href=url; a.download=`eba-yedek-${todayISO()}.json`; a.click();
@@ -1624,7 +1464,7 @@ function yedekYukle(file){
   reader.onload=e=>{
     try{
       const data=JSON.parse(e.target.result);
-      if(Array.isArray(data.siparisler)) state.siparisler=data.siparisler;
+      if(Array.isArray(data.siparisler)) state.siparisler=data.siparisler.map(normalizeSiparis);
       if(Array.isArray(data.musteriler)) state.musteriler=data.musteriler;
       if(Array.isArray(data.aktivite)) state.aktivite=data.aktivite;
       if(Array.isArray(data.hizliNotlar)) state.hizliNotlar=data.hizliNotlar.map(notMetni).filter(Boolean);
@@ -1658,12 +1498,7 @@ function bindEvents(){
       renderSiparisler();
     });
   });
-  $('privacyBtn').addEventListener('click',()=>{
-    state.gizliMod=!state.gizliMod;
-    localStorage.setItem(GIZLI_KEY,state.gizliMod?'1':'0');
-    applyGizliMod();
-    render();
-  });
+  $('privacyBtn').addEventListener('click',()=>{state.gizliMod=!state.gizliMod;localStorage.setItem(GIZLI_KEY,state.gizliMod?'1':'0');applyGizliMod();render();});
   $('userMenuBtn').addEventListener('click',e=>{e.stopPropagation();$('userDropdown').classList.toggle('hidden');});
   document.addEventListener('click',()=>$('userDropdown').classList.add('hidden'));
   $('ddLogout').addEventListener('click',cikisYap);
@@ -1674,21 +1509,17 @@ function bindEvents(){
   $('btnYeniSiparisDashboard').addEventListener('click',()=>openSiparisModal());
   $('btnSiparisKaydet').addEventListener('click',siparisKaydet);
   $('sfDurum').addEventListener('change',toggleIptalAlanlari);
-  $('btnSiparisWhatsapp').addEventListener('click',()=>{
-    const id=$('siparisId').value;
-    if(id){ closeModal('siparisModal'); hizliWhatsapp(id); }
-    else alert('Önce siparişi kaydedin.');
-  });
+  $('btnSiparisWhatsapp').addEventListener('click',()=>{const id=$('siparisId').value;if(id){closeModal('siparisModal');hizliWhatsapp(id);}else alert('Önce siparişi kaydedin.');});
 
   $('btnYeniMusteri').addEventListener('click',()=>openMusteriModal());
   $('btnYeniMusteriAna').addEventListener('click',()=>openMusteriModal());
   $('btnMusteriKaydet').addEventListener('click',musteriKaydet);
   document.querySelectorAll('[data-close]').forEach(el=>el.addEventListener('click',()=>closeModal(el.dataset.close)));
-  $('confirmOnay').addEventListener('click',()=>{if(state.confirmCallback) state.confirmCallback(); closeModal('confirmModal');});
+  $('confirmOnay').addEventListener('click',()=>{if(state.confirmCallback) state.confirmCallback();closeModal('confirmModal');});
 
-  ['siparisArama','filtreOdeme','filtreTur','filtreSiralama'].forEach(id=>$(id).addEventListener('input',renderSiparisler));
+  ['siparisArama','filtreOdeme','filtreTur','filtreSiralama'].forEach(id=>{const el=$(id);if(el) el.addEventListener('input',renderSiparisler);});
   $('filtreTemizle').addEventListener('click',()=>{
-    $('siparisArama').value=''; $('filtreOdeme').value=''; $('filtreTur').value=''; $('filtreSiralama').value='tarih_desc';
+    $('siparisArama').value='';$('filtreOdeme').value='';$('filtreTur').value='';$('filtreSiralama').value='tarih_desc';
     state.activeDurumTab='';
     document.querySelectorAll('#statusTabs .status-tab').forEach(t=>t.classList.toggle('active',t.dataset.durum===''));
     renderSiparisler();
@@ -1704,16 +1535,10 @@ function bindEvents(){
   $('takvimOncekiAy').addEventListener('click',()=>{state.takvimAy.setMonth(state.takvimAy.getMonth()-1);renderTakvim();});
   $('takvimSonrakiAy').addEventListener('click',()=>{state.takvimAy.setMonth(state.takvimAy.getMonth()+1);renderTakvim();});
 
-  $('btnNotEkle').addEventListener('click',()=>{
-    const v=$('hizliNotInput').value.trim(); if(!v) return;
-    state.hizliNotlar.unshift(v); $('hizliNotInput').value='';
-    save(); renderHizliNotlar();
-  });
+  $('btnNotEkle').addEventListener('click',()=>{const v=$('hizliNotInput').value.trim();if(!v)return;state.hizliNotlar.unshift(v);$('hizliNotInput').value='';save();renderHizliNotlar();});
 
   $('btnAktiviteTemizle').addEventListener('click',()=>{
-    openConfirm('Aktiviteyi Temizle','Tüm aktivite kayıtları silinecek. Emin misiniz?',()=>{
-      state.aktivite=[]; save(); renderAktiviteAkisi();
-    });
+    openConfirm('Aktiviteyi Temizle','Tüm aktivite kayıtları silinecek. Emin misiniz?',()=>{state.aktivite=[];save();renderAktiviteAkisi();});
   });
 
   $('btnYedekIndir').addEventListener('click',yedekIndir);
@@ -1723,8 +1548,8 @@ function bindEvents(){
   $('btnCikisAyarlar').addEventListener('click',cikisYap);
   $('btnTumVerileriSil').addEventListener('click',()=>{
     openConfirm('Tüm Verileri Sil','Tüm sipariş, müşteri ve notlar silinecek. Bu işlem geri alınamaz!',()=>{
-      state.siparisler=[]; state.musteriler=[]; state.aktivite=[]; state.hizliNotlar=[];
-      save(); render();
+      state.siparisler=[];state.musteriler=[];state.aktivite=[];state.hizliNotlar=[];
+      save();render();
     });
   });
   $('btnIptalGeriYukle').addEventListener('click',()=>showPage('iptal'));
@@ -1735,10 +1560,8 @@ function bindEvents(){
     renderSiparisler();
   });
 
-  // WhatsApp
   $('waMusteriSec').addEventListener('change',e=>{
-    state.waMusteriId=e.target.value;
-    state.waSiparisId='';
+    state.waMusteriId=e.target.value; state.waSiparisId='';
     const m=state.musteriler.find(x=>x.id===state.waMusteriId);
     $('waTelefon').value=m?m.telefon:'';
     renderWhatsapp(); updateWaPreview();
@@ -1763,7 +1586,6 @@ function bindEvents(){
     navigator.clipboard.writeText(t).then(()=>alert('Mesaj kopyalandı.')).catch(()=>alert('Kopyalanamadı.'));
   });
 
-  // CSV Dışa Aktar
   $('btnSiparisDisariAktar').addEventListener('click',()=>{
     const list=getFilteredSiparisler();
     if(!list.length){alert('Dışa aktarılacak sipariş yok.');return;}
