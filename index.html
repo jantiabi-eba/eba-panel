@@ -415,7 +415,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
       <div class="sidebar-divider"></div>
       <button class="nav-item" data-page="ayarlar"><span class="nav-icon">⚙️</span><span>Ayarlar</span></button>
     </nav>
-    <div class="sidebar-footer"><small>v6.2 · Bulut</small></div>
+    <div class="sidebar-footer"><small>v6.3 · Bulut</small></div>
   </aside>
 
   <main id="mainContent" class="main-content">
@@ -655,7 +655,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
 <script>
 /* ========= FIREBASE CONFIG ========= */
 const FIREBASE_CONFIG = {
-    apiKey: "AIzaSyBx3RVJLI36wz3kCYe2ZcaSC6c1uGErqVo",
+  apiKey: "AIzaSyBx3RVJLI36wz3kCYe2ZcaSC6c1uGErqVo",
   authDomain: "eskisehir-baski-atolyesi.firebaseapp.com",
   projectId: "eskisehir-baski-atolyesi",
   storageBucket: "eskisehir-baski-atolyesi.firebasestorage.app",
@@ -694,6 +694,7 @@ const $ = id => document.getElementById(id);
 const fmt = n => '₺' + (Number(n) || 0).toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const todayISO = () => new Date().toISOString().slice(0, 10);
 const escapeHtml = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const notMetni = n => typeof n === 'string' ? n : (n && (n.metin || n.text || n.not)) ? (n.metin || n.text || n.not) : '';
 
 /* ========= YEREL KAYIT / YÜKLE ========= */
 function loadLocal() {
@@ -704,7 +705,7 @@ function loadLocal() {
   state.siparisler = parseArr(STORAGE_KEY);
   state.musteriler = parseArr(MUSTERI_KEY);
   state.aktivite = parseArr(AKTIVITE_KEY);
-  state.hizliNotlar = parseArr(HIZLI_NOT_KEY);
+  state.hizliNotlar = parseArr(HIZLI_NOT_KEY).map(notMetni).filter(Boolean);
   try {
     const a = JSON.parse(localStorage.getItem(AYAR_KEY) || '{"theme":"light"}');
     state.ayarlar = (a && typeof a === 'object' && !Array.isArray(a)) ? a : { theme: 'light' };
@@ -782,7 +783,7 @@ function subscribeCloud() {
       if (Array.isArray(d.siparisler)) state.siparisler = d.siparisler;
       if (Array.isArray(d.musteriler)) state.musteriler = d.musteriler;
       if (Array.isArray(d.aktivite)) state.aktivite = d.aktivite;
-      if (Array.isArray(d.hizliNotlar)) state.hizliNotlar = d.hizliNotlar;
+      if (Array.isArray(d.hizliNotlar)) state.hizliNotlar = d.hizliNotlar.map(notMetni).filter(Boolean);
       if (d.ayarlar && typeof d.ayarlar === 'object') state.ayarlar = d.ayarlar;
       saveLocal();
       applyTheme(state.ayarlar.theme || 'light');
@@ -792,7 +793,6 @@ function subscribeCloud() {
       $('fbDurum').textContent = 'Bağlı';
       $('fbSonSenkron').textContent = new Date().toLocaleTimeString('tr-TR');
     } else {
-      // Bulutta veri yok: yerel verileri ilk kez yükle
       state.cloudLoaded = true;
       updateSyncStatus('ok', 'İlk Yükleme...');
       $('fbDurum').textContent = 'İlk yükleme yapılıyor';
@@ -926,7 +926,7 @@ function renderDashboard() {
   if (!son.length) { el.innerHTML = '<p class="empty-state">Henüz sipariş yok.</p>'; return; }
   el.innerHTML = son.map(s => `
     <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border)">
-      <div><strong>${escapeHtml(s.musteri)}</strong><br><small style="color:var(--text2)">${escapeHtml(s.is)} · ${escapeHtml(s.tarih||'')}</small></div>
+      <div><strong>${escapeHtml(s.musteri || 'Bilinmeyen Müşteri')}</strong><br><small style="color:var(--text2)">${escapeHtml(s.is)} · ${escapeHtml(s.tarih||'')}</small></div>
       <div style="text-align:right"><strong>${fmt(s.tutar)}</strong><br><span class="badge badge-${durumCls(s.durum)}">${escapeHtml(s.durum)}</span></div>
     </div>
   `).join('');
@@ -971,7 +971,7 @@ function renderSiparisler() {
   body.innerHTML = list.map(s => `
     <tr>
       <td><strong>${escapeHtml(s.siparisNo||'-')}</strong></td>
-      <td>${escapeHtml(s.musteri)}</td>
+      <td>${escapeHtml(s.musteri || 'Bilinmeyen')}</td>
       <td>${escapeHtml(s.is)}</td>
       <td>${escapeHtml(s.adet||1)}</td>
       <td><strong>${fmt(s.tutar)}</strong></td>
@@ -987,7 +987,7 @@ function renderSiparisler() {
   `).join('');
   mobil.innerHTML = list.map(s => `
     <div class="mobile-card" onclick="openSiparisModal('${s.id}')">
-      <div class="mobile-card-head"><span class="mobile-card-title">${escapeHtml(s.musteri)}</span><span class="badge badge-${durumCls(s.durum)}">${escapeHtml(s.durum)}</span></div>
+      <div class="mobile-card-head"><span class="mobile-card-title">${escapeHtml(s.musteri||'Bilinmeyen')}</span><span class="badge badge-${durumCls(s.durum)}">${escapeHtml(s.durum)}</span></div>
       <div class="mobile-card-row"><span>${escapeHtml(s.is)}</span><strong>${fmt(s.tutar)}</strong></div>
       <div class="mobile-card-row"><span>${escapeHtml(s.tarih||'')}</span><span>${escapeHtml(s.odeme||'')}</span></div>
     </div>
@@ -1123,7 +1123,7 @@ function renderIptal() {
   body.innerHTML = list.map(s => `
     <tr>
       <td><strong>${escapeHtml(s.siparisNo||'-')}</strong></td>
-      <td>${escapeHtml(s.musteri)}</td>
+      <td>${escapeHtml(s.musteri||'Bilinmeyen')}</td>
       <td>${fmt(s.tutar)}</td>
       <td>${escapeHtml(s.iptalSebep||'-')}</td>
       <td>${escapeHtml((s.iptalTarih||'').slice(0,10))}</td>
@@ -1135,7 +1135,7 @@ function renderIptal() {
   `).join('');
   mobil.innerHTML = list.map(s => `
     <div class="mobile-card">
-      <div class="mobile-card-head"><span class="mobile-card-title">${escapeHtml(s.musteri)}</span><span>${fmt(s.tutar)}</span></div>
+      <div class="mobile-card-head"><span class="mobile-card-title">${escapeHtml(s.musteri||'Bilinmeyen')}</span><span>${fmt(s.tutar)}</span></div>
       <div class="mobile-card-row"><span>${escapeHtml(s.iptalSebep||'')}</span><span>${escapeHtml((s.iptalTarih||'').slice(0,10))}</span></div>
     </div>
   `).join('');
@@ -1156,7 +1156,7 @@ function renderHizliNotlar() {
   const el = $('hizliNotlarListe');
   if (!state.hizliNotlar.length) { el.innerHTML = ''; return; }
   el.innerHTML = state.hizliNotlar.map((n,i) => `
-    <div class="hizli-not-item"><span>${escapeHtml(n)}</span><button onclick="notSil(${i})">✕</button></div>
+    <div class="hizli-not-item"><span>${escapeHtml(notMetni(n))}</span><button onclick="notSil(${i})">✕</button></div>
   `).join('');
 }
 
@@ -1165,9 +1165,9 @@ function openSiparisModal(id) {
   const s = id ? state.siparisler.find(x => x.id === id) : null;
   $('siparisModalBaslik').textContent = s ? 'Siparişi Düzenle' : 'Yeni Sipariş';
   $('siparisId').value = s ? s.id : '';
-  $('sfMusteri').value = s ? s.musteri : '';
+  $('sfMusteri').value = s ? (s.musteri||'') : '';
   $('sfTelefon').value = s ? (s.telefon||'') : '';
-  $('sfIs').value = s ? s.is : '';
+  $('sfIs').value = s ? (s.is||'') : '';
   $('sfAdet').value = s ? (s.adet||1) : 1;
   $('sfTutar').value = s ? (s.tutar||'') : '';
   $('sfMaliyet').value = s ? (s.maliyet||'') : '';
@@ -1338,7 +1338,7 @@ function yedekYukle(file) {
       if (Array.isArray(data.siparisler)) state.siparisler = data.siparisler;
       if (Array.isArray(data.musteriler)) state.musteriler = data.musteriler;
       if (Array.isArray(data.aktivite)) state.aktivite = data.aktivite;
-      if (Array.isArray(data.hizliNotlar)) state.hizliNotlar = data.hizliNotlar;
+      if (Array.isArray(data.hizliNotlar)) state.hizliNotlar = data.hizliNotlar.map(notMetni).filter(Boolean);
       if (data.ayarlar && typeof data.ayarlar === 'object') state.ayarlar = data.ayarlar;
       save(); applyTheme(state.ayarlar.theme || 'light'); render();
       alert('Yedek başarıyla yüklendi.');
@@ -1491,7 +1491,6 @@ function baslatUygulama() {
   applyTheme(state.ayarlar.theme || 'light');
   bindEvents();
   initFirebase();
-  // 5 sn içinde Firebase cevap vermezse hata göster
   setTimeout(() => {
     if ($('loader').classList.contains('hidden')) return;
     if (!$('loginScreen').classList.contains('hidden')) return;
