@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Eskişehir Baskı Atölyesi — Yönetim Paneli</title>
+<link rel="icon" type="image/png" href="eba-logo.png">
+<link rel="apple-touch-icon" href="eba-logo.png">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#09090b">
 <style>
@@ -288,7 +290,6 @@ body.gizli-mod .tutar-cell{filter:blur(7px);user-select:none}
 </head>
 <body>
 
-<!-- LOADER -->
 <div id="loader" class="loader">
   <div class="loader-box">
     <img src="eba-logo.png" alt="EBA" class="loader-logo" onerror="this.style.display='none'">
@@ -297,7 +298,6 @@ body.gizli-mod .tutar-cell{filter:blur(7px);user-select:none}
   </div>
 </div>
 
-<!-- LOGIN -->
 <div id="loginScreen" class="login-screen hidden">
   <div class="login-card">
     <div class="login-header">
@@ -330,7 +330,6 @@ body.gizli-mod .tutar-cell{filter:blur(7px);user-select:none}
   </div>
 </div>
 
-<!-- APP -->
 <div id="app" class="app hidden">
   <header class="topbar">
     <div class="topbar-left">
@@ -377,7 +376,7 @@ body.gizli-mod .tutar-cell{filter:blur(7px);user-select:none}
       <div class="sidebar-divider"></div>
       <button class="nav-item" data-page="ayarlar"><span class="nav-icon">⚙️</span><span>Ayarlar</span></button>
     </nav>
-    <div class="sidebar-footer"><small>v8.1 · Bulut</small></div>
+    <div class="sidebar-footer"><small>v8.2 · Bulut</small></div>
   </aside>
 
   <main id="mainContent" class="main-content">
@@ -401,11 +400,11 @@ body.gizli-mod .tutar-cell{filter:blur(7px);user-select:none}
       </div>
 
       <div class="kpi-row" id="kpiRow">
+        <div class="kpi"><div class="k">Bu Hafta Ciro</div><div class="v" id="kpiBuHaftaCiro">₺0</div></div>
         <div class="kpi"><div class="k">Bu Ay Ciro</div><div class="v" id="kpiBuAyCiro">₺0</div></div>
         <div class="kpi"><div class="k">Bu Ay Sipariş</div><div class="v" id="kpiBuAySiparis">0</div></div>
         <div class="kpi"><div class="k">Bu Ay Net Kâr</div><div class="v" id="kpiBuAyKar">₺0</div></div>
         <div class="kpi"><div class="k">Ortalama Sipariş</div><div class="v" id="kpiOrtalama">₺0</div></div>
-        <div class="kpi"><div class="k">Tahsil Edilen</div><div class="v" id="kpiTahsilat">₺0</div></div>
         <div class="kpi"><div class="k">Bekleyen Tahsilat</div><div class="v" id="kpiBekleyenTahsilat">₺0</div></div>
       </div>
 
@@ -522,9 +521,16 @@ body.gizli-mod .tutar-cell{filter:blur(7px);user-select:none}
 
     <section id="page-ciro" class="page hidden">
       <div class="page-header">
-        <div><h2>Ciro & Kâr</h2><p class="page-sub">Gelir, maliyet, net kâr analizi</p></div>
+        <div><h2>Ciro & Kâr</h2><p class="page-sub">Haftalık, aylık ve yıllık gelir / maliyet / net kâr analizi</p></div>
         <div class="page-actions">
-          <select id="ciroDonem" class="select-inline"><option value="bu_ay">Bu Ay</option><option value="gecen_ay">Geçen Ay</option><option value="bu_yil">Bu Yıl</option><option value="tum">Tüm Zamanlar</option></select>
+          <select id="ciroDonem" class="select-inline">
+            <option value="bu_hafta">Bu Hafta</option>
+            <option value="gecen_hafta">Geçen Hafta</option>
+            <option value="bu_ay">Bu Ay</option>
+            <option value="gecen_ay">Geçen Ay</option>
+            <option value="bu_yil">Bu Yıl</option>
+            <option value="tum" selected>Tüm Zamanlar</option>
+          </select>
           <button class="btn btn-ghost" id="btnRaporYazdir">🖨 Yazdır</button>
         </div>
       </div>
@@ -536,10 +542,36 @@ body.gizli-mod .tutar-cell{filter:blur(7px);user-select:none}
         <div class="stat-card purple"><div class="stat-icon">📉</div><div class="stat-info"><span class="stat-label">Ortalama Sipariş</span><strong class="stat-value" id="ciroOrtalama">₺0</strong></div></div>
         <div class="stat-card red"><div class="stat-icon">❌</div><div class="stat-info"><span class="stat-label">İptal Tutarı</span><strong class="stat-value" id="ciroIptal">₺0</strong></div></div>
       </div>
-      <div class="card"><div class="card-header"><h3>Aylık Ciro & Kâr Tablosu</h3></div><div class="card-body">
-        <div class="table-wrap"><table class="data-table"><thead><tr><th>Dönem</th><th>Sipariş</th><th>Ciro</th><th>Maliyet</th><th>Net Kâr</th><th>Kâr Marjı</th></tr></thead>
-        <tbody id="ciroTabloBody"><tr><td colspan="6" class="empty-state">Veri yok.</td></tr></tbody></table></div>
-      </div></div>
+
+      <!-- HAFTALIK TABLO -->
+      <div class="card">
+        <div class="card-header"><h3>📅 Haftalık Ciro & Kâr Tablosu (Pazartesi - Pazar)</h3></div>
+        <div class="card-body">
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr><th>Hafta</th><th>Tarih Aralığı</th><th>Sipariş</th><th>Ciro</th><th>Maliyet</th><th>Net Kâr</th><th>Kâr Marjı</th></tr>
+              </thead>
+              <tbody id="ciroHaftalikBody"><tr><td colspan="7" class="empty-state">Veri yok.</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- AYLIK TABLO -->
+      <div class="card">
+        <div class="card-header"><h3>📆 Aylık Ciro & Kâr Tablosu</h3></div>
+        <div class="card-body">
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr><th>Dönem</th><th>Sipariş</th><th>Ciro</th><th>Maliyet</th><th>Net Kâr</th><th>Kâr Marjı</th></tr>
+              </thead>
+              <tbody id="ciroTabloBody"><tr><td colspan="6" class="empty-state">Veri yok.</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
     </section>
 
     <section id="page-takvim" class="page hidden">
@@ -604,7 +636,6 @@ body.gizli-mod .tutar-cell{filter:blur(7px);user-select:none}
   </main>
 </div>
 
-<!-- SİPARİŞ MODALI -->
 <div id="siparisModal" class="modal hidden">
   <div class="modal-backdrop" data-close="siparisModal"></div>
   <div class="modal-content modal-xl">
@@ -677,7 +708,6 @@ body.gizli-mod .tutar-cell{filter:blur(7px);user-select:none}
   </div>
 </div>
 
-<!-- MÜŞTERİ MODALI -->
 <div id="musteriModal" class="modal hidden">
   <div class="modal-backdrop" data-close="musteriModal"></div>
   <div class="modal-content modal-lg">
@@ -703,7 +733,6 @@ body.gizli-mod .tutar-cell{filter:blur(7px);user-select:none}
   </div>
 </div>
 
-<!-- ONAY MODALI -->
 <div id="confirmModal" class="modal hidden">
   <div class="modal-backdrop" data-close="confirmModal"></div>
   <div class="modal-content">
@@ -903,7 +932,6 @@ function applyGizliMod(){
   const btn=$('privacyBtn');
   if(btn){btn.classList.toggle('gizli',state.gizliMod);btn.textContent=state.gizliMod?'🙈':'👁';}
 }
-
 function safeSet(id,val){const el=$(id); if(el) el.textContent=val;}
 
 function render(){
@@ -919,6 +947,28 @@ function render(){
   try{renderAktiviteAkisi();}catch(e){console.error('renderAktiviteAkisi:',e);}
   try{renderHizliNotlar();}catch(e){console.error('renderHizliNotlar:',e);}
   try{updateBadges();}catch(e){console.error('updateBadges:',e);}
+}
+
+/* Tarih yardımcıları: hafta başı (Pazartesi) */
+function getWeekStart(d){
+  const dt=new Date(d.getFullYear(),d.getMonth(),d.getDate());
+  const day=dt.getDay(); // 0 Pazar, 1 Pazartesi...
+  const diff=(day===0?-6:1-day);
+  dt.setDate(dt.getDate()+diff);
+  return dt;
+}
+function weekKey(d){
+  const ws=getWeekStart(d);
+  const y=ws.getFullYear();
+  const first=new Date(y,0,1);
+  const days=Math.floor((ws-first)/86400000);
+  const w=Math.ceil((days+first.getDay()+1)/7);
+  return `${y}-W${String(w).padStart(2,'0')}`;
+}
+function weekRangeLabel(ws){
+  const we=new Date(ws); we.setDate(we.getDate()+6);
+  const fmtD=dt=>dt.toLocaleDateString('tr-TR',{day:'2-digit',month:'2-digit'});
+  return `${fmtD(ws)} - ${fmtD(we)}`;
 }
 
 function updateStatusTabs(){
@@ -948,7 +998,6 @@ function updateStats(){
   const kar=ciro-maliyet;
   const aktif=state.siparisler.filter(s=>aktifDurumlar.includes(s.durum)).length;
   const teslim=state.siparisler.filter(s=>s.durum==='Teslim Edildi').length;
-  const tahsil=gecerli.filter(s=>s.odeme==='Ödendi').reduce((a,b)=>a+(Number(b.tutar)||0),0);
   const bekleyenTahsil=gecerli.filter(s=>s.odeme!=='Ödendi').reduce((a,b)=>a+(Number(b.tutar)||0),0);
 
   safeSet('statToplamSiparis',state.siparisler.length);
@@ -962,21 +1011,25 @@ function updateStats(){
   safeSet('statTamamlanan',teslim);
   const oran=state.siparisler.length>0?(teslim/state.siparisler.length*100):0;
   safeSet('statTeslimOran','Tamamlanma: %'+oran.toFixed(0));
+  safeSet('kpiBekleyenTahsilat',fmt(bekleyenTahsil));
 
-  const now=new Date(),y=now.getFullYear(),m=now.getMonth();
-  const buAy=state.siparisler.filter(s=>{
-    if(!s.tarih||s.durum==='İptal Edildi') return false;
-    const d=new Date(s.tarih);
-    return !isNaN(d)&&d.getFullYear()===y&&d.getMonth()===m;
-  });
+  // Bu hafta
+  const now=new Date();
+  const ws=getWeekStart(now);
+  const we=new Date(ws); we.setDate(we.getDate()+6); we.setHours(23,59,59,999);
+  const buHafta=gecerli.filter(s=>{const d=new Date(s.tarih); return !isNaN(d)&&d>=ws&&d<=we;});
+  const buHaftaCiro=buHafta.reduce((a,b)=>a+(Number(b.tutar)||0),0);
+  safeSet('kpiBuHaftaCiro',fmt(buHaftaCiro));
+
+  // Bu ay
+  const y=now.getFullYear(), m=now.getMonth();
+  const buAy=gecerli.filter(s=>{const d=new Date(s.tarih); return !isNaN(d)&&d.getFullYear()===y&&d.getMonth()===m;});
   const buAyCiro=buAy.reduce((a,b)=>a+(Number(b.tutar)||0),0);
   const buAyMal=buAy.reduce((a,b)=>a+(Number(b.maliyet)||0),0);
   safeSet('kpiBuAyCiro',fmt(buAyCiro));
   safeSet('kpiBuAySiparis',buAy.length);
   safeSet('kpiBuAyKar',fmt(buAyCiro-buAyMal));
   safeSet('kpiOrtalama',fmt(gecerli.length?ciro/gecerli.length:0));
-  safeSet('kpiTahsilat',fmt(tahsil));
-  safeSet('kpiBekleyenTahsilat',fmt(bekleyenTahsil));
 }
 function durumCls(d){return({'Bekliyor':'bekliyor','Onaylandı':'onaylandi','Üretimde':'uretimde','Baskıda':'baskida','Hazır':'hazir','Teslim Edildi':'teslim','İptal Edildi':'iptal'})[d]||'bekliyor';}
 function odemeCls(o){return({'Ödenmedi':'odenmedi','Kısmi Ödendi':'kismi','Ödendi':'odendi'})[o]||'odenmedi';}
@@ -1140,7 +1193,6 @@ function renderCari(){
 function renderWhatsapp(){
   const selM=$('waMusteriSec'), selS=$('waSiparisSec');
   if(!selM||!selS) return;
-  const curM=state.waMusteriId||selM.value;
   selM.innerHTML='<option value="">— Müşteri seçin —</option>'+
     state.musteriler.map(m=>`<option value="${m.id}">${escapeHtml(m.ad)}${m.firma?' ('+escapeHtml(m.firma)+')':''} — ${escapeHtml(m.telefon||'')}</option>`).join('');
   selM.value=state.waMusteriId||'';
@@ -1198,10 +1250,16 @@ function hizliWhatsapp(siparisId){
 
 function donemFiltrele(donem){
   const now=new Date(), y=now.getFullYear(), m=now.getMonth();
+  const ws=getWeekStart(now);
+  const we=new Date(ws); we.setDate(we.getDate()+6); we.setHours(23,59,59,999);
+  const pws=new Date(ws); pws.setDate(pws.getDate()-7);
+  const pwe=new Date(pws); pwe.setDate(pwe.getDate()+6); pwe.setHours(23,59,59,999);
   return state.siparisler.filter(s=>{
     if(!s.tarih) return false;
     const d=new Date(s.tarih);
     if(isNaN(d)) return false;
+    if(donem==='bu_hafta') return d>=ws&&d<=we;
+    if(donem==='gecen_hafta') return d>=pws&&d<=pwe;
     if(donem==='bu_ay') return d.getFullYear()===y&&d.getMonth()===m;
     if(donem==='gecen_ay'){const pm=m===0?11:m-1,py=m===0?y-1:y; return d.getFullYear()===py&&d.getMonth()===pm;}
     if(donem==='bu_yil') return d.getFullYear()===y;
@@ -1224,6 +1282,29 @@ function renderCiro(){
   safeSet('ciroOrtalama',fmt(aktif.length?brut/aktif.length:0));
   safeSet('ciroIptal',fmt(iptalTutar));
 
+  // Haftalık tablo
+  const haftalik={};
+  list.forEach(s=>{
+    if(!s.tarih||s.durum==='İptal Edildi') return;
+    const d=new Date(s.tarih); if(isNaN(d)) return;
+    const key=weekKey(d);
+    const ws=getWeekStart(d);
+    if(!haftalik[key]) haftalik[key]={ws,sip:0,ciro:0,maliyet:0};
+    haftalik[key].sip++;
+    haftalik[key].ciro+=Number(s.tutar)||0;
+    haftalik[key].maliyet+=Number(s.maliyet)||0;
+  });
+  const hKeys=Object.keys(haftalik).sort().reverse();
+  const hBody=$('ciroHaftalikBody');
+  if(hBody){
+    if(!hKeys.length){hBody.innerHTML='<tr><td colspan="7" class="empty-state">Veri yok.</td></tr>';}
+    else hBody.innerHTML=hKeys.map(k=>{
+      const v=haftalik[k]; const kz=v.ciro-v.maliyet; const marj=v.ciro>0?(kz/v.ciro*100):0;
+      return `<tr><td><strong>${k}</strong></td><td>${weekRangeLabel(v.ws)}</td><td>${v.sip}</td><td class="tutar-cell">${fmt(v.ciro)}</td><td class="tutar-cell">${fmt(v.maliyet)}</td><td class="tutar-cell"><strong>${fmt(kz)}</strong></td><td>%${marj.toFixed(1)}</td></tr>`;
+    }).join('');
+  }
+
+  // Aylık tablo
   const aylik={};
   list.forEach(s=>{
     if(!s.tarih) return;
@@ -1233,12 +1314,13 @@ function renderCiro(){
   });
   const keys=Object.keys(aylik).sort().reverse();
   const body=$('ciroTabloBody');
-  if(!body) return;
-  if(!keys.length){body.innerHTML='<tr><td colspan="6" class="empty-state">Veri yok.</td></tr>';return;}
-  body.innerHTML=keys.map(k=>{
-    const v=aylik[k]; const kar=v.ciro-v.maliyet; const marj=v.ciro>0?(kar/v.ciro*100):0;
-    return `<tr><td>${k}</td><td>${v.sip}</td><td class="tutar-cell">${fmt(v.ciro)}</td><td class="tutar-cell">${fmt(v.maliyet)}</td><td class="tutar-cell"><strong>${fmt(kar)}</strong></td><td>%${marj.toFixed(1)}</td></tr>`;
-  }).join('');
+  if(body){
+    if(!keys.length){body.innerHTML='<tr><td colspan="6" class="empty-state">Veri yok.</td></tr>';}
+    else body.innerHTML=keys.map(k=>{
+      const v=aylik[k]; const kz=v.ciro-v.maliyet; const marj=v.ciro>0?(kz/v.ciro*100):0;
+      return `<tr><td>${k}</td><td>${v.sip}</td><td class="tutar-cell">${fmt(v.ciro)}</td><td class="tutar-cell">${fmt(v.maliyet)}</td><td class="tutar-cell"><strong>${fmt(kz)}</strong></td><td>%${marj.toFixed(1)}</td></tr>`;
+    }).join('');
+  }
 }
 
 function renderTakvim(){
@@ -1445,6 +1527,7 @@ function showPage(page){
   document.querySelectorAll('.nav-item').forEach(n=>n.classList.toggle('active',n.dataset.page===page));
   if(window.innerWidth<=900) $('sidebar').classList.remove('open');
   if(page==='whatsapp') renderWhatsapp();
+  if(page==='ciro') renderCiro();
 }
 function hizliDurumSec(durum){
   showPage('siparisler');
