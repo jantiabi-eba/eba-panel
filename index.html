@@ -78,6 +78,8 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
 .btn-ghost:hover{background:var(--border)}
 .btn-danger{background:var(--danger);color:#fff}
 .btn-block{width:100%;justify-content:center}
+.btn-spinner{width:14px;height:14px;border:2px solid rgba(255,255,255,.4);
+  border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite}
 .login-footer{display:flex;justify-content:space-between;align-items:center;margin-top:14px;font-size:13px}
 .remember-me{display:flex;align-items:center;gap:6px;color:var(--text2);cursor:pointer}
 .link-btn{background:none;border:none;color:var(--primary);cursor:pointer;font-size:13px;font-weight:600}
@@ -105,7 +107,9 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
 #menuToggle{display:none}
 .sync-status{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text2);
   padding:6px 10px;border-radius:8px;background:var(--bg3)}
-.sync-dot{width:8px;height:8px;border-radius:50%;background:var(--success)}
+.sync-dot{width:8px;height:8px;border-radius:50%;background:var(--warning)}
+.sync-status.ok .sync-dot{background:var(--success)}
+.sync-status.err .sync-dot{background:var(--danger)}
 .user-menu{position:relative}
 .user-btn{display:flex;align-items:center;gap:8px;background:none;border:1px solid var(--border);
   border-radius:8px;padding:4px 10px 4px 4px;cursor:pointer;color:var(--text)}
@@ -355,6 +359,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
       <div id="loginError" class="login-error hidden"></div>
       <button type="submit" id="loginBtn" class="btn btn-primary btn-block">
         <span id="loginBtnText">Giriş Yap</span>
+        <span id="loginBtnSpinner" class="btn-spinner hidden"></span>
       </button>
       <div class="login-footer">
         <label class="remember-me"><input type="checkbox" id="rememberMe" checked><span>Beni hatırla</span></label>
@@ -379,7 +384,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
       </div>
     </div>
     <div class="topbar-right">
-      <span id="syncStatus" class="sync-status"><span class="sync-dot"></span><span class="sync-text">Yerel Kayıt</span></span>
+      <span id="syncStatus" class="sync-status"><span class="sync-dot"></span><span class="sync-text">Bağlanıyor...</span></span>
       <button id="themeBtn" class="icon-btn" title="Tema">🌙</button>
       <div class="user-menu">
         <button id="userMenuBtn" class="user-btn">
@@ -410,7 +415,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
       <div class="sidebar-divider"></div>
       <button class="nav-item" data-page="ayarlar"><span class="nav-icon">⚙️</span><span>Ayarlar</span></button>
     </nav>
-    <div class="sidebar-footer"><small>v6.1 · Yerel</small></div>
+    <div class="sidebar-footer"><small>v6.2 · Bulut</small></div>
   </aside>
 
   <main id="mainContent" class="main-content">
@@ -441,7 +446,6 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
         <div class="page-actions"><button class="btn btn-primary" id="btnYeniSiparis">+ Yeni Sipariş</button></div>
       </div>
       
-      <!-- DURUM SEKMELERİ -->
       <div class="status-tabs" id="statusTabs">
         <button class="status-tab active" data-durum="">Tümü <span class="tab-count" id="tcTumu">0</span></button>
         <button class="status-tab" data-durum="Bekliyor">Bekleyen <span class="tab-count" id="tcBekliyor">0</span></button>
@@ -541,7 +545,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
 
     <!-- AYARLAR -->
     <section id="page-ayarlar" class="page hidden">
-      <div class="page-header"><div><h2>Ayarlar</h2><p class="page-sub">Tema ve yedekleme</p></div></div>
+      <div class="page-header"><div><h2>Ayarlar</h2><p class="page-sub">Tema, yedekleme ve bulut durumu</p></div></div>
       <div class="settings-grid">
         <div class="card"><div class="card-header"><h3>Tema</h3></div><div class="card-body">
           <div class="theme-options">
@@ -551,12 +555,18 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
           </div>
         </div></div>
         <div class="card"><div class="card-header"><h3>Yedekleme</h3></div><div class="card-body">
-          <p class="muted">Veriler tarayıcının localStorage'ına kaydedilir. Yedek almak için aşağıdaki butonu kullan.</p>
+          <p class="muted">Veriler hem tarayıcıya (localStorage) hem Firebase bulutuna otomatik kaydedilir.</p>
           <div class="btn-row">
             <button class="btn btn-primary" id="btnYedekIndir">💾 Yedek İndir (JSON)</button>
             <button class="btn btn-ghost" id="btnYedekYukle">📥 Yedek Yükle</button>
             <input type="file" id="yedekFileInput" accept="application/json" class="hidden">
           </div>
+        </div></div>
+        <div class="card"><div class="card-header"><h3>Firebase Bulut Durumu</h3></div><div class="card-body">
+          <div class="kv-row"><span>Proje</span><strong>eskisehir-baski-atolyesi</strong></div>
+          <div class="kv-row"><span>Bağlantı</span><strong id="fbDurum">—</strong></div>
+          <div class="kv-row"><span>Son Senkron</span><strong id="fbSonSenkron">—</strong></div>
+          <button class="btn btn-ghost" id="btnManuelSync">🔄 Şimdi Senkronize Et</button>
         </div></div>
         <div class="card"><div class="card-header"><h3>Tehlikeli Bölge</h3></div><div class="card-body">
           <p class="muted">Geri alınamaz.</p>
@@ -638,15 +648,27 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
   </div>
 </div>
 
+<!-- FIREBASE SDK -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
+/* ========= FIREBASE CONFIG ========= */
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyBx3RVJlI36wz3kCYe2ZcaSC6c1uGErqVo",
+  authDomain: "eskisehir-baski-atolyesi.firebaseapp.com",
+  projectId: "eskisehir-baski-atolyesi",
+  storageBucket: "eskisehir-baski-atolyesi.firebasestorage.app",
+  messagingSenderId: "935289776115",
+  appId: "1:935289776115:web:89e7f50a1fa306bce0d486"
+};
+
 /* ========= SABİTLER ========= */
 const STORAGE_KEY = 'eba_panel_v6';
 const MUSTERI_KEY = 'eba_musteriler_v6';
 const AYAR_KEY = 'eba_ayarlar';
 const AKTIVITE_KEY = 'eba_aktivite';
 const HIZLI_NOT_KEY = 'eba_hizli_notlar';
-const AUTH_EMAIL = 'emre@eskisehirbaskiatolyesi.com';
-const AUTH_PASSWORD = 'eba2019';
 
 /* ========= STATE ========= */
 let state = {
@@ -659,8 +681,13 @@ let state = {
   currentPage: 'dashboard',
   activeDurumTab: '',
   takvimAy: new Date(),
-  confirmCallback: null
+  confirmCallback: null,
+  firebaseReady: false,
+  cloudLoaded: false
 };
+
+let fbAuth, fbDb, fbUnsub = null;
+let syncTimer = null;
 
 /* ========= YARDIMCI ========= */
 const $ = id => document.getElementById(id);
@@ -668,13 +695,11 @@ const fmt = n => '₺' + (Number(n) || 0).toLocaleString('tr-TR', { minimumFract
 const todayISO = () => new Date().toISOString().slice(0, 10);
 const escapeHtml = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-/* ========= GÜVENLİ KAYIT / YÜKLE ========= */
-function load() {
+/* ========= YEREL KAYIT / YÜKLE ========= */
+function loadLocal() {
   const parseArr = key => {
-    try {
-      const v = JSON.parse(localStorage.getItem(key) || '[]');
-      return Array.isArray(v) ? v : [];
-    } catch(e) { return []; }
+    try { const v = JSON.parse(localStorage.getItem(key) || '[]'); return Array.isArray(v) ? v : []; }
+    catch(e) { return []; }
   };
   state.siparisler = parseArr(STORAGE_KEY);
   state.musteriler = parseArr(MUSTERI_KEY);
@@ -685,12 +710,128 @@ function load() {
     state.ayarlar = (a && typeof a === 'object' && !Array.isArray(a)) ? a : { theme: 'light' };
   } catch(e) { state.ayarlar = { theme: 'light' }; }
 }
-function save() {
+function saveLocal() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(state.siparisler));
   localStorage.setItem(MUSTERI_KEY, JSON.stringify(state.musteriler));
   localStorage.setItem(AKTIVITE_KEY, JSON.stringify(state.aktivite));
   localStorage.setItem(HIZLI_NOT_KEY, JSON.stringify(state.hizliNotlar));
   localStorage.setItem(AYAR_KEY, JSON.stringify(state.ayarlar));
+}
+function save() {
+  saveLocal();
+  if (state.firebaseReady && state.user) scheduleCloudSync();
+}
+
+/* ========= FIREBASE BAŞLAT ========= */
+function initFirebase() {
+  try {
+    if (!window.firebase) {
+      console.error('Firebase SDK yüklenemedi');
+      showLoginWithError('Firebase yüklenemedi. İnternet bağlantınızı kontrol edin.');
+      return;
+    }
+    firebase.initializeApp(FIREBASE_CONFIG);
+    fbAuth = firebase.auth();
+    fbDb = firebase.firestore();
+
+    fbAuth.onAuthStateChanged(user => {
+      if (user) {
+        state.user = { email: user.email, uid: user.uid };
+        startApp();
+        subscribeCloud();
+      } else {
+        state.user = null;
+        if (fbUnsub) { fbUnsub(); fbUnsub = null; }
+        showLogin();
+      }
+    });
+  } catch(e) {
+    console.error('Firebase init hatası:', e);
+    showLoginWithError('Firebase başlatılamadı: ' + e.message);
+  }
+}
+
+function showLoginWithError(msg) {
+  $('loader').classList.add('hidden');
+  $('app').classList.add('hidden');
+  $('loginScreen').classList.remove('hidden');
+  if (msg) {
+    $('loginError').textContent = msg;
+    $('loginError').classList.remove('hidden');
+  }
+}
+
+/* ========= BULUT SENKRONİZASYON ========= */
+function updateSyncStatus(cls, text) {
+  const el = $('syncStatus');
+  if (!el) return;
+  el.className = 'sync-status ' + cls;
+  el.querySelector('.sync-text').textContent = text;
+}
+
+function subscribeCloud() {
+  if (!fbDb || !state.user) return;
+  const uid = state.user.uid;
+  state.firebaseReady = true;
+  updateSyncStatus('', 'Bağlanıyor...');
+  $('fbDurum').textContent = 'Bağlanıyor...';
+
+  fbUnsub = fbDb.collection('paneller').doc(uid).onSnapshot(doc => {
+    if (doc.exists) {
+      const d = doc.data() || {};
+      if (Array.isArray(d.siparisler)) state.siparisler = d.siparisler;
+      if (Array.isArray(d.musteriler)) state.musteriler = d.musteriler;
+      if (Array.isArray(d.aktivite)) state.aktivite = d.aktivite;
+      if (Array.isArray(d.hizliNotlar)) state.hizliNotlar = d.hizliNotlar;
+      if (d.ayarlar && typeof d.ayarlar === 'object') state.ayarlar = d.ayarlar;
+      saveLocal();
+      applyTheme(state.ayarlar.theme || 'light');
+      state.cloudLoaded = true;
+      render();
+      updateSyncStatus('ok', 'Bulut Bağlı');
+      $('fbDurum').textContent = 'Bağlı';
+      $('fbSonSenkron').textContent = new Date().toLocaleTimeString('tr-TR');
+    } else {
+      // Bulutta veri yok: yerel verileri ilk kez yükle
+      state.cloudLoaded = true;
+      updateSyncStatus('ok', 'İlk Yükleme...');
+      $('fbDurum').textContent = 'İlk yükleme yapılıyor';
+      cloudSyncNow(true);
+    }
+  }, err => {
+    console.error('Snapshot hatası:', err);
+    updateSyncStatus('err', 'Bulut Hatası');
+    $('fbDurum').textContent = 'Hata: ' + err.code;
+  });
+}
+
+function scheduleCloudSync() {
+  clearTimeout(syncTimer);
+  updateSyncStatus('', 'Kaydediliyor...');
+  syncTimer = setTimeout(() => cloudSyncNow(false), 900);
+}
+
+async function cloudSyncNow(silent) {
+  if (!fbDb || !state.user) return;
+  try {
+    const uid = state.user.uid;
+    await fbDb.collection('paneller').doc(uid).set({
+      siparisler: state.siparisler,
+      musteriler: state.musteriler,
+      aktivite: state.aktivite,
+      hizliNotlar: state.hizliNotlar,
+      ayarlar: state.ayarlar,
+      guncelleme: firebase.firestore.FieldValue.serverTimestamp()
+    }, { merge: true });
+    updateSyncStatus('ok', 'Bulut Bağlı');
+    $('fbDurum').textContent = 'Bağlı';
+    $('fbSonSenkron').textContent = new Date().toLocaleTimeString('tr-TR');
+    if (!silent) console.log('Bulut senkronizasyonu tamamlandı.');
+  } catch(e) {
+    console.error('Sync hatası:', e);
+    updateSyncStatus('err', 'Kayıt Hatası');
+    $('fbDurum').textContent = 'Hata: ' + e.code;
+  }
 }
 
 /* ========= TEMA ========= */
@@ -721,15 +862,19 @@ function startApp() {
   $('app').classList.remove('hidden');
   $('userEmail').textContent = state.user.email;
   $('dropdownEmail').textContent = state.user.email;
-  $('userAvatar').textContent = state.user.email[0].toUpperCase();
+  $('userAvatar').textContent = (state.user.email || 'E')[0].toUpperCase();
   applyTheme(state.ayarlar.theme || 'light');
   render();
 }
 
 function cikisYap() {
-  state.user = null;
-  sessionStorage.removeItem('eba_logged');
-  location.reload();
+  if (fbUnsub) { fbUnsub(); fbUnsub = null; }
+  if (fbAuth) {
+    fbAuth.signOut().then(() => { state.user = null; }).catch(() => {});
+  } else {
+    state.user = null;
+    location.reload();
+  }
 }
 
 /* ========= RENDER ========= */
@@ -1215,14 +1360,17 @@ function bindEvents() {
     const email = $('loginEmail').value.trim();
     const pass = $('loginPassword').value;
     $('loginError').classList.add('hidden');
-    if (email === AUTH_EMAIL && pass === AUTH_PASSWORD) {
-      state.user = { email };
-      sessionStorage.setItem('eba_logged', email);
-      startApp();
-    } else {
-      $('loginError').textContent = 'E-posta veya şifre hatalı.';
-      $('loginError').classList.remove('hidden');
-    }
+    $('loginBtnText').textContent = 'Giriş yapılıyor...';
+    $('loginBtnSpinner').classList.remove('hidden');
+    fbAuth.signInWithEmailAndPassword(email, pass)
+      .catch(err => {
+        $('loginError').textContent = 'Giriş başarısız: ' + (err.message || 'Hata');
+        $('loginError').classList.remove('hidden');
+      })
+      .finally(() => {
+        $('loginBtnText').textContent = 'Giriş Yap';
+        $('loginBtnSpinner').classList.add('hidden');
+      });
   });
   $('togglePassword').addEventListener('click', () => {
     const inp = $('loginPassword');
@@ -1317,6 +1465,7 @@ function bindEvents() {
   $('btnYedekIndir').addEventListener('click', yedekIndir);
   $('btnYedekYukle').addEventListener('click', () => $('yedekFileInput').click());
   $('yedekFileInput').addEventListener('change', e => { if (e.target.files[0]) yedekYukle(e.target.files[0]); });
+  $('btnManuelSync').addEventListener('click', () => cloudSyncNow(false));
   $('btnCikisAyarlar').addEventListener('click', cikisYap);
   $('btnTumVerileriSil').addEventListener('click', () => {
     openConfirm('Tüm Verileri Sil', 'Tüm sipariş, müşteri ve notlar silinecek. Bu işlem geri alınamaz!', () => {
@@ -1338,16 +1487,17 @@ function bindEvents() {
 
 /* ========= BAŞLAT ========= */
 function baslatUygulama() {
-  load();
+  loadLocal();
   applyTheme(state.ayarlar.theme || 'light');
   bindEvents();
-  const loggedEmail = sessionStorage.getItem('eba_logged');
-  if (loggedEmail) {
-    state.user = { email: loggedEmail };
-    startApp();
-  } else {
-    showLogin();
-  }
+  initFirebase();
+  // 5 sn içinde Firebase cevap vermezse hata göster
+  setTimeout(() => {
+    if ($('loader').classList.contains('hidden')) return;
+    if (!$('loginScreen').classList.contains('hidden')) return;
+    if (!$('app').classList.contains('hidden')) return;
+    showLoginWithError('Bağlantı zaman aşımına uğradı. İnternetinizi kontrol edin.');
+  }, 5000);
 }
 
 document.addEventListener('DOMContentLoaded', baslatUygulama);
