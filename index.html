@@ -31,7 +31,11 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
   transition:background .2s,color .2s}
 .hidden{display:none!important}
 .mobile-only{display:none}
-@media(max-width:768px){.desktop-only{display:none!important}.mobile-only{display:block!important}}
+@media(max-width:768px){
+  .desktop-only{display:none!important}
+  .mobile-only{display:block!important}
+  .mobile-list.mobile-only{display:flex!important}
+}
 
 /* LOADER */
 .loader{position:fixed;inset:0;background:var(--bg);display:flex;align-items:center;
@@ -176,6 +180,16 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
 .dashboard-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 @media(max-width:900px){.dashboard-grid{grid-template-columns:1fr}}
 
+/* STATUS TABS */
+.status-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.status-tab{padding:8px 14px;border:1px solid var(--border);background:var(--bg2);
+  border-radius:20px;cursor:pointer;font-size:13px;font-weight:600;color:var(--text2);
+  display:inline-flex;align-items:center;gap:6px;transition:all .15s}
+.status-tab:hover{border-color:var(--primary);color:var(--primary)}
+.status-tab.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+.status-tab .tab-count{background:rgba(0,0,0,.1);padding:1px 7px;border-radius:10px;font-size:11px}
+.status-tab.active .tab-count{background:rgba(255,255,255,.25)}
+
 /* TABLE */
 .table-wrap{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);
   overflow-x:auto;box-shadow:var(--shadow);margin-bottom:16px}
@@ -257,7 +271,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
 .aktivite-icon{width:30px;height:30px;border-radius:50%;background:var(--bg3);
   display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:14px}
 .aktivite-zaman{color:var(--text2);font-size:11px}
-.mobile-list{display:flex;flex-direction:column;gap:10px}
+.mobile-list{display:none;flex-direction:column;gap:10px}
 .mobile-card{background:var(--bg2);border:1px solid var(--border);border-radius:10px;
   padding:14px;box-shadow:var(--shadow);cursor:pointer}
 .mobile-card-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px}
@@ -396,7 +410,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
       <div class="sidebar-divider"></div>
       <button class="nav-item" data-page="ayarlar"><span class="nav-icon">⚙️</span><span>Ayarlar</span></button>
     </nav>
-    <div class="sidebar-footer"><small>v6.0 · Yerel</small></div>
+    <div class="sidebar-footer"><small>v6.1 · Yerel</small></div>
   </aside>
 
   <main id="mainContent" class="main-content">
@@ -426,9 +440,21 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
         <div><h2>Siparişler</h2><p class="page-sub" id="siparislerAltBaslik">Toplam 0 sipariş</p></div>
         <div class="page-actions"><button class="btn btn-primary" id="btnYeniSiparis">+ Yeni Sipariş</button></div>
       </div>
+      
+      <!-- DURUM SEKMELERİ -->
+      <div class="status-tabs" id="statusTabs">
+        <button class="status-tab active" data-durum="">Tümü <span class="tab-count" id="tcTumu">0</span></button>
+        <button class="status-tab" data-durum="Bekliyor">Bekleyen <span class="tab-count" id="tcBekliyor">0</span></button>
+        <button class="status-tab" data-durum="Onaylandı">Onaylanan <span class="tab-count" id="tcOnaylandi">0</span></button>
+        <button class="status-tab" data-durum="Üretimde">Üretimde <span class="tab-count" id="tcUretimde">0</span></button>
+        <button class="status-tab" data-durum="Baskıda">Baskıda <span class="tab-count" id="tcBaskida">0</span></button>
+        <button class="status-tab" data-durum="Hazır">Hazır <span class="tab-count" id="tcHazir">0</span></button>
+        <button class="status-tab" data-durum="Teslim Edildi">Teslim Edilen <span class="tab-count" id="tcTeslim">0</span></button>
+        <button class="status-tab" data-durum="İptal Edildi">İptal Edilen <span class="tab-count" id="tcIptal">0</span></button>
+      </div>
+
       <div class="filter-bar">
         <div class="filter-group"><input type="search" id="siparisArama" placeholder="Müşteri / iş / telefon..."></div>
-        <div class="filter-group"><select id="filtreDurum"><option value="">Tüm Durumlar</option><option>Bekliyor</option><option>Onaylandı</option><option>Üretimde</option><option>Baskıda</option><option>Hazır</option><option>Teslim Edildi</option><option>İptal Edildi</option></select></div>
         <div class="filter-group"><select id="filtreOdeme"><option value="">Tüm Ödemeler</option><option>Ödenmedi</option><option>Kısmi Ödendi</option><option>Ödendi</option></select></div>
         <div class="filter-group"><select id="filtreSiralama"><option value="tarih_desc">En Yeni</option><option value="tarih_asc">En Eski</option><option value="tutar_desc">Tutar (Yüksek)</option><option value="tutar_asc">Tutar (Düşük)</option></select></div>
         <button class="btn btn-ghost" id="filtreTemizle">Temizle</button>
@@ -631,6 +657,7 @@ let state = {
   ayarlar: { theme: 'light' },
   user: null,
   currentPage: 'dashboard',
+  activeDurumTab: '',
   takvimAy: new Date(),
   confirmCallback: null
 };
@@ -641,13 +668,22 @@ const fmt = n => '₺' + (Number(n) || 0).toLocaleString('tr-TR', { minimumFract
 const todayISO = () => new Date().toISOString().slice(0, 10);
 const escapeHtml = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-/* ========= KAYIT / YÜKLE ========= */
+/* ========= GÜVENLİ KAYIT / YÜKLE ========= */
 function load() {
-  try { state.siparisler = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch(e){ state.siparisler = []; }
-  try { state.musteriler = JSON.parse(localStorage.getItem(MUSTERI_KEY) || '[]'); } catch(e){ state.musteriler = []; }
-  try { state.aktivite = JSON.parse(localStorage.getItem(AKTIVITE_KEY) || '[]'); } catch(e){ state.aktivite = []; }
-  try { state.hizliNotlar = JSON.parse(localStorage.getItem(HIZLI_NOT_KEY) || '[]'); } catch(e){ state.hizliNotlar = []; }
-  try { state.ayarlar = JSON.parse(localStorage.getItem(AYAR_KEY) || '{"theme":"light"}'); } catch(e){ state.ayarlar = { theme:'light' }; }
+  const parseArr = key => {
+    try {
+      const v = JSON.parse(localStorage.getItem(key) || '[]');
+      return Array.isArray(v) ? v : [];
+    } catch(e) { return []; }
+  };
+  state.siparisler = parseArr(STORAGE_KEY);
+  state.musteriler = parseArr(MUSTERI_KEY);
+  state.aktivite = parseArr(AKTIVITE_KEY);
+  state.hizliNotlar = parseArr(HIZLI_NOT_KEY);
+  try {
+    const a = JSON.parse(localStorage.getItem(AYAR_KEY) || '{"theme":"light"}');
+    state.ayarlar = (a && typeof a === 'object' && !Array.isArray(a)) ? a : { theme: 'light' };
+  } catch(e) { state.ayarlar = { theme: 'light' }; }
 }
 function save() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(state.siparisler));
@@ -700,6 +736,7 @@ function cikisYap() {
 function render() {
   updateStats();
   renderDashboard();
+  updateStatusTabs();
   renderSiparisler();
   renderCari();
   renderCiro();
@@ -708,6 +745,18 @@ function render() {
   renderAktiviteAkisi();
   renderHizliNotlar();
   updateBadges();
+}
+
+function updateStatusTabs() {
+  const sp = state.siparisler;
+  $('tcTumu').textContent = sp.length;
+  $('tcBekliyor').textContent = sp.filter(s=>s.durum==='Bekliyor').length;
+  $('tcOnaylandi').textContent = sp.filter(s=>s.durum==='Onaylandı').length;
+  $('tcUretimde').textContent = sp.filter(s=>s.durum==='Üretimde').length;
+  $('tcBaskida').textContent = sp.filter(s=>s.durum==='Baskıda').length;
+  $('tcHazir').textContent = sp.filter(s=>s.durum==='Hazır').length;
+  $('tcTeslim').textContent = sp.filter(s=>s.durum==='Teslim Edildi').length;
+  $('tcIptal').textContent = sp.filter(s=>s.durum==='İptal Edildi').length;
 }
 
 function updateBadges() {
@@ -748,11 +797,11 @@ function odemeCls(o) {
 function getFilteredSiparisler() {
   let list = [...state.siparisler];
   const arama = ($('siparisArama').value || '').toLowerCase().trim();
-  const durum = $('filtreDurum').value;
+  const durumTab = state.activeDurumTab;
   const odeme = $('filtreOdeme').value;
   const sira = $('filtreSiralama').value;
+  if (durumTab) list = list.filter(s => s.durum === durumTab);
   if (arama) list = list.filter(s => [s.musteri,s.is,s.telefon,s.siparisNo].some(v => (v||'').toLowerCase().includes(arama)));
-  if (durum) list = list.filter(s => s.durum === durum);
   if (odeme) list = list.filter(s => s.odeme === odeme);
   list.sort((a,b) => {
     if (sira === 'tarih_desc') return (b.tarih||'').localeCompare(a.tarih||'');
@@ -1141,11 +1190,11 @@ function yedekYukle(file) {
   reader.onload = e => {
     try {
       const data = JSON.parse(e.target.result);
-      if (data.siparisler) state.siparisler = data.siparisler;
-      if (data.musteriler) state.musteriler = data.musteriler;
-      if (data.aktivite) state.aktivite = data.aktivite;
-      if (data.hizliNotlar) state.hizliNotlar = data.hizliNotlar;
-      if (data.ayarlar) state.ayarlar = data.ayarlar;
+      if (Array.isArray(data.siparisler)) state.siparisler = data.siparisler;
+      if (Array.isArray(data.musteriler)) state.musteriler = data.musteriler;
+      if (Array.isArray(data.aktivite)) state.aktivite = data.aktivite;
+      if (Array.isArray(data.hizliNotlar)) state.hizliNotlar = data.hizliNotlar;
+      if (data.ayarlar && typeof data.ayarlar === 'object') state.ayarlar = data.ayarlar;
       save(); applyTheme(state.ayarlar.theme || 'light'); render();
       alert('Yedek başarıyla yüklendi.');
     } catch(err) { alert('Geçersiz yedek dosyası.'); }
@@ -1185,6 +1234,16 @@ function bindEvents() {
   document.querySelectorAll('.nav-item').forEach(n => n.addEventListener('click', () => showPage(n.dataset.page)));
   document.querySelectorAll('[data-page-link]').forEach(b => b.addEventListener('click', () => showPage(b.dataset.pageLink)));
 
+  // Durum sekmeleri
+  document.querySelectorAll('#statusTabs .status-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('#statusTabs .status-tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      state.activeDurumTab = tab.dataset.durum;
+      renderSiparisler();
+    });
+  });
+
   // Tema
   $('themeBtn').addEventListener('click', () => {
     const order = ['light','dark','coffee'];
@@ -1218,9 +1277,11 @@ function bindEvents() {
   });
 
   // Filtreler
-  ['siparisArama','filtreDurum','filtreOdeme','filtreSiralama'].forEach(id => $(id).addEventListener('input', renderSiparisler));
+  ['siparisArama','filtreOdeme','filtreSiralama'].forEach(id => $(id).addEventListener('input', renderSiparisler));
   $('filtreTemizle').addEventListener('click', () => {
-    $('siparisArama').value = ''; $('filtreDurum').value = ''; $('filtreOdeme').value = ''; $('filtreSiralama').value = 'tarih_desc';
+    $('siparisArama').value = ''; $('filtreOdeme').value = ''; $('filtreSiralama').value = 'tarih_desc';
+    state.activeDurumTab = '';
+    document.querySelectorAll('#statusTabs .status-tab').forEach(t => t.classList.toggle('active', t.dataset.durum === ''));
     renderSiparisler();
   });
   $('cariArama').addEventListener('input', renderCari);
