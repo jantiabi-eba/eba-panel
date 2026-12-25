@@ -1615,27 +1615,48 @@ function renderDurumSelect(s, extraStyle=''){
 }
 
 function hizliDurumDegistir(id, yeniDurum){
-  const s=state.siparisler.find(x=>x.id===id); if(!s) return;
-  const eskiDurum=s.durum;
-  if(eskiDurum===yeniDurum) return;
-  if(yeniDurum==='İptal Edildi'){
-    const sebep=prompt('İptal sebebi (örn: Müşteri vazgeçti, Fiyat uyuşmazlığı):','Müşteri vazgeçti');
-    if(sebep===null){render(); return;}
-    s.iptalSebep=sebep.trim()||'Belirtilmedi';
-    s.iptalTarih=new Date().toISOString();
-  }else if(eskiDurum==='İptal Edildi'){
-    s.iptalSebep=''; s.iptalNot=''; s.iptalTarih='';
+  const s = state.siparisler.find(x => x.id === id);
+  if (!s) return;
+  const eskiDurum = s.durum;
+  if (eskiDurum === yeniDurum) return;
+
+  if (yeniDurum === 'İptal Edildi') {
+    const sebep = prompt('İptal sebebi (örn: Müşteri vazgeçti, Fiyat uyuşmazlığı):', 'Müşteri vazgeçti');
+    if (sebep === null) { render(); return; }
+    s.iptalSebep = sebep.trim() || 'Belirtilmedi';
+    s.iptalTarih = new Date().toISOString();
+  } else if (eskiDurum === 'İptal Edildi') {
+    s.iptalSebep = ''; s.iptalNot = ''; s.iptalTarih = '';
   }
-  s.durum=yeniDurum;
-  if(yeniDurum!=='Teklif'){
-    if(s.odeme==='Ödendi') s.odenen=Number(s.tutar)||0;
-    s.kalan=Math.max(0,round2((Number(s.tutar)||0)-(Number(s.odenen)||0)));
-  }else{s.odenen=0; s.kalan=Number(s.tutar)||0;}
-  addAktivite('🔄',`Durum güncellendi: ${s.musteri} - ${s.is} (${eskiDurum} → ${yeniDurum})`);
-  save(); render();
-  if(yeniDurum==='Hazır'){
-    openConfirm('Sipariş Hazır! 🎉',`"${s.musteri} - ${s.is}" siparişi Hazır durumuna geçti. Müşteriye WhatsApp bildirimi göndermek ister misiniz?`,()=>hizliWhatsapp(id,'hazir'));
+
+  s.durum = yeniDurum;
+  s.updatedAt = Date.now();
+
+  if (yeniDurum !== 'Teklif') {
+    if (s.odeme === 'Ödendi') s.odenen = Number(s.tutar) || 0;
+    s.kalan = Math.max(0, round2((Number(s.tutar) || 0) - (Number(s.odenen) || 0)));
+  } else {
+    s.odenen = 0;
+    s.kalan = Number(s.tutar) || 0;
   }
+
+  addAktivite('🔄', `Durum güncellendi: ${s.musteri} - ${s.is} (${eskiDurum} → ${yeniDurum})`);
+  save();
+
+  // İlgili sekmeye otomatik geç
+  if (yeniDurum === 'Hazır' || yeniDurum === 'Teslim Edildi') {
+    state.activeDurumTab = yeniDurum;
+  }
+  render();
+
+  if (yeniDurum === 'Hazır') {
+    openConfirm(
+      'Sipariş Hazır! 🎉',
+      `"${s.musteri} - ${s.is}" siparişi Hazır durumuna geçti. Müşteriye WhatsApp bildirimi göndermek ister misiniz?`,
+      () => hizliWhatsapp(id, 'hazir')
+    );
+  }
+}
 }
 
 function renderDashboardLists(){
