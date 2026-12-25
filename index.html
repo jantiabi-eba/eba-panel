@@ -358,6 +358,7 @@ body{
 .takvim-siparis.iptal{background:#991b1b}
 .takvim-siparis.teslim{background:#166534}
 .takvim-siparis.teklif{background:#0e7490}
+.takvim-siparis.hazir{background:#15803d}
 .takvim-ay-baslik{font-weight:800;min-width:140px;text-align:center;display:inline-block}
 
 .aktivite-akisi{max-height:500px;overflow-y:auto}
@@ -515,7 +516,7 @@ body.gizli-mod .op-value{filter:blur(7px);user-select:none}
 <div id="app" class="app hidden">
   <header class="topbar">
     <div class="topbar-left">
-      <button id="menuToggle" class="icon-btn">☰</button>
+      <button type="button" id="menuToggle" class="icon-btn">☰</button>
       <img src="eba-logo.png" alt="EBA" class="topbar-logo" onerror="this.style.display='none'">
       <div class="topbar-title"><strong>Eskişehir Baskı Atölyesi</strong><small>Yönetim Paneli</small></div>
     </div>
@@ -526,14 +527,14 @@ body.gizli-mod .op-value{filter:blur(7px);user-select:none}
         <span class="search-icon">🔍</span>
       </div>
       <div class="top-quick">
-        <button class="tq-btn" onclick="hizliDurumSec('aktif')" title="Aktif İşler">⏳<span class="tq-label">Aktif</span><span class="tq-badge" id="qaAktif">0</span></button>
-        <button class="tq-btn" onclick="hizliDurumSec('Teklif')" title="Fiyat Teklifleri">📄<span class="tq-label">Teklif</span><span class="tq-badge cyan" id="qaTeklif">0</span></button>
-        <button class="tq-btn" onclick="hizliDurumSec('Bekliyor')" title="Bekleyen İşler">⏱<span class="tq-label">Bekleyen</span></button>
-        <button class="tq-btn" onclick="hizliDurumSec('Hazır')" title="Hazır İşler">📦<span class="tq-label">Hazır</span></button>
-        <button class="tq-btn" onclick="hizliDurumSec('Teslim Edildi')" title="Teslim Edilenler">✅<span class="tq-label">Teslim</span></button>
-        <button class="tq-btn" onclick="showPage('whatsapp')" title="WhatsApp Şablonları">💬<span class="tq-label">WA</span></button>
-        <button class="tq-btn" onclick="showPage('ciro')" title="Ciro & Kâr">💰<span class="tq-label">Ciro</span></button>
-        <button class="tq-btn tq-new" onclick="openSiparisModal()" title="Yeni Sipariş (N)">➕<span class="tq-label">Yeni</span></button>
+        <button type="button" class="tq-btn" onclick="hizliDurumSec('aktif')" title="Aktif İşler">⏳<span class="tq-label">Aktif</span><span class="tq-badge" id="qaAktif">0</span></button>
+        <button type="button" class="tq-btn" onclick="hizliDurumSec('Teklif')" title="Fiyat Teklifleri">📄<span class="tq-label">Teklif</span><span class="tq-badge cyan" id="qaTeklif">0</span></button>
+        <button type="button" class="tq-btn" onclick="hizliDurumSec('Bekliyor')" title="Bekleyen İşler">⏱<span class="tq-label">Bekleyen</span></button>
+        <button type="button" class="tq-btn" onclick="hizliDurumSec('Hazır')" title="Hazır İşler">📦<span class="tq-label">Hazır</span></button>
+        <button type="button" class="tq-btn" onclick="hizliDurumSec('Teslim Edildi')" title="Teslim Edilenler">✅<span class="tq-label">Teslim</span></button>
+        <button type="button" class="tq-btn" onclick="showPage('whatsapp')" title="WhatsApp Şablonları">💬<span class="tq-label">WA</span></button>
+        <button type="button" class="tq-btn" onclick="showPage('ciro')" title="Ciro & Kâr">💰<span class="tq-label">Ciro</span></button>
+        <button type="button" class="tq-btn tq-new" onclick="openSiparisModal()" title="Yeni Sipariş (N)">➕<span class="tq-label">Yeni</span></button>
       </div>
       <div class="digital-clock" title="Canlı Saat">
         <span class="clock-dot"></span>
@@ -543,19 +544,19 @@ body.gizli-mod .op-value{filter:blur(7px);user-select:none}
 
     <div class="topbar-right">
       <span id="syncStatus" class="sync-status"><span class="sync-dot"></span><span class="sync-text">Bağlanıyor...</span></span>
-      <button id="privacyBtn" class="icon-btn" title="Tutarları gizle/göster">👁</button>
+      <button type="button" id="privacyBtn" class="icon-btn" title="Tutarları gizle/göster">👁</button>
       <div class="user-menu">
-        <button id="userMenuBtn" class="user-btn">
+        <button type="button" id="userMenuBtn" class="user-btn">
           <span class="user-avatar" id="userAvatar">E</span>
           <span class="user-email" id="userEmail">—</span>
           <span class="caret">▾</span>
         </button>
         <div id="userDropdown" class="dropdown hidden">
           <div class="dropdown-header"><strong id="dropdownEmail">—</strong><small>Yönetici</small></div>
-          <button class="dropdown-item" id="ddBackup">💾 Yedek İndir</button>
-          <button class="dropdown-item" id="ddImport">📥 Yedek Yükle</button>
+          <button type="button" class="dropdown-item" id="ddBackup">💾 Yedek İndir</button>
+          <button type="button" class="dropdown-item" id="ddImport">📥 Yedek Yükle</button>
           <div class="dropdown-divider"></div>
-          <button class="dropdown-item danger" id="ddLogout">🚪 Çıkış Yap</button>
+          <button type="button" class="dropdown-item danger" id="ddLogout">🚪 Çıkış Yap</button>
         </div>
       </div>
     </div>
@@ -563,23 +564,23 @@ body.gizli-mod .op-value{filter:blur(7px);user-select:none}
 
   <aside id="sidebar" class="sidebar">
     <nav class="sidebar-nav">
-      <button class="nav-item active" data-page="dashboard"><span class="nav-icon">🏠</span><span>ANA SAYFA</span></button>
-      <button class="nav-item" data-page="siparisler"><span class="nav-icon">📋</span><span>Siparişler</span><span class="nav-badge" id="badgeSiparisler">0</span></button>
-      <button class="nav-item" data-page="urunler"><span class="nav-icon">📦</span><span>Ürünler</span><span class="nav-badge" id="badgeUrunler" style="background:var(--bg4);color:var(--text2)">0</span></button>
-      <button class="nav-item" data-page="cari"><span class="nav-icon">👥</span><span>Cari Kartlar</span></button>
-      <button class="nav-item" data-page="whatsapp"><span class="nav-icon">💬</span><span>WhatsApp</span></button>
-      <button class="nav-item" data-page="ciro"><span class="nav-icon">💰</span><span>Ciro & Kâr</span></button>
-      <button class="nav-item" data-page="takvim"><span class="nav-icon">📅</span><span>Teslim Takvimi</span></button>
-      <button class="nav-item" data-page="iptal"><span class="nav-icon">🗄️</span><span>İptal Arşivi</span><span class="nav-badge" id="badgeIptal">0</span></button>
-      <button class="nav-item" data-page="aktivite"><span class="nav-icon">🕒</span><span>Aktivite Akışı</span></button>
+      <button type="button" class="nav-item active" data-page="dashboard"><span class="nav-icon">🏠</span><span>ANA SAYFA</span></button>
+      <button type="button" class="nav-item" data-page="siparisler"><span class="nav-icon">📋</span><span>Siparişler</span><span class="nav-badge" id="badgeSiparisler">0</span></button>
+      <button type="button" class="nav-item" data-page="urunler"><span class="nav-icon">📦</span><span>Ürünler</span><span class="nav-badge" id="badgeUrunler" style="background:var(--bg4);color:var(--text2)">0</span></button>
+      <button type="button" class="nav-item" data-page="cari"><span class="nav-icon">👥</span><span>Cari Kartlar</span></button>
+      <button type="button" class="nav-item" data-page="whatsapp"><span class="nav-icon">💬</span><span>WhatsApp</span></button>
+      <button type="button" class="nav-item" data-page="ciro"><span class="nav-icon">💰</span><span>Ciro & Kâr</span></button>
+      <button type="button" class="nav-item" data-page="takvim"><span class="nav-icon">📅</span><span>Teslim Takvimi</span></button>
+      <button type="button" class="nav-item" data-page="iptal"><span class="nav-icon">🗄️</span><span>İptal Arşivi</span><span class="nav-badge" id="badgeIptal">0</span></button>
+      <button type="button" class="nav-item" data-page="aktivite"><span class="nav-icon">🕒</span><span>Aktivite Akışı</span></button>
       <div class="sidebar-divider"></div>
-      <button class="nav-item" data-page="ayarlar"><span class="nav-icon">⚙️</span><span>Ayarlar</span></button>
+      <button type="button" class="nav-item" data-page="ayarlar"><span class="nav-icon">⚙️</span><span>Ayarlar</span></button>
     </nav>
     <div class="mini-cal" id="miniCal">
-      <h4>📅 Yaklaşan Teslimler <button class="link-btn" onclick="showPage('takvim')" style="font-size:10px">Takvim →</button></h4>
+      <h4>📅 Yaklaşan Teslimler <button type="button" class="link-btn" onclick="showPage('takvim')" style="font-size:10px">Takvim →</button></h4>
       <div class="mini-cal-days" id="miniCalDays"></div>
     </div>
-    <div class="sidebar-footer"><small>v16.2 · Hızlı Durum + Hazır Ayrımı</small></div>
+    <div class="sidebar-footer"><small>v16.3 · Senkron & Hızlı Durum Fix</small></div>
   </aside>
 
   <main id="mainContent" class="main-content">
@@ -591,9 +592,9 @@ body.gizli-mod .op-value{filter:blur(7px);user-select:none}
           <p>Atölye durumu ve günlük operasyon özeti</p>
         </div>
         <div class="hc-right">
-          <button class="btn btn-ghost" id="btnYeniMusteriAna">+ Müşteri</button>
-          <button class="btn btn-cyan" id="btnYeniTeklifDashboard">📄 Fiyat Teklifi Ver</button>
-          <button class="btn btn-primary" id="btnYeniSiparisDashboard">+ Yeni Sipariş</button>
+          <button type="button" class="btn btn-ghost" id="btnYeniMusteriAna">+ Müşteri</button>
+          <button type="button" class="btn btn-cyan" id="btnYeniTeklifDashboard">📄 Fiyat Teklifi Ver</button>
+          <button type="button" class="btn btn-primary" id="btnYeniSiparisDashboard">+ Yeni Sipariş</button>
         </div>
       </div>
 
@@ -630,8 +631,8 @@ body.gizli-mod .op-value{filter:blur(7px);user-select:none}
         <div class="card-header">
           <h3>🧮 Detaylı KDV Hesaplayıcı</h3>
           <div style="display:flex;gap:6px">
-            <button class="btn btn-ghost btn-sm" id="btnKdvKopyala">📋 Özeti Kopyala</button>
-            <button class="btn btn-ghost btn-sm" id="btnKdvSifirla">Sıfırla</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="btnKdvKopyala">📋 Özeti Kopyala</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="btnKdvSifirla">Sıfırla</button>
           </div>
         </div>
         <div class="card-body">
@@ -663,17 +664,17 @@ body.gizli-mod .op-value{filter:blur(7px);user-select:none}
 
       <div class="dashboard-grid">
         <div class="card">
-          <div class="card-header"><h3>⏳ Bekleyen & Üretimdeki İşler</h3><button class="link-btn" onclick="hizliDurumSec('aktif')">Tümünü gör →</button></div>
+          <div class="card-header"><h3>⏳ Bekleyen & Üretimdeki İşler</h3><button type="button" class="link-btn" onclick="hizliDurumSec('aktif')">Tümünü gör →</button></div>
           <div class="card-body"><div id="bekleyenIslerListe" class="durum-list"><p class="empty-state">Bekleyen iş yok.</p></div></div>
         </div>
         <div class="card">
-          <div class="card-header"><h3>✅ Son Teslim Edilenler</h3><button class="link-btn" onclick="hizliDurumSec('Teslim Edildi')">Tümünü gör →</button></div>
+          <div class="card-header"><h3>✅ Son Teslim Edilenler</h3><button type="button" class="link-btn" onclick="hizliDurumSec('Teslim Edildi')">Tümünü gör →</button></div>
           <div class="card-body"><div id="sonTeslimListe" class="durum-list"><p class="empty-state">Henüz teslim yok.</p></div></div>
         </div>
       </div>
 
       <div class="card">
-        <div class="card-header"><h3>📝 Hızlı Notlar</h3><button class="link-btn" id="btnNotEkle">+ Ekle</button></div>
+        <div class="card-header"><h3>📝 Hızlı Notlar</h3><button type="button" class="link-btn" id="btnNotEkle">+ Ekle</button></div>
         <div class="card-body">
           <textarea id="hizliNotInput" class="hizli-not-input" placeholder="Aklına geleni yaz..."></textarea>
           <div id="hizliNotlarListe" class="hizli-notlar-liste"></div>
@@ -685,21 +686,21 @@ body.gizli-mod .op-value{filter:blur(7px);user-select:none}
       <div class="page-header">
         <div><h2>Siparişler & Teklifler</h2><p class="page-sub" id="siparislerAltBaslik">Aktif İşler · 0 kayıt</p></div>
         <div class="page-actions">
-          <button class="btn btn-ghost" id="btnSiparisDisariAktar">📤 CSV Dışa Aktar</button>
-          <button class="btn btn-cyan" id="btnYeniTeklif">📄 Yeni Teklif</button>
-          <button class="btn btn-primary" id="btnYeniSiparis">+ Yeni Sipariş</button>
+          <button type="button" class="btn btn-ghost" id="btnSiparisDisariAktar">📤 CSV Dışa Aktar</button>
+          <button type="button" class="btn btn-cyan" id="btnYeniTeklif">📄 Yeni Teklif</button>
+          <button type="button" class="btn btn-primary" id="btnYeniSiparis">+ Yeni Sipariş</button>
         </div>
       </div>
 
       <div class="status-tabs" id="statusTabs">
-        <button class="status-tab active" data-durum="aktif">Aktif İşler <span class="tab-count" id="tcAktif">0</span></button>
-        <button class="status-tab teklif-tab" data-durum="Teklif">📄 Teklifler <span class="tab-count" id="tcTeklif">0</span></button>
-        <button class="status-tab" data-durum="Bekliyor">Bekleyen <span class="tab-count" id="tcBekliyor">0</span></button>
-        <button class="status-tab" data-durum="Üretimde">Üretimde <span class="tab-count" id="tcUretimde">0</span></button>
-        <button class="status-tab" data-durum="Hazır">Hazır <span class="tab-count" id="tcHazir">0</span></button>
-        <button class="status-tab" data-durum="Teslim Edildi">Teslim Edilen <span class="tab-count" id="tcTeslim">0</span></button>
-        <button class="status-tab" data-durum="İptal Edildi">İptal Edilen <span class="tab-count" id="tcIptal">0</span></button>
-        <button class="status-tab" data-durum="">Tümü <span class="tab-count" id="tcTumu">0</span></button>
+        <button type="button" class="status-tab active" data-durum="aktif">Aktif İşler <span class="tab-count" id="tcAktif">0</span></button>
+        <button type="button" class="status-tab teklif-tab" data-durum="Teklif">📄 Teklifler <span class="tab-count" id="tcTeklif">0</span></button>
+        <button type="button" class="status-tab" data-durum="Bekliyor">Bekleyen <span class="tab-count" id="tcBekliyor">0</span></button>
+        <button type="button" class="status-tab" data-durum="Üretimde">Üretimde <span class="tab-count" id="tcUretimde">0</span></button>
+        <button type="button" class="status-tab" data-durum="Hazır">Hazır <span class="tab-count" id="tcHazir">0</span></button>
+        <button type="button" class="status-tab" data-durum="Teslim Edildi">Teslim Edilen <span class="tab-count" id="tcTeslim">0</span></button>
+        <button type="button" class="status-tab" data-durum="İptal Edildi">İptal Edilen <span class="tab-count" id="tcIptal">0</span></button>
+        <button type="button" class="status-tab" data-durum="">Tümü <span class="tab-count" id="tcTumu">0</span></button>
       </div>
 
       <div class="filter-bar">
@@ -707,7 +708,7 @@ body.gizli-mod .op-value{filter:blur(7px);user-select:none}
         <div class="filter-group"><select id="filtreOdeme"><option value="">Tüm Ödemeler</option><option>Ödenmedi</option><option>Kısmi Ödendi</option><option>Ödendi</option></select></div>
         <div class="filter-group"><select id="filtreTur"><option value="">Bireysel + Kurumsal</option><option value="kurumsal">Kurumsal</option><option value="bireysel">Bireysel</option></select></div>
         <div class="filter-group"><select id="filtreSiralama"><option value="tarih_desc">En Yeni</option><option value="tarih_asc">En Eski</option><option value="teslim_asc">Teslim Tarihi (Yakın)</option><option value="tutar_desc">Tutar (Yüksek)</option><option value="tutar_asc">Tutar (Düşük)</option></select></div>
-        <button class="btn btn-ghost" id="filtreTemizle">Temizle</button>
+        <button type="button" class="btn btn-ghost" id="filtreTemizle">Temizle</button>
       </div>
 
       <div class="table-wrap desktop-only">
@@ -728,13 +729,13 @@ body.gizli-mod .op-value{filter:blur(7px);user-select:none}
       <div class="page-header">
         <div><h2>Ürünler & Fiyat Listesi</h2><p class="page-sub" id="urunlerAltBaslik">Sipariş ekranındaki ürün listesini yönetin (Fiyat girişi opsiyoneldir)</p></div>
         <div class="page-actions">
-          <button class="btn btn-primary" id="btnYeniUrun">+ Yeni Ürün Ekle</button>
+          <button type="button" class="btn btn-primary" id="btnYeniUrun">+ Yeni Ürün Ekle</button>
         </div>
       </div>
       <div class="filter-bar">
         <div class="filter-group"><input type="search" id="urunArama" placeholder="Ürün adı veya not ara..."></div>
         <div class="filter-group"><select id="urunDurumFiltre"><option value="">Tüm Ürünler</option><option value="aktif">Sadece Aktif</option><option value="pasif">Sadece Pasif</option></select></div>
-        <button class="btn btn-ghost" id="urunFiltreTemizle">Temizle</button>
+        <button type="button" class="btn btn-ghost" id="urunFiltreTemizle">Temizle</button>
       </div>
       <div class="table-wrap desktop-only">
         <table class="data-table">
@@ -752,11 +753,11 @@ body.gizli-mod .op-value{filter:blur(7px);user-select:none}
     <section id="page-cari" class="page hidden">
       <div class="page-header">
         <div><h2>Cari Kartlar</h2><p class="page-sub">Müşteri, firma ve kesinleşmiş sipariş bakiyesi takibi</p></div>
-        <div class="page-actions"><button class="btn btn-primary" id="btnYeniMusteri">+ Yeni Müşteri</button></div>
+        <div class="page-actions"><button type="button" class="btn btn-primary" id="btnYeniMusteri">+ Yeni Müşteri</button></div>
       </div>
       <div class="filter-bar">
         <div class="filter-group"><input type="search" id="cariArama" placeholder="Müşteri / firma / telefon ara..."></div>
-        <button class="btn btn-ghost" id="cariFiltreTemizle">Temizle</button>
+        <button type="button" class="btn btn-ghost" id="cariFiltreTemizle">Temizle</button>
       </div>
       <div class="table-wrap desktop-only">
         <table class="data-table"><thead><tr><th>Müşteri / Yetkili</th><th>Firma</th><th>Tür</th><th>Telefon</th><th>Sipariş</th><th>Toplam</th><th>Ödenen</th><th>Bakiye</th><th></th></tr></thead>
@@ -775,12 +776,12 @@ body.gizli-mod .op-value{filter:blur(7px);user-select:none}
             <div class="form-group"><label>İlgili Sipariş / Teklif</label><select id="waSiparisSec"><option value="">— Seçin —</option></select></div>
             <div class="form-group"><label>Telefon</label><input type="tel" id="waTelefon" placeholder="05xx xxx xx xx"></div>
             <div class="section-title">Hazır Şablonlar</div>
-            <button class="wa-sablon-btn active" data-sablon="isEmri"><strong>📋 İş Emri Açıldı</strong><small>Sipariş alındı, üretime başlandı</small></button>
-            <button class="wa-sablon-btn" data-sablon="teklif"><strong>📄 Fiyat Teklifi (Proforma)</strong><small>Kalemli fiyat teklifi mesajı</small></button>
-            <button class="wa-sablon-btn" data-sablon="hazir"><strong>✅ Siparişiniz Hazır</strong><small>Teslime hazır bilgisi</small></button>
-            <button class="wa-sablon-btn" data-sablon="detay"><strong>📦 Sipariş Detayı</strong><small>Kalemler, adet, tutar, teslim</small></button>
-            <button class="wa-sablon-btn" data-sablon="teslim"><strong>🚚 Teslime Çıktı</strong><small>Kurye / teslim bilgisi</small></button>
-            <button class="wa-sablon-btn" data-sablon="ozel"><strong>✍️ Özel Mesaj</strong><small>Serbest metin</small></button>
+            <button type="button" class="wa-sablon-btn active" data-sablon="isEmri"><strong>📋 İş Emri Açıldı</strong><small>Sipariş alındı, üretime başlandı</small></button>
+            <button type="button" class="wa-sablon-btn" data-sablon="teklif"><strong>📄 Fiyat Teklifi (Proforma)</strong><small>Kalemli fiyat teklifi mesajı</small></button>
+            <button type="button" class="wa-sablon-btn" data-sablon="hazir"><strong>✅ Siparişiniz Hazır</strong><small>Teslime hazır bilgisi</small></button>
+            <button type="button" class="wa-sablon-btn" data-sablon="detay"><strong>📦 Sipariş Detayı</strong><small>Kalemler, adet, tutar, teslim</small></button>
+            <button type="button" class="wa-sablon-btn" data-sablon="teslim"><strong>🚚 Teslime Çıktı</strong><small>Kurye / teslim bilgisi</small></button>
+            <button type="button" class="wa-sablon-btn" data-sablon="ozel"><strong>✍️ Özel Mesaj</strong><small>Serbest metin</small></button>
           </div>
         </div>
         <div class="card">
@@ -788,8 +789,8 @@ body.gizli-mod .op-value{filter:blur(7px);user-select:none}
           <div class="card-body">
             <textarea id="waMesaj" class="wa-mesaj-onizleme" placeholder="Mesajınız burada oluşacak..."></textarea>
             <div class="btn-row">
-              <button class="btn btn-success" id="btnWhatsappGonder">💬 WhatsApp'ta Aç</button>
-              <button class="btn btn-ghost" id="btnWaMesajKopyala">📋 Mesajı Kopyala</button>
+              <button type="button" class="btn btn-success" id="btnWhatsappGonder">💬 WhatsApp'ta Aç</button>
+              <button type="button" class="btn btn-ghost" id="btnWaMesajKopyala">📋 Mesajı Kopyala</button>
             </div>
           </div>
         </div>
@@ -808,7 +809,7 @@ body.gizli-mod .op-value{filter:blur(7px);user-select:none}
             <option value="bu_yil">Bu Yıl</option>
             <option value="tum" selected>Tüm Zamanlar</option>
           </select>
-          <button class="btn btn-ghost" id="btnRaporYazdir">🖨 Yazdır</button>
+          <button type="button" class="btn btn-ghost" id="btnRaporYazdir">🖨 Yazdır</button>
         </div>
       </div>
       <div class="stats-grid">
@@ -860,9 +861,9 @@ body.gizli-mod .op-value{filter:blur(7px);user-select:none}
       <div class="page-header">
         <div><h2>Teslim Takvimi</h2><p class="page-sub">Teslim tarihlerine göre işler</p></div>
         <div class="page-actions">
-          <button class="btn btn-ghost" id="takvimOncekiAy">‹ Önceki</button>
+          <button type="button" class="btn btn-ghost" id="takvimOncekiAy">‹ Önceki</button>
           <span id="takvimAyBaslik" class="takvim-ay-baslik">—</span>
-          <button class="btn btn-ghost" id="takvimSonrakiAy">Sonraki ›</button>
+          <button type="button" class="btn btn-ghost" id="takvimSonrakiAy">Sonraki ›</button>
         </div>
       </div>
       <div class="card"><div class="card-body"><div class="takvim-grid" id="takvimGrid"></div></div></div>
@@ -870,7 +871,7 @@ body.gizli-mod .op-value{filter:blur(7px);user-select:none}
 
     <section id="page-iptal" class="page hidden">
       <div class="page-header"><div><h2>İptal Arşivi</h2><p class="page-sub" id="iptalAltBaslik">İptal edilen siparişler</p></div></div>
-      <div class="filter-bar"><div class="filter-group"><input type="search" id="iptalArama" placeholder="Müşteri / sebep..."></div><button class="btn btn-ghost" id="iptalFiltreTemizle">Temizle</button></div>
+      <div class="filter-bar"><div class="filter-group"><input type="search" id="iptalArama" placeholder="Müşteri / sebep..."></div><button type="button" class="btn btn-ghost" id="iptalFiltreTemizle">Temizle</button></div>
       <div class="table-wrap desktop-only">
         <table class="data-table"><thead><tr><th>Sipariş No</th><th>Müşteri</th><th>Tutar</th><th>İptal Sebebi</th><th>İptal Tarihi</th><th></th></tr></thead>
         <tbody id="iptalTabloBody"><tr><td colspan="6" class="empty-state">İptal kaydı yok.</td></tr></tbody></table>
@@ -881,7 +882,7 @@ body.gizli-mod .op-value{filter:blur(7px);user-select:none}
     <section id="page-aktivite" class="page hidden">
       <div class="page-header">
         <div><h2>Aktivite Akışı</h2><p class="page-sub">Son işlemler</p></div>
-        <div class="page-actions"><button class="btn btn-ghost" id="btnAktiviteTemizle">Temizle</button></div>
+        <div class="page-actions"><button type="button" class="btn btn-ghost" id="btnAktiviteTemizle">Temizle</button></div>
       </div>
       <div class="card"><div class="card-body"><div id="aktiviteAkisi" class="aktivite-akisi"><p class="empty-state">Henüz aktivite yok.</p></div></div></div>
     </section>
@@ -892,8 +893,8 @@ body.gizli-mod .op-value{filter:blur(7px);user-select:none}
         <div class="card"><div class="card-header"><h3>Yedekleme</h3></div><div class="card-body">
           <p class="muted">Veriler hem tarayıcıya hem Firebase bulutuna otomatik kaydedilir.</p>
           <div class="btn-row">
-            <button class="btn btn-primary" id="btnYedekIndir">💾 Yedek İndir (JSON)</button>
-            <button class="btn btn-ghost" id="btnYedekYukle">📥 Yedek Yükle</button>
+            <button type="button" class="btn btn-primary" id="btnYedekIndir">💾 Yedek İndir (JSON)</button>
+            <button type="button" class="btn btn-ghost" id="btnYedekYukle">📥 Yedek Yükle</button>
             <input type="file" id="yedekFileInput" accept="application/json" class="hidden">
           </div>
         </div></div>
@@ -901,13 +902,13 @@ body.gizli-mod .op-value{filter:blur(7px);user-select:none}
           <div class="kv-row"><span>Proje</span><strong>eskisehir-baski-atolyesi</strong></div>
           <div class="kv-row"><span>Bağlantı</span><strong id="fbDurum">—</strong></div>
           <div class="kv-row"><span>Son Senkron</span><strong id="fbSonSenkron">—</strong></div>
-          <button class="btn btn-ghost" id="btnManuelSync">🔄 Şimdi Senkronize Et</button>
+          <button type="button" class="btn btn-ghost" id="btnManuelSync">🔄 Şimdi Senkronize Et</button>
         </div></div>
         <div class="card"><div class="card-header"><h3>Tehlikeli Bölge</h3></div><div class="card-body">
           <div class="danger-box">
             <p class="muted">⚠️ Bu işlem geri alınamaz. Tüm sipariş, müşteri, ürün, not ve ayarlar kalıcı olarak silinir.</p>
-            <button class="btn btn-danger" id="btnTumVerileriSil">🗑 Tüm Verileri Sil</button>
-            <button class="btn btn-ghost" id="btnCikisAyarlar" style="margin-left:8px">🚪 Çıkış Yap</button>
+            <button type="button" class="btn btn-danger" id="btnTumVerileriSil">🗑 Tüm Verileri Sil</button>
+            <button type="button" class="btn btn-ghost" id="btnCikisAyarlar" style="margin-left:8px">🚪 Çıkış Yap</button>
           </div>
         </div></div>
       </div>
@@ -919,7 +920,7 @@ body.gizli-mod .op-value{filter:blur(7px);user-select:none}
 <div id="urunModal" class="modal hidden">
   <div class="modal-backdrop" data-close="urunModal"></div>
   <div class="modal-content">
-    <div class="modal-header"><h3 id="urunModalBaslik">Yeni Ürün Ekle</h3><button class="modal-close" data-close="urunModal">✕</button></div>
+    <div class="modal-header"><h3 id="urunModalBaslik">Yeni Ürün Ekle</h3><button type="button" class="modal-close" data-close="urunModal">✕</button></div>
     <form id="urunForm" class="modal-body" onsubmit="return false">
       <input type="hidden" id="urunId">
       <div class="form-group"><label>Ürün Adı *</label><input type="text" id="ufAd" required placeholder="Örn: Tişört (Regular Fit), Polar Mont"></div>
@@ -944,7 +945,7 @@ body.gizli-mod .op-value{filter:blur(7px);user-select:none}
 <div id="siparisModal" class="modal hidden">
   <div class="modal-backdrop" data-close="siparisModal"></div>
   <div class="modal-content modal-xl">
-    <div class="modal-header"><h3 id="siparisModalBaslik">Yeni Sipariş</h3><button class="modal-close" data-close="siparisModal">✕</button></div>
+    <div class="modal-header"><h3 id="siparisModalBaslik">Yeni Sipariş</h3><button type="button" class="modal-close" data-close="siparisModal">✕</button></div>
     <form id="siparisForm" class="modal-body" onsubmit="return false">
       <input type="hidden" id="siparisId">
       <input type="hidden" id="sfMusteriId">
@@ -1138,7 +1139,7 @@ body.gizli-mod .op-value{filter:blur(7px);user-select:none}
 <div id="musteriModal" class="modal hidden">
   <div class="modal-backdrop" data-close="musteriModal"></div>
   <div class="modal-content modal-lg">
-    <div class="modal-header"><h3 id="musteriModalBaslik">Yeni Müşteri</h3><button class="modal-close" data-close="musteriModal">✕</button></div>
+    <div class="modal-header"><h3 id="musteriModalBaslik">Yeni Müşteri</h3><button type="button" class="modal-close" data-close="musteriModal">✕</button></div>
     <form id="musteriForm" class="modal-body" onsubmit="return false">
       <input type="hidden" id="musteriId">
       <div class="form-row-3">
@@ -1160,13 +1161,13 @@ body.gizli-mod .op-value{filter:blur(7px);user-select:none}
 <div id="musteriDetayModal" class="modal hidden">
   <div class="modal-backdrop" data-close="musteriDetayModal"></div>
   <div class="modal-content modal-lg">
-    <div class="modal-header"><h3 id="mdBaslik">Müşteri Detayı</h3><button class="modal-close" data-close="musteriDetayModal">✕</button></div>
+    <div class="modal-header"><h3 id="mdBaslik">Müşteri Detayı</h3><button type="button" class="modal-close" data-close="musteriDetayModal">✕</button></div>
     <div class="modal-body"><div id="mdIcerik"></div></div>
     <div class="modal-footer">
-      <button class="btn btn-cyan" id="mdTeklifAc">📄 Teklif Ver</button>
-      <button class="btn btn-ghost" id="mdSiparisAc">+ Yeni Sipariş Aç</button>
-      <button class="btn btn-ghost" id="mdWhatsapp">💬 WhatsApp</button>
-      <button class="btn btn-primary" id="mdDuzenle">✏️ Bilgileri Düzenle</button>
+      <button type="button" class="btn btn-cyan" id="mdTeklifAc">📄 Teklif Ver</button>
+      <button type="button" class="btn btn-ghost" id="mdSiparisAc">+ Yeni Sipariş Aç</button>
+      <button type="button" class="btn btn-ghost" id="mdWhatsapp">💬 WhatsApp</button>
+      <button type="button" class="btn btn-primary" id="mdDuzenle">✏️ Bilgileri Düzenle</button>
     </div>
   </div>
 </div>
@@ -1174,16 +1175,16 @@ body.gizli-mod .op-value{filter:blur(7px);user-select:none}
 <div id="confirmModal" class="modal hidden">
   <div class="modal-backdrop" data-close="confirmModal"></div>
   <div class="modal-content">
-    <div class="modal-header"><h3 id="confirmBaslik">Onay</h3><button class="modal-close" data-close="confirmModal">✕</button></div>
+    <div class="modal-header"><h3 id="confirmBaslik">Onay</h3><button type="button" class="modal-close" data-close="confirmModal">✕</button></div>
     <div class="modal-body"><p id="confirmMesaj">Emin misiniz?</p></div>
-    <div class="modal-footer"><button class="btn btn-ghost" data-close="confirmModal">Vazgeç</button><button class="btn btn-primary" id="confirmOnay">Evet</button></div>
+    <div class="modal-footer"><button type="button" class="btn btn-ghost" data-close="confirmModal">Vazgeç</button><button type="button" class="btn btn-primary" id="confirmOnay">Evet</button></div>
   </div>
 </div>
 
 <div id="safeDeleteModal" class="modal hidden">
   <div class="modal-backdrop" data-close="safeDeleteModal"></div>
   <div class="modal-content">
-    <div class="modal-header"><h3 style="color:#ff6b78">⚠️ Tüm Verileri Sil</h3><button class="modal-close" data-close="safeDeleteModal">✕</button></div>
+    <div class="modal-header"><h3 style="color:#ff6b78">⚠️ Tüm Verileri Sil</h3><button type="button" class="modal-close" data-close="safeDeleteModal">✕</button></div>
     <div class="modal-body">
       <p style="margin-bottom:10px;color:var(--text2)">Bu işlem <strong style="color:#ff6b78">geri alınamaz</strong>. Tüm siparişler, müşteriler, ürünler, notlar ve ayarlar kalıcı olarak silinecek.</p>
       <p style="margin-bottom:10px;color:var(--text2)">Onaylamak için aşağıdaki kutuya büyük harflerle <strong style="color:#fff">SİL</strong> yazın:</p>
@@ -1191,13 +1192,12 @@ body.gizli-mod .op-value{filter:blur(7px);user-select:none}
       <p id="safeDeleteCountdown" style="font-size:12px;color:var(--text3);margin-top:8px;text-align:center"></p>
     </div>
     <div class="modal-footer">
-      <button class="btn btn-ghost" data-close="safeDeleteModal">Vazgeç</button>
-      <button class="btn btn-danger" id="safeDeleteOnay" disabled style="opacity:.4">Kalıcı Olarak Sil</button>
+      <button type="button" class="btn btn-ghost" data-close="safeDeleteModal">Vazgeç</button>
+      <button type="button" class="btn btn-danger" id="safeDeleteOnay" disabled style="opacity:.4">Kalıcı Olarak Sil</button>
     </div>
   </div>
 </div>
-<!-- === 1. PARÇA SONU — 2. PARÇAYI TAM BURADAN ALT SATIRA YAPIŞTIRIN === -->
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
@@ -1374,7 +1374,8 @@ function normalizeSiparis(s){
     tarih:normalizeDate(s.tarih)||todayISO(),teslim:normalizeDate(s.teslim),
     faturaNo:String(s.faturaNo||''),faturaTarihi:normalizeDate(s.faturaTarihi),faturaTutar:Number(s.faturaTutar)||0,
     not:String(s.not||''),ozel:String(s.ozel||''),siparisNo:String(s.siparisNo||s.takipNo||''),
-    iptalSebep:String(s.iptalSebep||''),iptalNot:String(s.iptalNot||''),iptalTarih:s.iptalTarih||''
+    iptalSebep:String(s.iptalSebep||''),iptalNot:String(s.iptalNot||''),iptalTarih:s.iptalTarih||'',
+    updatedAt:Number(s.updatedAt)||0
   };
 }
 
@@ -1432,6 +1433,23 @@ function updateSyncStatus(cls,text){
   el.className='sync-status '+cls;
   const t=el.querySelector('.sync-text'); if(t) t.textContent=text;
 }
+function mergeSiparisler(cloudList, localList){
+  const byId=new Map(localList.map(s=>[s.id,s]));
+  const merged=[];
+  for(const c of cloudList){
+    const l=byId.get(c.id);
+    if(l && (Number(l.updatedAt)||0) > (Number(c.updatedAt)||0)){
+      merged.push(l);
+    }else{
+      merged.push(c);
+    }
+    byId.delete(c.id);
+  }
+  for(const l of byId.values()){
+    if((Number(l.updatedAt)||0) > 0) merged.push(l);
+  }
+  return merged;
+}
 function subscribeCloud(){
   if(!fbDb||!state.user) return;
   if(fbUnsub){fbUnsub(); fbUnsub=null;}
@@ -1442,11 +1460,14 @@ function subscribeCloud(){
     try{
       if(doc.exists){
         const d=doc.data()||{};
-        if(Array.isArray(d.siparisler)) state.siparisler=d.siparisler.filter(s=>s&&typeof s==='object').map(normalizeSiparis);
-        if(Array.isArray(d.musteriler)) state.musteriler=d.musteriler.filter(m=>m&&typeof m==='object');
-        if(Array.isArray(d.urunler)&&d.urunler.length) state.urunler=d.urunler.filter(u=>u&&typeof u==='object').map(normalizeUrun);
-        if(Array.isArray(d.aktivite)) state.aktivite=d.aktivite;
-        if(Array.isArray(d.hizliNotlar)) state.hizliNotlar=d.hizliNotlar.map(notMetni).filter(Boolean);
+        if(Array.isArray(d.siparisler) && !syncTimer){
+          const cloudSip=d.siparisler.filter(s=>s&&typeof s==='object').map(normalizeSiparis);
+          state.siparisler=mergeSiparisler(cloudSip,state.siparisler);
+        }
+        if(Array.isArray(d.musteriler) && !syncTimer) state.musteriler=d.musteriler.filter(m=>m&&typeof m==='object');
+        if(Array.isArray(d.urunler)&&d.urunler.length && !syncTimer) state.urunler=d.urunler.filter(u=>u&&typeof u==='object').map(normalizeUrun);
+        if(Array.isArray(d.aktivite) && !syncTimer) state.aktivite=d.aktivite;
+        if(Array.isArray(d.hizliNotlar) && !syncTimer) state.hizliNotlar=d.hizliNotlar.map(notMetni).filter(Boolean);
         saveLocal();
       }else{updateSyncStatus('syncing','İlk Yükleme...'); cloudSyncNow();}
       render();
@@ -1459,6 +1480,7 @@ function subscribeCloud(){
 function scheduleCloudSync(){clearTimeout(syncTimer); updateSyncStatus('syncing','Kaydediliyor...'); syncTimer=setTimeout(cloudSyncNow,800);}
 async function cloudSyncNow(){
   if(!fbDb||!state.user) return;
+  clearTimeout(syncTimer); syncTimer=null;
   updateSyncStatus('syncing','Kaydediliyor...');
   try{
     await fbDb.collection('paneller').doc(state.user.uid).set({
@@ -1526,7 +1548,7 @@ function renderUrunler(){
     <td>%${escapeHtml(u.kdv)}</td>
     <td><span class="badge ${u.aktif?'badge-hazir':'badge-bireysel'}" style="cursor:pointer" onclick="toggleUrunDurum(${uidJs})">${u.aktif?'Aktif':'Pasif'}</span></td>
     <td class="muted">${escapeHtml(u.not||'—')}</td>
-    <td><div class="row-actions"><button class="mini-btn" onclick="openUrunModal(${uidJs})">✏️</button><button class="mini-btn danger" onclick="silUrun(${uidJs})">🗑</button></div></td>
+    <td><div class="row-actions"><button type="button" class="mini-btn" onclick="openUrunModal(${uidJs})">✏️</button><button type="button" class="mini-btn danger" onclick="silUrun(${uidJs})">🗑</button></div></td>
   </tr>`;}).join('');
   mobil.innerHTML=list.map(u=>{const uidJs=jsStr(u.id); return `<div class="mobile-card" onclick="openUrunModal(${uidJs})">
     <div class="mobile-card-head"><span class="mobile-card-title">${escapeHtml(u.ad)}</span><span class="badge ${u.aktif?'badge-hazir':'badge-bireysel'}">${u.aktif?'Aktif':'Pasif'}</span></div>
@@ -1648,12 +1670,19 @@ function hizliDurumDegistir(id, yeniDurum){
   }
 
   addAktivite('🔄', `Durum güncellendi: ${s.musteri} - ${s.is} (${eskiDurum} → ${yeniDurum})`);
-  save();
-
-  if (state.currentPage === 'siparisler' && (yeniDurum === 'Hazır' || yeniDurum === 'Teslim Edildi')) {
+  if (yeniDurum === 'Hazır' || yeniDurum === 'Teslim Edildi') {
     state.activeDurumTab = yeniDurum;
+    state.currentPage = 'siparisler';
+    document.querySelectorAll('.page').forEach(p=>p.classList.add('hidden'));
+    const target=$('page-siparisler'); if(target) target.classList.remove('hidden');
+    document.querySelectorAll('.nav-item').forEach(n=>n.classList.toggle('active',n.dataset.page==='siparisler'));
   }
+  saveLocal();
   render();
+
+  if (state.firebaseReady && state.user) {
+    cloudSyncNow();
+  }
 
   if (yeniDurum === 'Hazır') {
     openConfirm(
@@ -1747,12 +1776,12 @@ function renderSiparisler(){
       <td>${renderDurumSelect(s)}</td>
       <td>${escapeHtml(s.tarih||'')}${s.teslim?'<br><small style="color:var(--text2)">T: '+escapeHtml(s.teslim)+'</small>':''}</td>
       <td><div class="row-actions">
-        ${isTeklif?`<button class="mini-btn approve" onclick="teklifiSipariseDonustur(${sidJs})" title="Siparişe Dönüştür">✅</button>`:''}
-        <button class="mini-btn wa" onclick="hizliWhatsapp(${sidJs},${jsStr(isTeklif?'teklif':'detay')})" title="WhatsApp">💬</button>
-        ${!isTeklif?`<button class="mini-btn print" onclick="printIsEmri(${sidJs})" title="İş Emri">🖨</button>`:''}
-        <button class="mini-btn print" onclick="printMusteriFisi(${sidJs})" title="Fiş / Teklif">📄</button>
-        <button class="mini-btn" onclick="openSiparisModal(${sidJs})" title="Düzenle">✏️</button>
-        <button class="mini-btn danger" onclick="silSiparis(${sidJs})" title="Sil">🗑</button>
+        ${isTeklif?`<button type="button" class="mini-btn approve" onclick="teklifiSipariseDonustur(${sidJs})" title="Siparişe Dönüştür">✅</button>`:''}
+        <button type="button" class="mini-btn wa" onclick="hizliWhatsapp(${sidJs},${jsStr(isTeklif?'teklif':'detay')})" title="WhatsApp">💬</button>
+        ${!isTeklif?`<button type="button" class="mini-btn print" onclick="printIsEmri(${sidJs})" title="İş Emri">🖨</button>`:''}
+        <button type="button" class="mini-btn print" onclick="printMusteriFisi(${sidJs})" title="Fiş / Teklif">📄</button>
+        <button type="button" class="mini-btn" onclick="openSiparisModal(${sidJs})" title="Düzenle">✏️</button>
+        <button type="button" class="mini-btn danger" onclick="silSiparis(${sidJs})" title="Sil">🗑</button>
       </div></td>
     </tr>`;
   }).join('');
@@ -1771,7 +1800,7 @@ function teklifiSipariseDonustur(id){
   const s=state.siparisler.find(x=>x.id===id); if(!s) return;
   openConfirm('Teklifi Siparişe Dönüştür',`"${s.musteri} — ${s.is}" teklifi aktif üretime alınsın mı?`,()=>{
     if(/^T\d+$/.test(s.siparisNo||'')) s.siparisNo=yeniSiparisNoUret(false);
-    s.durum='Onaylandı';
+    s.durum='Onaylandı'; s.updatedAt=Date.now();
     s.kalan=Math.max(0,round2((Number(s.tutar)||0)-(Number(s.odenen)||0)));
     addAktivite('✅',`Teklif siparişe dönüştürüldü: ${s.musteri} - ${s.is}`);
     save(); state.activeDurumTab='aktif'; render();
@@ -1793,7 +1822,7 @@ function renderCari(){
   const body=$('cariTabloBody'), mobil=$('cariMobilListe'); if(!body||!mobil) return;
   if(!list.length){body.innerHTML='<tr><td colspan="9" class="empty-state">Müşteri yok.</td></tr>';mobil.innerHTML='<p class="empty-state">Müşteri yok.</p>';return;}
   const rows=list.map(m=>{const sip=state.siparisler.filter(s=>((m.id&&s.musteriId===m.id)||s.musteri===m.ad||(m.firma&&s.firma===m.firma))&&isKesinSiparis(s)); const toplam=sip.reduce((a,b)=>a+(Number(b.tutar)||0),0), odenen=sip.reduce((a,b)=>a+(Number(b.odenen)||0),0); return {m,sipCount:sip.length,toplam,odenen,bakiye:Math.max(0,round2(toplam-odenen))};});
-  body.innerHTML=rows.map(r=>{const ridJs=jsStr(r.m.id); return `<tr><td><span class="musteri-link" onclick="musteriDetayAc(${ridJs})">${escapeHtml(r.m.ad)}</span></td><td>${escapeHtml(r.m.firma||'-')}</td><td><span class="badge badge-${(r.m.musteriTuru==='kurumsal')?'kurumsal':'bireysel'}">${(r.m.musteriTuru==='kurumsal')?'Kurumsal':'Bireysel'}</span></td><td>${escapeHtml(r.m.telefon||'-')}</td><td>${r.sipCount}</td><td class="tutar-cell">${fmt(r.toplam)}</td><td class="tutar-cell">${fmt(r.odenen)}</td><td class="tutar-cell"><strong style="color:${r.bakiye>0?'#ff6b78':'#4ade80'}">${fmt(r.bakiye)}</strong></td><td><div class="row-actions"><button class="mini-btn wa" onclick="openWhatsappForMusteri(${ridJs})">💬</button><button class="mini-btn" onclick="openMusteriModal(${ridJs})">✏️</button><button class="mini-btn danger" onclick="silMusteri(${ridJs})">🗑</button></div></td></tr>`;}).join('');
+  body.innerHTML=rows.map(r=>{const ridJs=jsStr(r.m.id); return `<tr><td><span class="musteri-link" onclick="musteriDetayAc(${ridJs})">${escapeHtml(r.m.ad)}</span></td><td>${escapeHtml(r.m.firma||'-')}</td><td><span class="badge badge-${(r.m.musteriTuru==='kurumsal')?'kurumsal':'bireysel'}">${(r.m.musteriTuru==='kurumsal')?'Kurumsal':'Bireysel'}</span></td><td>${escapeHtml(r.m.telefon||'-')}</td><td>${r.sipCount}</td><td class="tutar-cell">${fmt(r.toplam)}</td><td class="tutar-cell">${fmt(r.odenen)}</td><td class="tutar-cell"><strong style="color:${r.bakiye>0?'#ff6b78':'#4ade80'}">${fmt(r.bakiye)}</strong></td><td><div class="row-actions"><button type="button" class="mini-btn wa" onclick="openWhatsappForMusteri(${ridJs})">💬</button><button type="button" class="mini-btn" onclick="openMusteriModal(${ridJs})">✏️</button><button type="button" class="mini-btn danger" onclick="silMusteri(${ridJs})">🗑</button></div></td></tr>`;}).join('');
   mobil.innerHTML=rows.map(r=>`<div class="mobile-card" onclick="openMusteriModal(${jsStr(r.m.id)})"><div class="mobile-card-head"><span class="mobile-card-title">${escapeHtml(r.m.ad)}</span><span class="tutar-cell">${fmt(r.bakiye)}</span></div><div class="mobile-card-row"><span>${escapeHtml(r.m.telefon||'')}</span><span>${r.sipCount} sipariş</span></div></div>`).join('');
 }
 function renderWhatsapp(){
@@ -1888,11 +1917,11 @@ function renderIptal(){
   const arama=($('iptalArama')&&$('iptalArama').value||'').toLowerCase().trim(), list=state.siparisler.filter(s=>s.durum==='İptal Edildi'&&(!arama||[s.musteri,s.iptalSebep,s.siparisNo,s.is,s.firma].some(v=>(v||'').toLowerCase().includes(arama))));
   safeSet('iptalAltBaslik',`${list.length} iptal kaydı`); const body=$('iptalTabloBody'), mobil=$('iptalMobilListe'); if(!body||!mobil) return;
   if(!list.length){body.innerHTML='<tr><td colspan="6" class="empty-state">İptal kaydı yok.</td></tr>';mobil.innerHTML='<p class="empty-state">İptal kaydı yok.</p>';return;}
-  body.innerHTML=list.map(s=>{const sidJs=jsStr(s.id); return `<tr><td><strong>${escapeHtml(s.siparisNo||'-')}</strong></td><td>${escapeHtml(s.musteri||'Bilinmeyen')}</td><td class="tutar-cell">${fmt(s.tutar)}</td><td>${escapeHtml(s.iptalSebep||'-')}</td><td>${escapeHtml((s.iptalTarih||'').slice(0,10))}</td><td><div class="row-actions"><button class="mini-btn" onclick="geriYukle(${sidJs})">♻️</button><button class="mini-btn danger" onclick="silSiparis(${sidJs})">🗑</button></div></td></tr>`;}).join('');
+  body.innerHTML=list.map(s=>{const sidJs=jsStr(s.id); return `<tr><td><strong>${escapeHtml(s.siparisNo||'-')}</strong></td><td>${escapeHtml(s.musteri||'Bilinmeyen')}</td><td class="tutar-cell">${fmt(s.tutar)}</td><td>${escapeHtml(s.iptalSebep||'-')}</td><td>${escapeHtml((s.iptalTarih||'').slice(0,10))}</td><td><div class="row-actions"><button type="button" class="mini-btn" onclick="geriYukle(${sidJs})">♻️</button><button type="button" class="mini-btn danger" onclick="silSiparis(${sidJs})">🗑</button></div></td></tr>`;}).join('');
   mobil.innerHTML=list.map(s=>`<div class="mobile-card"><div class="mobile-card-head"><span class="mobile-card-title">${escapeHtml(s.musteri||'Bilinmeyen')}</span><span class="tutar-cell">${fmt(s.tutar)}</span></div><div class="mobile-card-row"><span>${escapeHtml(s.iptalSebep||'')}</span><span>${escapeHtml((s.iptalTarih||'').slice(0,10))}</span></div></div>`).join('');
 }
 function renderAktiviteAkisi(){const el=$('aktiviteAkisi'); if(el) el.innerHTML=state.aktivite.length?state.aktivite.slice(0,60).map(a=>`<div class="aktivite-item"><div class="aktivite-icon">${escapeHtml(a.icon||'•')}</div><div style="flex:1"><div>${escapeHtml(a.text)}</div><div class="aktivite-zaman">${new Date(a.zaman).toLocaleString('tr-TR')}</div></div></div>`).join(''):'<p class="empty-state">Henüz aktivite yok.</p>';}
-function renderHizliNotlar(){const el=$('hizliNotlarListe'); if(el) el.innerHTML=state.hizliNotlar.map((n,i)=>`<div class="hizli-not-item"><span>${escapeHtml(notMetni(n))}</span><button onclick="notSil(${i})">✕</button></div>`).join('');}
+function renderHizliNotlar(){const el=$('hizliNotlarListe'); if(el) el.innerHTML=state.hizliNotlar.map((n,i)=>`<div class="hizli-not-item"><span>${escapeHtml(notMetni(n))}</span><button type="button" onclick="notSil(${i})">✕</button></div>`).join('');}
 
 function toggleSiparisKurumsalAlanlar(){const k=$('sfMusteriTuru').value==='kurumsal'; $('sfKurumsalAlanlar').classList.toggle('hidden',!k); $('faturaBolumu').classList.toggle('hidden',!k);}
 function toggleMusteriKurumsalAlanlar(){$('mfKurumsalAlanlar').classList.toggle('hidden',$('mfMusteriTuru').value!=='kurumsal');}
@@ -1964,14 +1993,14 @@ function siparisKaydet(){
   else{mObj={id:'mus_'+Date.now(),musteriTuru:$('sfMusteriTuru').value,ad:musteriAd,yetkili:musteriAd,firma,vergiNo,telefon,adres,not:''}; state.musteriler.push(mObj);}
   let siparisNo=eski?eski.siparisNo:yeniSiparisNoUret(durum==='Teklif');
   if(eski&&eski.durum==='Teklif'&&durum!=='Teklif'&&/^T\d+$/.test(siparisNo)) siparisNo=yeniSiparisNoUret(false);
-  const data=normalizeSiparis({id:id||('sip_'+Date.now()+'_'+Math.random().toString(36).slice(2,7)),siparisNo,musteriId:mObj.id,musteriTuru:$('sfMusteriTuru').value,musteri:musteriAd,yetkili:musteriAd,firma,vergiNo,telefon,email:eski?(eski.email||''):'',adres,kalemler,adet:topAdet,tutar,maliyet,odenen,durum,odeme,odemeTuru:$('sfOdemeTuru').value,kanal:$('sfKanal').value,oncelik:$('sfOncelik').value,tasarimDurumu:$('sfTasarimDurumu').value,tasarimLink:safeUrl($('sfTasarimLink').value.trim()),tarih:normalizeDate($('sfTarih').value)||todayISO(),teslim:normalizeDate($('sfTeslim').value),faturaNo:kurumsal?$('sfFaturaNo').value.trim():'',faturaTarihi:kurumsal?normalizeDate($('sfFaturaTarihi').value):'',faturaTutar:kurumsal?(Number($('sfFaturaTutar').value)||0):0,ozel:$('sfOzel').value.trim(),iptalSebep:durum==='İptal Edildi'?iptalSebep:'',iptalNot:durum==='İptal Edildi'?$('sfIptalNot').value.trim():'',iptalTarih:durum==='İptal Edildi'?(eski&&eski.iptalTarih?eski.iptalTarih:new Date().toISOString()):''});
+  const data=normalizeSiparis({id:id||('sip_'+Date.now()+'_'+Math.random().toString(36).slice(2,7)),siparisNo,musteriId:mObj.id,musteriTuru:$('sfMusteriTuru').value,musteri:musteriAd,yetkili:musteriAd,firma,vergiNo,telefon,email:eski?(eski.email||''):'',adres,kalemler,adet:topAdet,tutar,maliyet,odenen,durum,odeme,odemeTuru:$('sfOdemeTuru').value,kanal:$('sfKanal').value,oncelik:$('sfOncelik').value,tasarimDurumu:$('sfTasarimDurumu').value,tasarimLink:safeUrl($('sfTasarimLink').value.trim()),tarih:normalizeDate($('sfTarih').value)||todayISO(),teslim:normalizeDate($('sfTeslim').value),faturaNo:kurumsal?$('sfFaturaNo').value.trim():'',faturaTarihi:kurumsal?normalizeDate($('sfFaturaTarihi').value):'',faturaTutar:kurumsal?(Number($('sfFaturaTutar').value)||0):0,ozel:$('sfOzel').value.trim(),iptalSebep:durum==='İptal Edildi'?iptalSebep:'',iptalNot:durum==='İptal Edildi'?$('sfIptalNot').value.trim():'',iptalTarih:durum==='İptal Edildi'?(eski&&eski.iptalTarih?eski.iptalTarih:new Date().toISOString()):'',updatedAt:Date.now()});
   if(eski){state.siparisler[state.siparisler.findIndex(x=>x.id===id)]=data; addAktivite('✏️',`${durum==='Teklif'?'Teklif':'Sipariş'} güncellendi: ${data.musteri} - ${data.is}`);}
   else{state.siparisler.unshift(data); addAktivite(durum==='Teklif'?'📄':'➕',`Yeni ${durum==='Teklif'?'fiyat teklifi':'sipariş'}: ${data.musteri} - ${data.is}`);}
   if(durum==='Teklif'&&state.currentPage==='siparisler') state.activeDurumTab='Teklif';
   save(); closeModal('siparisModal'); render();
 }
 function silSiparis(id){const s=state.siparisler.find(x=>x.id===id); if(!s) return; openConfirm('Kaydı Sil',`"${s.musteri} - ${s.is}" kalıcı olarak silinecek. Emin misiniz?`,()=>{state.siparisler=state.siparisler.filter(x=>x.id!==id); addAktivite('🗑',`Kayıt silindi: ${s.musteri} - ${s.is}`); save(); render();});}
-function geriYukle(id){const s=state.siparisler.find(x=>x.id===id); if(!s) return; s.durum='Bekliyor'; s.iptalSebep=''; s.iptalNot=''; s.iptalTarih=''; addAktivite('♻️',`İptalden geri yüklendi: ${s.musteri} - ${s.is}`); save(); render();}
+function geriYukle(id){const s=state.siparisler.find(x=>x.id===id); if(!s) return; s.durum='Bekliyor'; s.updatedAt=Date.now(); s.iptalSebep=''; s.iptalNot=''; s.iptalTarih=''; addAktivite('♻️',`İptalden geri yüklendi: ${s.musteri} - ${s.is}`); save(); render();}
 function openMusteriModal(id){const m=id?state.musteriler.find(x=>x.id===id):null; $('musteriModalBaslik').textContent=m?'Müşteriyi Düzenle':'Yeni Müşteri'; $('musteriId').value=m?m.id:''; $('mfMusteriTuru').value=m?(m.musteriTuru||'bireysel'):'bireysel'; $('mfAd').value=m?(m.ad||''):''; $('mfFirma').value=m?(m.firma||''):''; $('mfVergiNo').value=m?(m.vergiNo||''):''; $('mfTelefon').value=m?(m.telefon||''):''; $('mfAdres').value=m?(m.adres||''):''; $('mfNot').value=m?(m.not||''):''; toggleMusteriKurumsalAlanlar(); $('musteriModal').classList.remove('hidden');}
 function musteriKaydet(){const ad=$('mfAd').value.trim(); if(!ad){alert('Ad Soyad / Yetkili alanı zorunludur.');return;} const kurumsal=$('mfMusteriTuru').value==='kurumsal', id=$('musteriId').value, eski=id?state.musteriler.find(x=>x.id===id):null; const data={id:id||('mus_'+Date.now()),musteriTuru:$('mfMusteriTuru').value,ad,yetkili:ad,firma:kurumsal?$('mfFirma').value.trim():'',vergiNo:kurumsal?$('mfVergiNo').value.trim():'',telefon:$('mfTelefon').value.trim(),adres:$('mfAdres').value.trim(),not:$('mfNot').value.trim()}; if(eski){state.musteriler[state.musteriler.findIndex(x=>x.id===id)]=data; addAktivite('✏️',`Müşteri güncellendi: ${data.ad}`);}else{state.musteriler.push(data); addAktivite('👤',`Yeni müşteri: ${data.ad}`);} save(); closeModal('musteriModal'); render();}
 function silMusteri(id){const m=state.musteriler.find(x=>x.id===id); if(!m) return; openConfirm('Müşteriyi Sil',`"${m.ad}" silinecek. Emin misiniz?`,()=>{state.musteriler=state.musteriler.filter(x=>x.id!==id); addAktivite('🗑',`Müşteri silindi: ${m.ad}`); save(); render();});}
@@ -1983,7 +2012,7 @@ function yedekIndir(){const blob=new Blob([JSON.stringify({siparisler:state.sipa
 function yedekYukle(file){const r=new FileReader(); r.onload=e=>{try{const d=JSON.parse(e.target.result); if(Array.isArray(d.siparisler)) state.siparisler=d.siparisler.map(normalizeSiparis); if(Array.isArray(d.musteriler)) state.musteriler=d.musteriler; if(Array.isArray(d.urunler)&&d.urunler.length) state.urunler=d.urunler.map(normalizeUrun); if(Array.isArray(d.aktivite)) state.aktivite=d.aktivite; if(Array.isArray(d.hizliNotlar)) state.hizliNotlar=d.hizliNotlar.map(notMetni).filter(Boolean); save(); render(); alert('Yedek başarıyla yüklendi.');}catch(err){alert('Geçersiz yedek dosyası.');}}; r.readAsText(file);}
 function notSil(i){state.hizliNotlar.splice(i,1); save(); renderHizliNotlar();}
 function getLogoHref(){try{return new URL('eba-logo.png',window.location.href).href;}catch(e){return 'eba-logo.png';}}
-function openPrintWindow(title,bodyHtml){const w=window.open('','_blank','width=900,height=960'); if(!w){alert('Lütfen tarayıcıda pop-up engelleyiciyi kapatın.');return;} w.document.open(); w.document.write(`<!DOCTYPE html><html lang="tr"><head><meta charset="UTF-8"><title>${escapeHtml(title)}</title><style>@page{size:A4;margin:10mm}body{font-family:Arial,sans-serif;color:#111;padding:12px;font-size:12px;line-height:1.45}.header{display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #111;padding-bottom:10px;margin-bottom:14px}.brand{display:flex;align-items:center;gap:10px}.brand img{width:44px;height:44px;object-fit:contain;border-radius:6px}.meta-table,.items-table{width:100%;border-collapse:collapse;margin-bottom:12px}.meta-table td,.items-table th,.items-table td{border:1px solid #333;padding:7px 8px}.items-table th{background:#e5e7eb;text-align:left}.ctr{text-align:center}.num{text-align:right}.tot-box{margin-left:auto;width:280px;border:1px solid #333;padding:8px 10px}.tot-row{display:flex;justify-content:space-between;padding:3px 0}.no-print{margin-bottom:10px}@media print{.no-print{display:none}}</style></head><body><div class="no-print"><button onclick="window.print()" style="padding:6px 14px;cursor:pointer;font-weight:bold">🖨 Yazdır</button></div>${bodyHtml}</body></html>`); w.document.close(); setTimeout(()=>{try{w.focus();w.print();}catch(e){}},300);}
+function openPrintWindow(title,bodyHtml){const w=window.open('','_blank','width=900,height=960'); if(!w){alert('Lütfen tarayıcıda pop-up engelleyiciyi kapatın.');return;} w.document.open(); w.document.write(`<!DOCTYPE html><html lang="tr"><head><meta charset="UTF-8"><title>${escapeHtml(title)}</title><style>@page{size:A4;margin:10mm}body{font-family:Arial,sans-serif;color:#111;padding:12px;font-size:12px;line-height:1.45}.header{display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #111;padding-bottom:10px;margin-bottom:14px}.brand{display:flex;align-items:center;gap:10px}.brand img{width:44px;height:44px;object-fit:contain;border-radius:6px}.meta-table,.items-table{width:100%;border-collapse:collapse;margin-bottom:12px}.meta-table td,.items-table th,.items-table td{border:1px solid #333;padding:7px 8px}.items-table th{background:#e5e7eb;text-align:left}.ctr{text-align:center}.num{text-align:right}.tot-box{margin-left:auto;width:280px;border:1px solid #333;padding:8px 10px}.tot-row{display:flex;justify-content:space-between;padding:3px 0}.no-print{margin-bottom:10px}@media print{.no-print{display:none}}</style></head><body><div class="no-print"><button type="button" onclick="window.print()" style="padding:6px 14px;cursor:pointer;font-weight:bold">🖨 Yazdır</button></div>${bodyHtml}</body></html>`); w.document.close(); setTimeout(()=>{try{w.focus();w.print();}catch(e){}},300);}
 function printIsEmri(arg){const s=typeof arg==='string'?state.siparisler.find(x=>x.id===arg):arg; if(!s) return; const kalemler=Array.isArray(s.kalemler)&&s.kalemler.length?s.kalemler:[normalizeKalem(s)]; openPrintWindow('İş Emri - '+(s.siparisNo||''),`<div class="header"><div class="brand"><img src="${escapeHtml(getLogoHref())}" onerror="this.style.display='none'"><div><strong style="font-size:15px">Eskişehir Baskı Atölyesi</strong><br><small>Üretim & Atölye İş Emri</small></div></div><h2 style="margin:0">İŞ EMRİ #${escapeHtml(s.siparisNo||'-')}</h2></div><table class="meta-table"><tr><td><strong>Müşteri:</strong> ${escapeHtml(s.musteri||'-')}${s.firma?' ('+escapeHtml(s.firma)+')':''}</td><td><strong>Telefon:</strong> ${escapeHtml(s.telefon||'-')}</td></tr><tr><td><strong>Kayıt Tarihi:</strong> ${escapeHtml(s.tarih||'-')}</td><td><strong>Teslim Tarihi:</strong> ${escapeHtml(s.teslim||'-')} · <strong>Öncelik:</strong> ${escapeHtml((s.oncelik||'normal').toUpperCase())}</td></tr></table><table class="items-table"><thead><tr><th class="ctr">#</th><th>Ürün & İş Detayı</th><th class="ctr">Renk</th><th>Baskı / Yön</th><th>Beden Dağılımı</th><th class="ctr">Adet</th></tr></thead><tbody>${kalemler.map((k,i)=>`<tr><td class="ctr">${i+1}</td><td><strong>${escapeHtml(k.is)}</strong></td><td class="ctr">${escapeHtml(k.renk||'-')}</td><td>${escapeHtml([k.baskiTuru,k.baskiYonu].filter(Boolean).join(' · ')||'-')}</td><td>${escapeHtml(bedenOzetStr(k.bedenler)||'-')}</td><td class="ctr"><strong>${escapeHtml(k.adet||1)}</strong></td></tr>`).join('')}</tbody></table><p><strong>Tasarım Durumu:</strong> ${escapeHtml(s.tasarimDurumu||'-')}</p><p><strong>Üretim Notu / Talimat:</strong> ${escapeHtml(s.ozel||s.not||'-')}</p>`);}
 function printMusteriFisi(arg){const s=typeof arg==='string'?state.siparisler.find(x=>x.id===arg):arg; if(!s) return; const isT=s.durum==='Teklif', kalemler=Array.isArray(s.kalemler)&&s.kalemler.length?s.kalemler:[normalizeKalem(s)]; openPrintWindow((isT?'Teklif - ':'Sipariş Fişi - ')+(s.siparisNo||''),`<div class="header"><div class="brand"><img src="${escapeHtml(getLogoHref())}" onerror="this.style.display='none'"><div><strong style="font-size:15px">Eskişehir Baskı Atölyesi</strong><br><small>${isT?'Fiyat Teklif Formu (Proforma)':'Müşteri Sipariş Bilgi Fişi'}</small></div></div><h2 style="margin:0">${isT?'TEKLİF':'SİPARİŞ'} #${escapeHtml(s.siparisNo||'-')}</h2></div><table class="meta-table"><tr><td><strong>Sayın:</strong> ${escapeHtml(s.musteri||'-')}${s.firma?' / '+escapeHtml(s.firma):''}</td><td><strong>Tarih:</strong> ${escapeHtml(s.tarih||'-')}</td></tr><tr><td><strong>Telefon:</strong> ${escapeHtml(s.telefon||'-')}</td><td><strong>${isT?'Geçerlilik / Teslim':'Teslim Tarihi'}:</strong> ${escapeHtml(s.teslim||'-')}</td></tr></table><table class="items-table"><thead><tr><th class="ctr">#</th><th>Ürün / Hizmet Açıklaması</th><th class="ctr">Adet</th><th class="num">Tutar</th></tr></thead><tbody>${kalemler.map((k,i)=>`<tr><td class="ctr">${i+1}</td><td>${escapeHtml(k.is)}${bedenOzetStr(k.bedenler)?' <small>('+escapeHtml(bedenOzetStr(k.bedenler))+')</small>':''}</td><td class="ctr">${escapeHtml(k.adet||1)}</td><td class="num">${k.tutar>0?fmtRaw(k.tutar):'-'}</td></tr>`).join('')}</tbody></table><div class="tot-box"><div class="tot-row"><strong>Genel Toplam:</strong><strong>${fmtRaw(s.tutar)}</strong></div>${(!isT&&s.odenen>0)?`<div class="tot-row"><span>Alınan Ödeme:</span><span>${fmtRaw(s.odenen)}</span></div><div class="tot-row"><strong>Kalan Bakiye:</strong><strong>${fmtRaw(s.kalan)}</strong></div>`:''}</div>${(s.ozel||s.not)?`<p style="margin-top:12px"><strong>Not / Şartlar:</strong> ${escapeHtml(s.ozel||s.not)}</p>`:''}`);}
 function safeDeleteAc(){if(safeDeleteTimer) clearInterval(safeDeleteTimer); $('safeDeleteInput').value=''; $('safeDeleteInput').disabled=true; $('safeDeleteOnay').disabled=true; $('safeDeleteOnay').style.opacity='.4'; $('safeDeleteCountdown').textContent='Güvenlik kilidi: 5 saniye...'; $('safeDeleteModal').classList.remove('hidden'); let cnt=5; safeDeleteTimer=setInterval(()=>{cnt--; if(cnt<=0){clearInterval(safeDeleteTimer); $('safeDeleteInput').disabled=false; $('safeDeleteInput').focus(); $('safeDeleteCountdown').textContent='Kilit açıldı. "SİL" yazın.';}else $('safeDeleteCountdown').textContent='Güvenlik kilidi: '+cnt+' saniye...';},1000); $('safeDeleteInput').oninput=e=>{const ok=e.target.value.trim()==='SİL'; $('safeDeleteOnay').disabled=!ok; $('safeDeleteOnay').style.opacity=ok?'1':'.4';};}
