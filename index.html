@@ -214,6 +214,37 @@ body{
 .dashboard-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:16px}
 @media(max-width:960px){.dashboard-grid{grid-template-columns:1fr}}
 
+/* KDV HESAPLAYICI */
+.kdv-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:14px;align-items:stretch}
+@media(max-width:860px){.kdv-grid{grid-template-columns:1fr}}
+.kdv-controls{display:flex;flex-direction:column;gap:10px}
+.kdv-mode-row,.kdv-rate-row{display:flex;gap:6px;flex-wrap:wrap}
+.kdv-pill{
+  flex:1;min-width:90px;padding:8px 10px;border:1px solid var(--border2);border-radius:9px;
+  background:var(--bg3);color:var(--text2);font-size:12px;font-weight:800;cursor:pointer;text-align:center;transition:all .15s;
+}
+.kdv-pill:hover{border-color:var(--primary);color:#fff}
+.kdv-pill.active{background:var(--primary);border-color:var(--primary);color:#fff}
+.kdv-pill.mode-dahil.active{background:#0e7490;border-color:#0e7490;color:#fff}
+.kdv-input-row{display:flex;gap:8px;align-items:center}
+.kdv-input-row input{flex:1;padding:11px 13px;border:1px solid var(--border2);border-radius:10px;background:var(--bg3);color:var(--text);font-size:16px;font-weight:800}
+.kdv-input-row input:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(225,29,46,.18)}
+.kdv-results{background:var(--bg3);border:1px solid var(--border2);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;justify-content:space-between;gap:8px}
+.kdv-res-row{display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid var(--border);font-size:13px}
+.kdv-res-row:last-of-type{border-bottom:none}
+.kdv-res-row span{color:var(--text2);font-weight:600}
+.kdv-res-row strong{font-size:14.5px;font-variant-numeric:tabular-nums}
+.kdv-res-total{background:rgba(34,197,94,.08);border:1px solid rgba(34,197,94,.28);border-radius:9px;padding:8px 11px;display:flex;justify-content:space-between;align-items:center}
+.kdv-res-total span{font-size:12px;font-weight:800;color:#86efac;text-transform:uppercase}
+.kdv-res-total strong{font-size:18px;font-weight:900;color:#4ade80;font-variant-numeric:tabular-nums}
+.kdv-mini-bar{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px;align-items:center}
+.kdv-mini-btn{
+  padding:4px 9px;border:1px solid var(--border2);background:var(--bg3);color:var(--text2);
+  border-radius:7px;font-size:11px;font-weight:800;cursor:pointer;transition:all .15s;
+}
+.kdv-mini-btn:hover{border-color:var(--primary);color:#fff;background:var(--primary-soft)}
+.kdv-mini-btn.eksi:hover{border-color:#06b6d4;background:rgba(6,182,212,.15)}
+
 .status-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
 .status-tab{padding:8px 13px;border:1px solid var(--border);background:var(--bg2);border-radius:20px;cursor:pointer;font-size:12.5px;font-weight:700;color:var(--text2);display:inline-flex;align-items:center;gap:6px}
 .status-tab:hover{border-color:var(--primary);color:#fff}
@@ -289,7 +320,6 @@ body{
 .section-title:first-child{margin-top:0}
 .iptal-alanlari{background:rgba(225,29,46,.07);border:1px solid rgba(225,29,46,.3);border-radius:10px;padding:14px;margin-bottom:14px}
 
-/* ÇOKLU KALEM (SEPET) KUTUSU */
 .kalem-builder{background:rgba(255,255,255,.018);border:1px solid var(--border2);border-radius:12px;padding:14px;margin-bottom:12px}
 .kalem-builder.editing{border-color:#f59e0b;background:rgba(245,158,11,.05)}
 .kalem-actions-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--border2);flex-wrap:wrap}
@@ -533,7 +563,7 @@ body.gizli-mod .op-value{filter:blur(7px);user-select:none}
       <h4>📅 Yaklaşan Teslimler <button class="link-btn" onclick="showPage('takvim')" style="font-size:10px">Takvim →</button></h4>
       <div class="mini-cal-days" id="miniCalDays"></div>
     </div>
-    <div class="sidebar-footer"><small>v13.0 · Çoklu Kalem & Proforma</small></div>
+    <div class="sidebar-footer"><small>v14.0 · KDV + Çoklu Kalem</small></div>
   </aside>
 
   <main id="mainContent" class="main-content">
@@ -578,6 +608,42 @@ body.gizli-mod .op-value{filter:blur(7px);user-select:none}
         <div class="kpi" onclick="showPage('iptal')"><div class="k">İptal Edilen</div><div class="v" id="kpiIptal">0</div></div>
         <div class="kpi" onclick="showPage('cari')"><div class="k">Toplam Müşteri</div><div class="v" id="kpiMusteri">0</div></div>
         <div class="kpi" onclick="showPage('ciro')"><div class="k">Bu Ay Ciro</div><div class="v" id="kpiBuAyCiro">₺0</div></div>
+      </div>
+
+      <!-- HARİCİ DETAYLI KDV HESAPLAYICI -->
+      <div class="card">
+        <div class="card-header">
+          <h3>🧮 Detaylı KDV Hesaplayıcı</h3>
+          <div style="display:flex;gap:6px">
+            <button class="btn btn-ghost btn-sm" id="btnKdvKopyala">📋 Özeti Kopyala</button>
+            <button class="btn btn-ghost btn-sm" id="btnKdvSifirla">Sıfırla</button>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="kdv-grid">
+            <div class="kdv-controls">
+              <div class="kdv-mode-row">
+                <button type="button" class="kdv-pill active" id="kdvModeHaric" data-mode="haric">➕ KDV Hariçten (+ Ekle)</button>
+                <button type="button" class="kdv-pill mode-dahil" id="kdvModeDahil" data-mode="dahil">➖ KDV Dahilden (- Çıkar)</button>
+              </div>
+              <div class="kdv-rate-row">
+                <button type="button" class="kdv-pill" data-rate="1">%1</button>
+                <button type="button" class="kdv-pill" data-rate="10">%10</button>
+                <button type="button" class="kdv-pill active" data-rate="20">%20</button>
+                <input type="number" id="kdvOzelOran" min="0" max="100" step="0.1" placeholder="Özel %" style="width:92px;padding:7px 9px;border:1px solid var(--border2);border-radius:9px;background:var(--bg3);color:var(--text);font-size:12.5px;font-weight:700">
+              </div>
+              <div class="kdv-input-row">
+                <input type="number" id="kdvTutarInput" min="0" step="0.01" placeholder="Tutar girin (örn: 1000)">
+              </div>
+              <small class="muted" id="kdvModAciklama">Girilen tutar <strong>KDV Hariç (Matrah)</strong> olarak kabul edilir ve seçilen oran eklenir.</small>
+            </div>
+            <div class="kdv-results">
+              <div class="kdv-res-row"><span>KDV Hariç Tutar (Matrah)</span><strong id="kdvResMatrah">₺0,00</strong></div>
+              <div class="kdv-res-row"><span id="kdvResOranLabel">KDV Tutarı (%20)</span><strong id="kdvResTutar" style="color:#fbbf24">₺0,00</strong></div>
+              <div class="kdv-res-total"><span>KDV Dahil Genel Toplam</span><strong id="kdvResToplam">₺0,00</strong></div>
+            </div>
+          </div>
+        </div>
       </div>
 
       <div class="dashboard-grid">
@@ -848,10 +914,8 @@ body.gizli-mod .op-value{filter:blur(7px);user-select:none}
         <small id="kalemSayacLabel" style="color:var(--text2);text-transform:none;font-size:11.5px">Sepette 0 kalem</small>
       </div>
 
-      <!-- EKLENEN KALEMLER SEPETİ -->
       <div id="kalemSepet" class="kalem-sepet hidden"></div>
 
-      <!-- KALEM OLUŞTURUCU -->
       <div id="kalemBuilder" class="kalem-builder">
         <div class="form-row">
           <div class="form-group">
@@ -969,7 +1033,18 @@ body.gizli-mod .op-value{filter:blur(7px);user-select:none}
 
       <div class="section-title"><span>3. Genel Toplam & Tahsilat</span></div>
       <div class="form-row">
-        <div class="form-group"><label>Genel Sipariş / Teklif Tutarı (₺) *</label><input type="number" id="sfTutar" min="0" step="0.01" required placeholder="0.00"></div>
+        <div class="form-group">
+          <label>Genel Sipariş / Teklif Tutarı (₺) *</label>
+          <input type="number" id="sfTutar" min="0" step="0.01" required placeholder="0.00">
+          <div class="kdv-mini-bar">
+            <span style="font-size:10.5px;color:var(--text3);font-weight:700">Hızlı KDV:</span>
+            <button type="button" class="kdv-mini-btn" onclick="sfKdvUygula(10,'ekle')">+ %10</button>
+            <button type="button" class="kdv-mini-btn" onclick="sfKdvUygula(20,'ekle')">+ %20</button>
+            <button type="button" class="kdv-mini-btn eksi" onclick="sfKdvUygula(10,'cikar')">- %10</button>
+            <button type="button" class="kdv-mini-btn eksi" onclick="sfKdvUygula(20,'cikar')">- %20</button>
+          </div>
+          <small id="sfKdvBilgi" class="form-hint"></small>
+        </div>
         <div class="form-group"><label>Genel Toplam Maliyet (₺)</label><input type="number" id="sfMaliyet" min="0" step="0.01" placeholder="0.00"></div>
       </div>
       <div id="tahsilatAlanlari">
@@ -1125,15 +1200,16 @@ let state={
   takvimAy:new Date(),confirmCallback:null,
   firebaseReady:false,gizliMod:false,
   waSablon:'isEmri',waMusteriId:'',waSiparisId:'',
-  mdMusteriId:null
+  mdMusteriId:null,
+  kdvMode:'haric',kdvOran:20
 };
-let fbAuth,fbDb,fbUnsub=null,syncTimer=null,clockTimer=null;
+let fbAuth,fbDb,fbUnsub=null,syncTimer=null,clockTimer=null,safeDeleteTimer=null;
 let sfIsManuallyEdited=false,sfIsLastAuto='',lastRenderedDay='';
-/* Çoklu kalem sepet durumu */
 let modalKalemler=[];
 let editingKalemIdx=-1;
 
 const $=id=>document.getElementById(id);
+const round2=n=>Math.round((Number(n)||0)*100)/100;
 const fmt=n=>state.gizliMod?'₺••••':'₺'+(Number(n)||0).toLocaleString('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2});
 const fmtRaw=n=>'₺'+(Number(n)||0).toLocaleString('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2});
 const escapeHtml=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1182,11 +1258,59 @@ function normalizeDate(v){
   return s;
 }
 
+/* ========= KDV HESAPLAYICI MANTIĞI ========= */
+function hesaplaKdv(){
+  const inputVal=Number($('kdvTutarInput').value)||0;
+  const oran=Math.max(0,Math.min(100,Number(state.kdvOran)||0));
+  let matrah=0,kdv=0,toplam=0;
+  if(state.kdvMode==='haric'){
+    matrah=inputVal;
+    kdv=round2(matrah*(oran/100));
+    toplam=round2(matrah+kdv);
+  }else{
+    toplam=inputVal;
+    matrah=round2(toplam/(1+(oran/100)));
+    kdv=round2(toplam-matrah);
+  }
+  safeSet('kdvResMatrah',fmtRaw(matrah));
+  safeSet('kdvResOranLabel',`KDV Tutarı (%${oran})`);
+  safeSet('kdvResTutar',fmtRaw(kdv));
+  safeSet('kdvResToplam',fmtRaw(toplam));
+  const ac=$('kdvModAciklama');
+  if(ac){
+    ac.innerHTML=state.kdvMode==='haric'
+      ? `Girilen tutar <strong>KDV Hariç (Matrah)</strong> olarak kabul edilir ve <strong>+%${oran}</strong> eklenir.`
+      : `Girilen tutar <strong>KDV Dahil</strong> olarak kabul edilir ve içinden <strong>-%${oran}</strong> ayrıştırılır.`;
+  }
+}
+
+function sfKdvUygula(oran,islem){
+  const inp=$('sfTutar');
+  const val=Number(inp.value)||0;
+  if(val<=0){alert('Önce bir tutar girin veya ürün kalemi ekleyin.');return;}
+  let yeni=0,fark=0;
+  if(islem==='ekle'){
+    yeni=round2(val*(1+(oran/100)));
+    fark=round2(yeni-val);
+    safeSet('sfKdvBilgi',`+${oran}% KDV uygulandı (Matrah: ${fmtRaw(val)} + KDV: ${fmtRaw(fark)})`);
+  }else{
+    yeni=round2(val/(1+(oran/100)));
+    fark=round2(val-yeni);
+    safeSet('sfKdvBilgi',`-%${oran} KDV ayrıştırıldı (Dahil: ${fmtRaw(val)} − KDV: ${fmtRaw(fark)})`);
+  }
+  inp.value=yeni.toFixed(2);
+  if($('sfFaturaTutar') && $('sfMusteriTuru').value==='kurumsal'){
+    $('sfFaturaTutar').value=(islem==='ekle'?yeni:val).toFixed(2);
+  }
+  if($('sfOdeme').value==='Ödendi') $('sfOdenen').value=yeni.toFixed(2);
+  updateKalanBakiye();
+}
+
 function normalizeKalem(k){
   if(!k||typeof k!=='object') k={};
   const adet=Math.max(1,Number(k.adet)||1);
   const birimFiyat=Number(k.birimFiyat)||0;
-  const tutar=k.tutar!==undefined&&k.tutar!=='' ? (Number(k.tutar)||0) : (birimFiyat>0?birimFiyat*adet:0);
+  const tutar=k.tutar!==undefined&&k.tutar!=='' ? (Number(k.tutar)||0) : (birimFiyat>0?round2(birimFiyat*adet):0);
   const maliyet=Number(k.maliyet)||0;
   const bedenler=(k.bedenler&&typeof k.bedenler==='object'&&!Array.isArray(k.bedenler))?k.bedenler:{};
   const urun=String(k.urun||'');
@@ -1194,7 +1318,7 @@ function normalizeKalem(k){
   const baskiTuru=String(k.baskiTuru||'');
   const baskiYonu=String(k.baskiYonu||'');
   const is=String(k.is||[urun,renk,baskiTuru].filter(Boolean).join(' · ')||'Ürün Kalemi');
-  return {is,urun,renk,baskiTuru,baskiYonu,bedenler,adet,birimFiyat:birimFiyat||(tutar>0?Number((tutar/adet).toFixed(2)):0),tutar,maliyet};
+  return {is,urun,renk,baskiTuru,baskiYonu,bedenler,adet,birimFiyat:birimFiyat||(tutar>0?round2(tutar/adet):0),tutar,maliyet};
 }
 
 function normalizeSiparis(s){
@@ -1239,7 +1363,7 @@ function normalizeSiparis(s){
   }
   if(odenen>tutar) odenen=tutar;
   if(odenen<0) odenen=0;
-  const kalan=durum==='Teklif' ? tutar : Math.max(0,tutar-odenen);
+  const kalan=durum==='Teklif' ? tutar : Math.max(0,round2(tutar-odenen));
 
   const ozetIs=kalemler.length>1
     ? kalemler.map(k=>`${k.adet}x ${k.urun||k.is}`).join(' + ')
@@ -1299,14 +1423,18 @@ function loadLocal(){
   }));
   state.aktivite=parseArr(AKTIVITE_KEY);
   state.hizliNotlar=parseArr(HIZLI_NOT_KEY).map(notMetni).filter(Boolean);
-  state.gizliMod=localStorage.getItem(GIZLI_KEY)==='1';
+  try{state.gizliMod=localStorage.getItem(GIZLI_KEY)==='1';}catch(e){state.gizliMod=false;}
 }
 function saveLocal(){
-  localStorage.setItem(STORAGE_KEY,JSON.stringify(state.siparisler));
-  localStorage.setItem(MUSTERI_KEY,JSON.stringify(state.musteriler));
-  localStorage.setItem(AKTIVITE_KEY,JSON.stringify(state.aktivite));
-  localStorage.setItem(HIZLI_NOT_KEY,JSON.stringify(state.hizliNotlar));
-  localStorage.setItem(GIZLI_KEY,state.gizliMod?'1':'0');
+  try{
+    localStorage.setItem(STORAGE_KEY,JSON.stringify(state.siparisler));
+    localStorage.setItem(MUSTERI_KEY,JSON.stringify(state.musteriler));
+    localStorage.setItem(AKTIVITE_KEY,JSON.stringify(state.aktivite));
+    localStorage.setItem(HIZLI_NOT_KEY,JSON.stringify(state.hizliNotlar));
+    localStorage.setItem(GIZLI_KEY,state.gizliMod?'1':'0');
+  }catch(e){
+    console.warn('localStorage yazılamadı:',e);
+  }
 }
 function save(){saveLocal(); if(state.firebaseReady&&state.user) scheduleCloudSync();}
 
@@ -1417,6 +1545,7 @@ function startApp(){
   applyGizliMod();
   lastRenderedDay='';
   startClock();
+  hesaplaKdv();
   render();
 }
 function cikisYap(){if(fbUnsub){fbUnsub();fbUnsub=null;}if(fbAuth) fbAuth.signOut().catch(()=>{});}
@@ -1658,7 +1787,7 @@ function renderSiparisler(){
   }
   const musteriById=new Map(state.musteriler.map(m=>[m.id,m]));
   body.innerHTML=list.map(s=>{
-    const kar=(Number(s.tutar)||0)-(Number(s.maliyet)||0);
+    const kar=round2((Number(s.tutar)||0)-(Number(s.maliyet)||0));
     const turCls=(s.musteriTuru==='kurumsal')?'kurumsal':'bireysel';
     const mObj=(s.musteriId&&musteriById.get(s.musteriId))||musteriBul(s.musteri,s.firma,s.telefon);
     const mId=mObj?mObj.id:'';
@@ -1750,7 +1879,7 @@ function teklifiSipariseDonustur(id){
   if(!s) return;
   openConfirm('Teklifi Siparişe Dönüştür',`"${s.musteri} — ${s.is}" (${fmtRaw(s.tutar)}) fiyat teklifi onaylanıp aktif üretime alınsın mı?`,()=>{
     s.durum='Onaylandı';
-    s.kalan=Math.max(0,(Number(s.tutar)||0)-(Number(s.odenen)||0));
+    s.kalan=Math.max(0,round2((Number(s.tutar)||0)-(Number(s.odenen)||0)));
     addAktivite('✅',`Teklif siparişe dönüştürüldü: ${s.musteri} - ${s.is}`);
     save();
     state.activeDurumTab='aktif';
@@ -1761,10 +1890,7 @@ function teklifiSipariseDonustur(id){
 function hizliDurumIlerlet(id){
   const s=state.siparisler.find(x=>x.id===id);
   if(!s) return;
-  if(s.durum==='Teklif'){
-    teklifiSipariseDonustur(id);
-    return;
-  }
+  if(s.durum==='Teklif'){teklifiSipariseDonustur(id);return;}
   if(s.durum==='İptal Edildi'){
     alert('İptal edilmiş siparişin durumu buradan ilerletilemez. İptal Arşivi’nden geri yükleyebilirsiniz.');
     return;
@@ -1800,7 +1926,7 @@ function musteriDetayAc(id, ad, firma){
   const gecerli = sipList.filter(isKesinSiparis);
   const toplam = gecerli.reduce((a,b)=>a+(Number(b.tutar)||0),0);
   const odenen = gecerli.reduce((a,b)=>a+(Number(b.odenen)||0),0);
-  const bakiye = Math.max(0,toplam-odenen);
+  const bakiye = Math.max(0,round2(toplam-odenen));
   const kar = gecerli.reduce((a,b)=>a+((Number(b.tutar)||0)-(Number(b.maliyet)||0)),0);
 
   $('mdIcerik').innerHTML = `
@@ -1851,7 +1977,7 @@ function renderCari(){
     const sip=state.siparisler.filter(s=>((m.id&&s.musteriId===m.id)||s.musteri===m.ad||(m.firma&&s.firma===m.firma))&&isKesinSiparis(s));
     const toplam=sip.reduce((a,b)=>a+(Number(b.tutar)||0),0);
     const odenen=sip.reduce((a,b)=>a+(Number(b.odenen)||0),0);
-    return {m,sipCount:sip.length,toplam,odenen,bakiye:Math.max(0,toplam-odenen)};
+    return {m,sipCount:sip.length,toplam,odenen,bakiye:Math.max(0,round2(toplam-odenen))};
   });
   body.innerHTML=rows.map(r=>{
     const ridJs=jsStr(r.m.id);
@@ -1904,7 +2030,7 @@ function waTelefonNormalize(t){
 function formatKalemSatirlariForWa(siparis){
   if(!siparis) return '';
   const kalemler=Array.isArray(siparis.kalemler)&&siparis.kalemler.length?siparis.kalemler:[siparis];
-  return kalemler.map((k,i)=>`• ${k.adet||1} Adet — ${k.is}${k.tutar>0?' ('+fmtRaw(k.tutar)+')':''}`).join('\n');
+  return kalemler.map(k=>`• ${k.adet||1} Adet — ${k.is}${k.tutar>0?' ('+fmtRaw(k.tutar)+')':''}`).join('\n');
 }
 function buildWaMessage(){
   const musteri=state.musteriler.find(m=>m.id===state.waMusteriId);
@@ -1989,7 +2115,7 @@ function renderCiro(){
   const iptal=list.filter(s=>s.durum==='İptal Edildi');
   const brut=aktif.reduce((a,b)=>a+(Number(b.tutar)||0),0);
   const maliyet=aktif.reduce((a,b)=>a+(Number(b.maliyet)||0),0);
-  const kar=brut-maliyet;
+  const kar=round2(brut-maliyet);
   const teklifTutar=teklifler.reduce((a,b)=>a+(Number(b.tutar)||0),0);
   const iptalTutar=iptal.reduce((a,b)=>a+(Number(b.tutar)||0),0);
   safeSet('ciroBrut',fmt(brut));
@@ -2019,7 +2145,7 @@ function renderCiro(){
         const v=aylikData[k];
         const hC=Math.max(4,Math.round((v.ciro/max)*100));
         const hM=Math.max(3,Math.round((v.maliyet/max)*100));
-        const kz=v.ciro-v.maliyet;
+        const kz=round2(v.ciro-v.maliyet);
         const ayLabel=parseLocalDate(k+'-01').toLocaleDateString('tr-TR',{month:'short',year:'2-digit'});
         const tip=`Ciro: ${fmtRaw(v.ciro)} | Maliyet: ${fmtRaw(v.maliyet)} | Kâr: ${fmtRaw(kz)}`;
         return `<div class="chart-bar-col">
@@ -2164,7 +2290,6 @@ function renderHizliNotlar(){
     <div class="hizli-not-item"><span>${escapeHtml(notMetni(n))}</span><button onclick="notSil(${i})">✕</button></div>`).join('');
 }
 
-/* ========= ÇOKLU KALEM & PROFORMA FORM YARDIMCILARI ========= */
 function toggleSiparisKurumsalAlanlar(){
   const kurumsal=$('sfMusteriTuru').value==='kurumsal';
   $('sfKurumsalAlanlar').classList.toggle('hidden',!kurumsal);
@@ -2202,7 +2327,7 @@ function updateIsAciklama(){
 function calcKalemFiyatFromBirim(){
   const adet=Math.max(1,Number($('sfAdet').value)||1);
   const bf=Number($('sfBirimFiyat').value)||0;
-  if(bf>0) $('sfKalemTutar').value=(adet*bf).toFixed(2);
+  if(bf>0) $('sfKalemTutar').value=round2(adet*bf).toFixed(2);
   syncGenelToplamFromSepetIfSingle();
 }
 function updateBedenToplam(){
@@ -2281,27 +2406,29 @@ function readBuilderAsKalem(){
   const adet=Math.max(1,Number($('sfAdet').value)||1);
   const birimFiyat=Number($('sfBirimFiyat').value)||0;
   let tutar=Number($('sfKalemTutar').value)||0;
-  if(tutar===0 && birimFiyat>0) tutar=Number((adet*birimFiyat).toFixed(2));
+  if(tutar===0 && birimFiyat>0) tutar=round2(adet*birimFiyat);
   const maliyet=Number($('sfKalemMaliyet').value)||0;
   return normalizeKalem({is,urun,renk,baskiTuru,baskiYonu,bedenler:collectBedenler(),adet,birimFiyat,tutar,maliyet});
 }
 
 function syncGenelToplamFromSepet(){
   if(!modalKalemler.length) return;
-  const topTutar=modalKalemler.reduce((a,k)=>a+(Number(k.tutar)||0),0);
-  const topMaliyet=modalKalemler.reduce((a,k)=>a+(Number(k.maliyet)||0),0);
+  const topTutar=round2(modalKalemler.reduce((a,k)=>a+(Number(k.tutar)||0),0));
+  const topMaliyet=round2(modalKalemler.reduce((a,k)=>a+(Number(k.maliyet)||0),0));
   if(topTutar>0) $('sfTutar').value=topTutar.toFixed(2);
   if(topMaliyet>0) $('sfMaliyet').value=topMaliyet.toFixed(2);
   if($('sfOdeme').value==='Ödendi' && topTutar>0) $('sfOdenen').value=topTutar.toFixed(2);
+  safeSet('sfKdvBilgi','');
   updateKalanBakiye();
 }
 function syncGenelToplamFromSepetIfSingle(){
   if(modalKalemler.length===0){
     const kt=Number($('sfKalemTutar').value)||0;
     const km=Number($('sfKalemMaliyet').value)||0;
-    if(kt>0) $('sfTutar').value=kt.toFixed(2);
-    if(km>0) $('sfMaliyet').value=km.toFixed(2);
-    if($('sfOdeme').value==='Ödendi' && kt>0) $('sfOdenen').value=kt.toFixed(2);
+    if(kt>0) $('sfTutar').value=round2(kt).toFixed(2);
+    if(km>0) $('sfMaliyet').value=round2(km).toFixed(2);
+    if($('sfOdeme').value==='Ödendi' && kt>0) $('sfOdenen').value=round2(kt).toFixed(2);
+    safeSet('sfKdvBilgi','');
     updateKalanBakiye();
   }
 }
@@ -2343,22 +2470,15 @@ function renderKalemSepet(){
 
 function kalemEkleVeyaGuncelle(){
   const k=readBuilderAsKalem();
-  if(!k){
-    alert('Lütfen önce ürün seçin veya kalem açıklaması yazın.');
-    return;
-  }
-  if(editingKalemIdx>=0){
-    modalKalemler[editingKalemIdx]=k;
-  }else{
-    modalKalemler.push(k);
-  }
+  if(!k){alert('Lütfen önce ürün seçin veya kalem açıklaması yazın.');return;}
+  if(editingKalemIdx>=0) modalKalemler[editingKalemIdx]=k;
+  else modalKalemler.push(k);
   clearKalemBuilder();
   renderKalemSepet();
   syncGenelToplamFromSepet();
 }
 function kalemDuzenle(idx){
-  const k=modalKalemler[idx];
-  if(!k) return;
+  const k=modalKalemler[idx]; if(!k) return;
   loadKalemIntoBuilder(k,idx);
   renderKalemSepet();
 }
@@ -2370,7 +2490,6 @@ function kalemSil(idx){
   syncGenelToplamFromSepet();
 }
 
-/* Kaydetme/Yazdırma anında sepetteki + varsa formda yarım kalan kalemi birleştirir */
 function getEffectiveKalemler(){
   const list=[...modalKalemler];
   const draft=readBuilderAsKalem();
@@ -2384,7 +2503,7 @@ function getEffectiveKalemler(){
 function updateKalanBakiye(){
   const tutar=Number($('sfTutar').value)||0;
   const odenen=Number($('sfOdenen').value)||0;
-  $('sfKalanBakiye').value=fmtRaw(Math.max(0,tutar-odenen));
+  $('sfKalanBakiye').value=fmtRaw(Math.max(0,round2(tutar-odenen)));
 }
 function syncOdemeFromOdenen(){
   const tutar=Number($('sfTutar').value)||0;
@@ -2398,7 +2517,7 @@ function syncOdemeFromOdenen(){
 function syncOdenenFromOdeme(){
   const tutar=Number($('sfTutar').value)||0;
   const sel=$('sfOdeme');
-  if(sel.value==='Ödendi') $('sfOdenen').value=tutar>0?tutar.toFixed(2):'0';
+  if(sel.value==='Ödendi') $('sfOdenen').value=tutar>0?round2(tutar).toFixed(2):'0';
   else if(sel.value==='Ödenmedi') $('sfOdenen').value='0';
   updateKalanBakiye();
 }
@@ -2416,10 +2535,7 @@ function yeniSiparisNoUret(isTeklif=false){
 function musteriSecimDoldur(){
   const ad=$('sfMusteri').value.trim();
   const m=ad?musteriBul(ad,'',''):null;
-  if(!m){
-    $('sfMusteriId').value='';
-    return;
-  }
+  if(!m){$('sfMusteriId').value='';return;}
   $('sfMusteriId').value=m.id||'';
   $('sfMusteriTuru').value=m.musteriTuru||'bireysel';
   toggleSiparisKurumsalAlanlar();
@@ -2462,6 +2578,7 @@ function openSiparisModal(id, defaultDurum='Bekliyor'){
   $('sfOzel').value=s?(s.ozel||s.not||''):'';
   $('sfIptalSebep').value=s?(s.iptalSebep||''):'';
   $('sfIptalNot').value=s?(s.iptalNot||''):'';
+  safeSet('sfKdvBilgi','');
 
   clearKalemBuilder();
   if(s && Array.isArray(s.kalemler) && s.kalemler.length>1){
@@ -2514,14 +2631,14 @@ function buildSiparisFromForm(){
     tutar:tutar,
     maliyet:maliyet,
     odenen:odenen,
-    kalan:durum==='Teklif'?tutar:Math.max(0,tutar-odenen),
+    kalan:durum==='Teklif'?tutar:Math.max(0,round2(tutar-odenen)),
     durum:durum,
     odeme:odeme,
     odemeTuru:$('sfOdemeTuru').value,
     kanal:$('sfKanal').value,
     oncelik:$('sfOncelik').value,
     tasarimDurumu:$('sfTasarimDurumu').value,
-    tasarimLink:$('sfTasarimLink').value.trim(),
+    tasarimLink:safeUrl($('sfTasarimLink').value.trim()),
     tarih:normalizeDate($('sfTarih').value)||todayISO(),
     teslim:normalizeDate($('sfTeslim').value),
     faturaNo:kurumsal?$('sfFaturaNo').value.trim():'',
@@ -2534,14 +2651,8 @@ function buildSiparisFromForm(){
 function siparisKaydet(){
   const musteriAd=$('sfMusteri').value.trim();
   const kalemler=getEffectiveKalemler();
-  if(!musteriAd){
-    alert('Lütfen Müşteri Ad Soyad / Yetkili alanını doldurun.');
-    return;
-  }
-  if(!kalemler.length){
-    alert('Lütfen en az 1 ürün seçin veya kalem açıklaması girin.');
-    return;
-  }
+  if(!musteriAd){alert('Lütfen Müşteri Ad Soyad / Yetkili alanını doldurun.');return;}
+  if(!kalemler.length){alert('Lütfen en az 1 ürün seçin veya kalem açıklaması girin.');return;}
   const durum=$('sfDurum').value;
   const iptalSebep=$('sfIptalSebep').value;
   if(durum==='İptal Edildi'&&!iptalSebep){alert('İptal sebebi zorunludur.');return;}
@@ -2564,7 +2675,7 @@ function siparisKaydet(){
 
   if(kalemler.length===1 && kalemler[0].tutar===0 && tutar>0){
     kalemler[0].tutar=tutar;
-    kalemler[0].birimFiyat=Number((tutar/kalemler[0].adet).toFixed(2));
+    kalemler[0].birimFiyat=round2(tutar/kalemler[0].adet);
   }
   if(kalemler.length===1 && kalemler[0].maliyet===0 && maliyet>0){
     kalemler[0].maliyet=maliyet;
@@ -2609,7 +2720,6 @@ function siparisKaydet(){
     siparisNo=yeniSiparisNoUret(false);
   }
 
-  const rawLink=$('sfTasarimLink').value.trim();
   const data=normalizeSiparis({
     id:id||('sip_'+Date.now()+'_'+Math.random().toString(36).slice(2,7)),
     siparisNo:siparisNo,
@@ -2633,7 +2743,7 @@ function siparisKaydet(){
     kanal:$('sfKanal').value,
     oncelik:$('sfOncelik').value,
     tasarimDurumu:$('sfTasarimDurumu').value,
-    tasarimLink:safeUrl(rawLink)||rawLink,
+    tasarimLink:safeUrl($('sfTasarimLink').value.trim()),
     tarih:normalizeDate($('sfTarih').value)||todayISO(),
     teslim:normalizeDate($('sfTeslim').value),
     faturaNo:kurumsal?$('sfFaturaNo').value.trim():'',
@@ -2722,13 +2832,14 @@ function silMusteri(id){
   });
 }
 
-function closeModal(id){const el=$(id); if(el) el.classList.add('hidden');}
+function closeModal(id){
+  if(id==='safeDeleteModal' && safeDeleteTimer){clearInterval(safeDeleteTimer);safeDeleteTimer=null;}
+  const el=$(id); if(el) el.classList.add('hidden');
+}
 function openConfirm(baslik,mesaj,cb){$('confirmBaslik').textContent=baslik;$('confirmMesaj').textContent=mesaj;state.confirmCallback=cb;$('confirmModal').classList.remove('hidden');}
 
 function showPage(page, keepDurumTab=false){
-  if(page==='siparisler' && !keepDurumTab){
-    state.activeDurumTab='aktif';
-  }
+  if(page==='siparisler' && !keepDurumTab) state.activeDurumTab='aktif';
   state.currentPage=page;
   document.querySelectorAll('.page').forEach(p=>p.classList.add('hidden'));
   const target=$('page-'+page);
@@ -2766,7 +2877,6 @@ function yedekYukle(file){
 }
 function notSil(i){state.hizliNotlar.splice(i,1);save();renderHizliNotlar();}
 
-/* ========= YAZDIRMA FİŞLERİ (ÇOKLU KALEM + PROFORMA DESTEKLİ) ========= */
 function openPrintWindow(title, bodyHtml){
   const w=window.open('','_blank','width=860,height=920');
   if(!w){alert('Lütfen tarayıcınızın pop-up engelleyicisini kapatın.');return;}
@@ -2938,6 +3048,7 @@ function printMusteriFisi(arg){
 }
 
 function safeDeleteAc(){
+  if(safeDeleteTimer){clearInterval(safeDeleteTimer);safeDeleteTimer=null;}
   $('safeDeleteInput').value='';
   $('safeDeleteInput').disabled=true;
   $('safeDeleteOnay').disabled=true;
@@ -2945,10 +3056,11 @@ function safeDeleteAc(){
   $('safeDeleteCountdown').textContent='Güvenlik kilidi: 5 saniye...';
   $('safeDeleteModal').classList.remove('hidden');
   let cnt=5;
-  const t=setInterval(()=>{
+  safeDeleteTimer=setInterval(()=>{
     cnt--;
     if(cnt<=0){
-      clearInterval(t);
+      clearInterval(safeDeleteTimer);
+      safeDeleteTimer=null;
       $('safeDeleteInput').disabled=false;
       $('safeDeleteInput').focus();
       $('safeDeleteCountdown').textContent='Kilit açıldı. "SİL" yazarak onaylayın.';
@@ -3010,7 +3122,40 @@ function bindEvents(){
     });
   });
 
-  $('privacyBtn').addEventListener('click',()=>{state.gizliMod=!state.gizliMod;localStorage.setItem(GIZLI_KEY,state.gizliMod?'1':'0');applyGizliMod();renderActivePage();});
+  /* KDV Hesaplayıcı Olayları */
+  document.querySelectorAll('.kdv-mode-row .kdv-pill').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      document.querySelectorAll('.kdv-mode-row .kdv-pill').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      state.kdvMode=btn.dataset.mode;
+      hesaplaKdv();
+    });
+  });
+  document.querySelectorAll('.kdv-rate-row .kdv-pill').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      document.querySelectorAll('.kdv-rate-row .kdv-pill').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      $('kdvOzelOran').value='';
+      state.kdvOran=Number(btn.dataset.rate)||20;
+      hesaplaKdv();
+    });
+  });
+  $('kdvOzelOran').addEventListener('input',e=>{
+    const v=e.target.value;
+    if(v!==''){
+      document.querySelectorAll('.kdv-rate-row .kdv-pill').forEach(b=>b.classList.remove('active'));
+      state.kdvOran=Number(v)||0;
+      hesaplaKdv();
+    }
+  });
+  $('kdvTutarInput').addEventListener('input',hesaplaKdv);
+  $('btnKdvSifirla').addEventListener('click',()=>{$('kdvTutarInput').value='';hesaplaKdv();});
+  $('btnKdvKopyala').addEventListener('click',()=>{
+    const txt=`KDV Hesabı (%${state.kdvOran})\nMatrah (KDV Hariç): ${$('kdvResMatrah').textContent}\nKDV Tutarı: ${$('kdvResTutar').textContent}\nGenel Toplam (KDV Dahil): ${$('kdvResToplam').textContent}`;
+    navigator.clipboard.writeText(txt).then(()=>alert('KDV özeti kopyalandı.')).catch(()=>alert('Kopyalanamadı.'));
+  });
+
+  $('privacyBtn').addEventListener('click',()=>{state.gizliMod=!state.gizliMod;try{localStorage.setItem(GIZLI_KEY,state.gizliMod?'1':'0');}catch(e){}applyGizliMod();renderActivePage();});
   $('userMenuBtn').addEventListener('click',e=>{e.stopPropagation();$('userDropdown').classList.toggle('hidden');});
   document.addEventListener('click',()=>$('userDropdown').classList.add('hidden'));
   $('ddLogout').addEventListener('click',cikisYap);
@@ -3042,7 +3187,7 @@ function bindEvents(){
   $('sfTutar').addEventListener('input',()=>{
     if($('sfOdeme').value==='Ödendi'){
       const t=Number($('sfTutar').value)||0;
-      $('sfOdenen').value=t>0?t.toFixed(2):'0';
+      $('sfOdenen').value=t>0?round2(t).toFixed(2):'0';
     }
     updateKalanBakiye();
   });
@@ -3147,6 +3292,7 @@ function bindEvents(){
   $('btnTumVerileriSil').addEventListener('click',safeDeleteAc);
   $('safeDeleteOnay').addEventListener('click',()=>{
     if($('safeDeleteInput').value.trim()!=='SİL') return;
+    if(safeDeleteTimer){clearInterval(safeDeleteTimer);safeDeleteTimer=null;}
     state.siparisler=[];state.musteriler=[];state.aktivite=[];state.hizliNotlar=[];
     addAktivite('🗑','Tüm veriler silindi (güvenli onay ile)');
     save(); closeModal('safeDeleteModal'); render();
@@ -3218,6 +3364,7 @@ function baslatUygulama(){
   applyGizliMod();
   bindEvents();
   startClock();
+  hesaplaKdv();
   initFirebase();
   setTimeout(()=>{
     if($('loader').classList.contains('hidden')) return;
