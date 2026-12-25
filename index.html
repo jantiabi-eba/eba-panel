@@ -1308,7 +1308,6 @@ function hesaplaKdv(){
     ac.innerHTML=state.kdvMode==='haric'
       ? `Girilen tutar <strong>KDV Hariç (Matrah)</strong> olarak kabul edilir ve <strong>+%${oran}</strong> eklenir.`
       : `Girilen tutar <strong>KDV Dahil</strong> olarak kabul edilir ve içinden <strong>-%${oran}</strong> ayrıştırılır.`;
-  }
 }
 function sfKdvUygula(oran,islem){
   const inp=$('sfTutar'), val=Number(inp.value)||0;
